@@ -226,7 +226,7 @@
     "reasons": {
       "new": "Nouveau",
       "gem": "Pépite",
-      "risingSuffix": "en 7 j"
+      "risingSuffix": "en 24 h"
     },
     "dice": {
       "title": "Surprends-moi",
@@ -243,7 +243,7 @@
       "newcomers": "Nouveaux arrivants",
       "newcomersSub": "Inscrits depuis moins de 3 semaines",
       "rising": "En pleine montée",
-      "risingSub": "La plus forte progression sur 7 jours",
+      "risingSub": "La plus forte progression sur 24 h",
       "gems": "Pépites confidentielles",
       "gemsSub": "Peu de joueurs, mais stables et soignés",
       "change": "Change d'air",

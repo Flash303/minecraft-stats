@@ -226,7 +226,7 @@
     "reasons": {
       "new": "New",
       "gem": "Hidden gem",
-      "risingSuffix": "in 7d"
+      "risingSuffix": "in 24h"
     },
     "dice": {
       "title": "Surprise me",
@@ -243,7 +243,7 @@
       "newcomers": "Newcomers",
       "newcomersSub": "Registered less than 3 weeks ago",
       "rising": "Rising fast",
-      "risingSub": "Strongest 7-day growth",
+      "risingSub": "Strongest 24-hour growth",
       "gems": "Hidden gems",
       "gemsSub": "Few players, but stable and polished",
       "change": "Change of pace",

@@ -108,11 +108,16 @@ function stabilityLast7d(data: { date: number; value: number }[] | null | undefi
 
 function growthPct(data: { date: number; value: number }[] | null | undefined, nowSec: number): number | null {
     if (!data || data.length === 0) return null;
-    const recent = avgInWindow(data, nowSec - 7 * DAY_SEC, nowSec);
-    const prev = avgInWindow(data, nowSec - 14 * DAY_SEC, nowSec - 7 * DAY_SEC);
+    // NOTE: the server list (`include_stats=true`) only carries the last 24h
+    // of 5-minute aggregates (`get_last_pings_for_servers`), so growth is
+    // measured inside that window: last 12h vs previous 12h. Comparing 7d vs
+    // previous 7d here always hit the no-baseline fallback (+100% everywhere).
+    const recent = avgInWindow(data, nowSec - 12 * 3600, nowSec);
+    const prev = avgInWindow(data, nowSec - 24 * 3600, nowSec - 12 * 3600);
     if (recent === null) return null;
     if (prev === null || prev < 1) {
-        // No baseline: only credit real activity, not 0 -> 2 blips.
+        // No baseline (server younger than ~12h of history): only credit real
+        // activity, not 0 -> 2 blips.
         return recent >= 5 ? 1 : 0;
     }
     return (recent - prev) / prev;
