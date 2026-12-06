@@ -26,7 +26,7 @@ export function DiscoverCard({ server, reasons }: DiscoverCardProps) {
     const isOnline = server.last_status === "online";
 
     return (
-        <div className="group flex h-full min-h-[300px] w-[260px] shrink-0 snap-start flex-col justify-between gap-3 rounded-2xl border border-border/80 bg-card/95 p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-md sm:w-[280px]">
+        <div className="group flex h-full min-h-[240px] w-full flex-col justify-between gap-3 rounded-2xl border border-border/80 bg-card/95 p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-md">
             <div className="flex items-start gap-3">
                 <ServerIcon
                     serverId={server.id}

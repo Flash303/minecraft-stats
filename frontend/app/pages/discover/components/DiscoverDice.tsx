@@ -1,13 +1,14 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { Dices, Eye, X } from "lucide-react";
-import type { Server } from "@/core/lib/api";
-import { getCategoryLabel } from "@/core/lib/server-taxonomy";
-import { SERVER_CATEGORIES } from "@/core/lib/server-taxonomy";
-import { useLanguage } from "@/core/contexts/LanguageContext";
-import { CategoryIcon } from "@/ui/components/TaxonomyIcons";
-import { DiscoverCard } from "./DiscoverCard";
+import { Check, Copy, Dices, Eye, X, TrendingUp, Sparkles, Gem } from "lucide-react";
 import type { ScoredServer } from "@/core/lib/discovery";
+import { SERVER_CATEGORIES, getCategoryLabel } from "@/core/lib/server-taxonomy";
+import { cn, getServerIp, formatNumber, resolveServerVersion } from "@/core/lib/utils";
+import { useCopyServerIp } from "@/core/hooks/useCopyServerIp";
+import { useLanguage } from "@/core/contexts/LanguageContext";
+import { ServerIcon } from "@/ui/components/ServerIcon";
+import { PlatformBadge } from "@/ui/components/PlatformBadge";
+import { TaxonomyBadges } from "@/ui/components/TaxonomyBadges";
 
 interface DiscoverDiceProps {
     pool: ScoredServer[];
@@ -16,76 +17,63 @@ interface DiscoverDiceProps {
     onResetDismissed: () => void;
 }
 
-function pickRandom<T>(list: T[], rand: () => number): T | null {
-    if (list.length === 0) return null;
-    return list[Math.floor(rand() * list.length)];
-}
-
-/** "Surprise me": 3 questions max, one big result, zap to never see again. */
+/** Compact "Surprise me": controls on one row, result as a full-width strip. */
 export function DiscoverDice({ pool, dismissedIds, onDismiss, onResetDismissed }: DiscoverDiceProps) {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const [category, setCategory] = useState<string>("any");
     const [platform, setPlatform] = useState<"all" | "java" | "bedrock">("all");
     const [roll, setRoll] = useState(0);
-    const [currentId, setCurrentId] = useState<number | null>(null);
 
     const filtered = useMemo(() => {
-        return pool.filter(({ server }: ScoredServer) => {
+        return pool.filter(({ server }) => {
             if (category !== "any" && !server.categories.includes(category)) return false;
             if (platform !== "all" && server.type !== platform) return false;
             return true;
         });
     }, [pool, category, platform]);
 
-    const current: Server | null = useMemo(() => {
+    const current = useMemo(() => {
         if (filtered.length === 0) return null;
-        // Deterministic-ish per roll: seed by roll counter so "relancer"
-        // always changes, but stays stable between re-renders.
-        let h = 2166136261;
-        const str = `${roll}`;
-        for (let i = 0; i < str.length; i++) {
-            h ^= str.charCodeAt(i);
-            h = Math.imul(h, 16777619);
-        }
-        const rand = (() => {
-            let a = (h ^ 0x9e3779b9) >>> 0;
-            return () => {
-                a |= 0;
-                a = (a + 0x6d2b79f5) | 0;
-                let tt = Math.imul(a ^ (a >>> 15), 1 | a);
-                tt = (tt + Math.imul(tt ^ (tt >>> 7), 61 | tt)) ^ tt;
-                return ((tt ^ (tt >>> 14)) >>> 0) / 4294967296;
-            };
-        })();
-        const explicit = currentId !== null ? filtered.find((s) => s.server.id === currentId)?.server : undefined;
-        if (roll === 0 && explicit) return explicit;
-        return pickRandom(filtered, rand)?.server ?? null;
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // Deterministic pick seeded by the roll counter: "relancer" always
+        // changes the result, but it stays stable between re-renders.
+        let a = (2166136261 ^ roll ^ filtered.length) >>> 0;
+        a = (Math.imul(a ^ (a >>> 15), 1 | a) + 0x6d2b79f5) | 0;
+        const mixed = (a + Math.imul(a ^ (a >>> 7), 61 | a)) ^ a;
+        const r = ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+        return filtered[Math.floor(r * filtered.length)] ?? null;
     }, [filtered, roll]);
 
-    const reroll = () => {
-        setCurrentId(null);
-        setRoll((r) => r + 1);
-    };
+    const server = current?.server;
+    const reasons = current?.reasons;
+    const { displayIp } = getServerIp(server?.ip ?? "", server?.port ?? 25565, server?.type);
+    const { copied, copy } = useCopyServerIp(server?.ip ?? "", server?.port ?? 25565, server?.type);
+    const displayVersion = server ? resolveServerVersion(server.last_version, server.last_protocol_version, server.type) : null;
 
+    const reroll = () => setRoll((r) => r + 1);
     const zap = () => {
-        if (current) {
-            onDismiss(current.id);
-            setCurrentId(null);
+        if (server) {
+            onDismiss(server.id);
             setRoll((r) => r + 1);
         }
     };
 
     return (
-        <section aria-label={t("discovery.dice.title")} className="flex flex-col gap-4 rounded-3xl border border-border/60 bg-gradient-to-br from-primary/5 via-card to-card p-5 sm:p-6">
-            <div className="flex flex-wrap items-center gap-2">
-                <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+        <section aria-label={t("discovery.dice.title")} className="flex flex-col gap-3 rounded-3xl border border-border/60 bg-gradient-to-br from-primary/5 via-card to-card p-4 sm:p-5">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                     <Dices aria-hidden="true" className="h-4 w-4" />
                 </span>
-                <div>
-                    <h2 className="text-base font-extrabold tracking-tight sm:text-lg">{t("discovery.dice.title")}</h2>
-                    <p className="text-xs text-muted-foreground sm:text-sm">{t("discovery.dice.subtitle")}</p>
+                <div className="min-w-0 flex-1">
+                    <h2 className="text-base font-extrabold tracking-tight">{t("discovery.dice.title")}</h2>
+                    <p className="truncate text-xs text-muted-foreground">
+                        {t("discovery.dice.subtitle")} • {filtered.length} {t("discovery.dice.candidates")}
+                    </p>
                 </div>
+                {dismissedIds.size > 0 && (
+                    <button onClick={onResetDismissed} className="shrink-0 text-xs font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
+                        {t("discovery.dice.reset", { count: String(dismissedIds.size) })}
+                    </button>
+                )}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -96,7 +84,7 @@ export function DiscoverDice({ pool, dismissedIds, onDismiss, onResetDismissed }
                         setRoll((r) => r + 1);
                     }}
                     aria-label={t("discovery.dice.category")}
-                    className="h-10 rounded-xl border border-border bg-background px-3 text-sm font-medium"
+                    className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-background px-3 text-sm font-medium sm:max-w-56 sm:flex-none"
                 >
                     <option value="any">{t("discovery.dice.anyCategory")}</option>
                     {SERVER_CATEGORIES.map((c) => (
@@ -113,7 +101,10 @@ export function DiscoverDice({ pool, dismissedIds, onDismiss, onResetDismissed }
                                 setPlatform(p);
                                 setRoll((r) => r + 1);
                             }}
-                            className={`rounded-lg px-3 py-1.5 transition-colors ${platform === p ? "bg-card font-bold shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+                            className={cn(
+                                "rounded-lg px-3 py-1.5 transition-colors",
+                                platform === p ? "bg-card font-bold shadow-sm" : "text-muted-foreground hover:text-foreground",
+                            )}
                         >
                             {p === "all" ? t("serverList.filters.all") : p === "java" ? "Java" : "Bedrock"}
                         </button>
@@ -126,41 +117,86 @@ export function DiscoverDice({ pool, dismissedIds, onDismiss, onResetDismissed }
                     <Dices aria-hidden="true" className="h-4 w-4" />
                     {t("discovery.dice.roll")}
                 </button>
-                {dismissedIds.size > 0 && (
-                    <button onClick={onResetDismissed} className="text-xs font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">
-                        {t("discovery.dice.reset", { count: String(dismissedIds.size) })}
-                    </button>
-                )}
             </div>
 
-            {current ? (
-                <div className="flex flex-col items-start gap-4 sm:flex-row">
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                        <CategoryIcon slug={current.categories[0] ?? "survival"} />
-                        <span>
-                            {filtered.length} {t("discovery.dice.candidates")}
-                        </span>
+            {server ? (
+                <div className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-background/70 p-3 sm:flex-row sm:items-center sm:gap-4 sm:p-4">
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                        <ServerIcon
+                            serverId={server.id}
+                            alt={t("alt.serverLogo", { name: server.name })}
+                            className="h-12 w-12 shrink-0 rounded-xl border border-border/60 object-cover"
+                        />
+                        <div className="flex min-w-0 flex-1 flex-col gap-1">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                <Link to={`/server/${server.id}`} prefetch="intent" className="truncate text-sm font-bold hover:text-primary">
+                                    {server.name}
+                                </Link>
+                                <span className="inline-flex items-center gap-1 text-xs font-extrabold tabular-nums text-success">
+                                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-success" />
+                                    {formatNumber(language, server.last_connected ?? 0)}
+                                </span>
+                                {reasons?.isNew && (
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-2xs font-bold text-primary">
+                                        <Sparkles aria-hidden="true" className="h-3 w-3" />
+                                        {t("discovery.reasons.new")}
+                                    </span>
+                                )}
+                                {reasons?.isRising && reasons.growthPct !== null && (
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-2xs font-bold text-success">
+                                        <TrendingUp aria-hidden="true" className="h-3 w-3" />+{Math.round(reasons.growthPct * 100)}%
+                                    </span>
+                                )}
+                                {reasons?.isGem && (
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-2xs font-bold text-warning">
+                                        <Gem aria-hidden="true" className="h-3 w-3" />
+                                        {t("discovery.reasons.gem")}
+                                    </span>
+                                )}
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2">
+                                <button
+                                    onClick={copy}
+                                    className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-border/50 bg-muted/50 px-1.5 py-0.5 font-mono text-2xs text-muted-foreground hover:text-primary"
+                                >
+                                    <span className="truncate">{displayIp}</span>
+                                    {copied ? <Check aria-hidden="true" className="h-3 w-3 shrink-0 text-success" /> : null}
+                                </button>
+                                {server.type && <PlatformBadge type={server.type} />}
+                                {displayVersion && <span className="text-2xs font-medium text-muted-foreground">{displayVersion}</span>}
+                                <span className="hidden min-w-0 md:block md:max-w-64">
+                                    <TaxonomyBadges categories={server.categories} languages={[]} maxCategories={2} />
+                                </span>
+                            </div>
+                        </div>
                     </div>
-                    <DiscoverCard server={current} />
-                    <div className="flex flex-wrap gap-2 sm:flex-col">
+                    <div className="flex shrink-0 items-center gap-2">
                         <Link
-                            to={`/server/${current.id}`}
-                            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-border bg-card px-4 text-sm font-semibold hover:bg-accent"
+                            to={`/server/${server.id}`}
+                            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-4 text-sm font-semibold whitespace-nowrap hover:bg-accent sm:flex-none"
                         >
                             <Eye aria-hidden="true" className="h-4 w-4" />
                             {t("discovery.spotlight.view")}
                         </Link>
                         <button
+                            onClick={copy}
+                            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-bold whitespace-nowrap text-primary-foreground hover:bg-primary/90"
+                        >
+                            <Copy aria-hidden="true" className="h-4 w-4" />
+                            {copied ? t("common.copied") : t("common.copy")}
+                        </button>
+                        <button
                             onClick={zap}
-                            className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-border/60 px-4 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+                            title={t("discovery.dice.dismiss")}
+                            aria-label={t("discovery.dice.dismiss")}
+                            className="inline-flex size-9 items-center justify-center rounded-xl border border-border/60 text-muted-foreground hover:bg-muted hover:text-foreground"
                         >
                             <X aria-hidden="true" className="h-4 w-4" />
-                            {t("discovery.dice.dismiss")}
                         </button>
                     </div>
                 </div>
             ) : (
-                <p className="rounded-xl border border-dashed py-8 text-center text-sm text-muted-foreground italic">
+                <p className="rounded-xl border border-dashed py-6 text-center text-sm text-muted-foreground italic">
                     {t("discovery.dice.empty")}
                 </p>
             )}

@@ -81,17 +81,17 @@ export function DiscoverSpotlight({ items, activeIndex, onSelect }: DiscoverSpot
                                 {server.name}
                             </Link>
                             <div className="flex flex-wrap items-center gap-2">
-                                {reasons.isNew && (
+                                {reasons?.isNew && (
                                     <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-2xs font-bold text-primary">
                                         {t("discovery.reasons.new")}
                                     </span>
                                 )}
-                                {reasons.isRising && reasons.growthPct !== null && (
+                                {reasons?.isRising && reasons.growthPct !== null && (
                                     <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-2xs font-bold text-success">
-                                        <TrendingUp aria-hidden="true" className="h-3 w-3" />+{Math.round(reasons.growthPct * 100)}% {t("discovery.reasons.risingSuffix")}
+                                        <TrendingUp aria-hidden="true" className="h-3 w-3" />+{Math.round((reasons.growthPct ?? 0) * 100)}% {t("discovery.reasons.risingSuffix")}
                                     </span>
                                 )}
-                                {reasons.isGem && (
+                                {reasons?.isGem && (
                                     <span className="inline-flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-2xs font-bold text-warning">
                                         <Gem aria-hidden="true" className="h-3 w-3" />
                                         {t("discovery.reasons.gem")}

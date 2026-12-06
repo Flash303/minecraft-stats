@@ -55,6 +55,7 @@ export default function DiscoverPage() {
     const { getToken, isSignedIn, isLoaded } = useAuth();
     const [spotlightIndex, setSpotlightIndex] = useState(0);
     const [dismissedIds, setDismissedIds] = useState<Set<number>>(loadDismissed);
+    const [activeTab, setActiveTab] = useState<"newcomers" | "rising" | "gems" | "change">("newcomers");
 
     const { data: servers = [], isPending, error } = useQuery({
         queryKey: SERVERS_QUERY_KEY,
@@ -131,34 +132,68 @@ export default function DiscoverPage() {
 
                     <DiscoverDice pool={discovery.spotlight.concat(discovery.newcomers, discovery.gems, discovery.rising)} dismissedIds={dismissedIds} onDismiss={handleDismiss} onResetDismissed={resetDismissed} />
 
-                    <DiscoverRail
-                        icon={<Sprout aria-hidden="true" className="h-4 w-4" />}
-                        title={t("discovery.rails.newcomers")}
-                        subtitle={t("discovery.rails.newcomersSub")}
-                        items={discovery.newcomers}
-                        emptyText={t("discovery.empty")}
-                    />
-                    <DiscoverRail
-                        icon={<TrendingUp aria-hidden="true" className="h-4 w-4" />}
-                        title={t("discovery.rails.rising")}
-                        subtitle={t("discovery.rails.risingSub")}
-                        items={discovery.rising}
-                        emptyText={t("discovery.empty")}
-                    />
-                    <DiscoverRail
-                        icon={<Gem aria-hidden="true" className="h-4 w-4" />}
-                        title={t("discovery.rails.gems")}
-                        subtitle={t("discovery.rails.gemsSub")}
-                        items={discovery.gems}
-                        emptyText={t("discovery.empty")}
-                    />
-                    <DiscoverRail
-                        icon={<Shuffle aria-hidden="true" className="h-4 w-4" />}
-                        title={t("discovery.rails.change")}
-                        subtitle={t("discovery.rails.changeSub")}
-                        items={discovery.changeOfPace}
-                        emptyText={t("discovery.empty")}
-                    />
+                    <nav aria-label={t("discovery.title")} className="flex gap-1 overflow-x-auto rounded-2xl border border-border/60 bg-card p-1">
+                        {(
+                            [
+                                { key: "newcomers", icon: <Sprout aria-hidden="true" className="h-4 w-4" />, title: t("discovery.rails.newcomers"), count: discovery.newcomers.length },
+                                { key: "rising", icon: <TrendingUp aria-hidden="true" className="h-4 w-4" />, title: t("discovery.rails.rising"), count: discovery.rising.length },
+                                { key: "gems", icon: <Gem aria-hidden="true" className="h-4 w-4" />, title: t("discovery.rails.gems"), count: discovery.gems.length },
+                                { key: "change", icon: <Shuffle aria-hidden="true" className="h-4 w-4" />, title: t("discovery.rails.change"), count: discovery.changeOfPace.length },
+                            ] as const
+                        ).map((tab) => (
+                            <button
+                                key={tab.key}
+                                onClick={() => setActiveTab(tab.key)}
+                                aria-pressed={activeTab === tab.key}
+                                className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl px-2 py-2.5 text-xs font-bold whitespace-nowrap transition-colors sm:text-sm ${
+                                    activeTab === tab.key ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                                }`}
+                            >
+                                {tab.icon}
+                                <span className="truncate">{tab.title}</span>
+                                <span className={`rounded-full px-1.5 py-0.5 font-mono text-2xs ${activeTab === tab.key ? "bg-primary-foreground/20" : "bg-muted"}`}>
+                                    {tab.count}
+                                </span>
+                            </button>
+                        ))}
+                    </nav>
+
+                    {activeTab === "newcomers" && (
+                        <DiscoverRail
+                            icon={<Sprout aria-hidden="true" className="h-4 w-4" />}
+                            title={t("discovery.rails.newcomers")}
+                            subtitle={t("discovery.rails.newcomersSub")}
+                            items={discovery.newcomers}
+                            emptyText={t("discovery.empty")}
+                        />
+                    )}
+                    {activeTab === "rising" && (
+                        <DiscoverRail
+                            icon={<TrendingUp aria-hidden="true" className="h-4 w-4" />}
+                            title={t("discovery.rails.rising")}
+                            subtitle={t("discovery.rails.risingSub")}
+                            items={discovery.rising}
+                            emptyText={t("discovery.empty")}
+                        />
+                    )}
+                    {activeTab === "gems" && (
+                        <DiscoverRail
+                            icon={<Gem aria-hidden="true" className="h-4 w-4" />}
+                            title={t("discovery.rails.gems")}
+                            subtitle={t("discovery.rails.gemsSub")}
+                            items={discovery.gems}
+                            emptyText={t("discovery.empty")}
+                        />
+                    )}
+                    {activeTab === "change" && (
+                        <DiscoverRail
+                            icon={<Shuffle aria-hidden="true" className="h-4 w-4" />}
+                            title={t("discovery.rails.change")}
+                            subtitle={t("discovery.rails.changeSub")}
+                            items={discovery.changeOfPace}
+                            emptyText={t("discovery.empty")}
+                        />
+                    )}
 
                     <p className="text-center text-2xs text-muted-foreground">
                         {t("discovery.rotation", { date: discovery.seedKey })} • {discovery.eligibleCount} / {discovery.totalCount}

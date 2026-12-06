@@ -8,23 +8,31 @@ interface DiscoverRailProps {
     subtitle: string;
     items: ScoredServer[];
     emptyText: string;
+    /** Max cards shown: keeps the page short, full-width grid instead of scroll. */
+    limit?: number;
 }
 
-/** Horizontal snap rail: the visual opposite of the home grid. */
-export function DiscoverRail({ icon, title, subtitle, items, emptyText }: DiscoverRailProps) {
+/** Compact full-width grid (no horizontal scroll, no dead space on the right). */
+export function DiscoverRail({ icon, title, subtitle, items, emptyText, limit = 8 }: DiscoverRailProps) {
     if (items.length === 0) return null;
+    const visible = items.slice(0, limit);
     return (
-        <section aria-label={title} className="flex flex-col gap-3">
+        <section aria-label={title} className="flex flex-col gap-4">
             <div className="flex items-center gap-2.5">
-                <span className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">{icon}</span>
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">{icon}</span>
                 <div className="min-w-0">
-                    <h2 className="truncate text-base font-extrabold tracking-tight text-foreground sm:text-lg">{title}</h2>
+                    <h2 className="truncate text-base font-extrabold tracking-tight text-foreground sm:text-lg">
+                        {title}{" "}
+                        <span className="ml-1 rounded-full bg-muted px-2 py-0.5 align-middle text-2xs font-bold text-muted-foreground">
+                            {items.length}
+                        </span>
+                    </h2>
                     <p className="truncate text-xs text-muted-foreground sm:text-sm">{subtitle}</p>
                 </div>
             </div>
-            {items.length > 0 ? (
-                <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pt-1 pb-3 sm:mx-0 sm:px-1">
-                    {items.map(({ server, reasons }) => (
+            {visible.length > 0 ? (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                    {visible.map(({ server, reasons }) => (
                         <DiscoverCard key={server.id} server={server} reasons={reasons} />
                     ))}
                 </div>
