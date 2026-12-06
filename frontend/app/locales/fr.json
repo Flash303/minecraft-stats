@@ -12,6 +12,7 @@
     "remove": "Retirer",
     "back": "Retour",
     "home": "Accueil",
+    "discover": "Découverte",
     "backToHome": "Retour à l'accueil",
     "copy": "Copier",
     "copied": "Copié !",
@@ -209,6 +210,47 @@
       "languages": "Langues",
       "declaredHint": "Déclarées par le propriétaire"
     }
+  },
+  "discovery": {
+    "seoTitle": "Découverte | Minecraft-Stats",
+    "seoDescription": "Découvre des serveurs Minecraft que tu ne connais pas encore : nouveautés, pépites confidentielles et serveurs en pleine montée.",
+    "kicker": "Sortir des sentiers battus",
+    "title": "Découverte",
+    "subtitle": "Pas les plus gros : des serveurs récents, confidentiels ou en pleine montée, avec la raison pour laquelle on te les montre. Tirage renouvelé chaque jour.",
+    "spotlight": {
+      "title": "Serveur du moment",
+      "why": "Pourquoi on te le montre ?",
+      "view": "Voir la fiche",
+      "history": "Activité récente"
+    },
+    "reasons": {
+      "new": "Nouveau",
+      "gem": "Pépite",
+      "risingSuffix": "en 7 j"
+    },
+    "dice": {
+      "title": "Surprends-moi",
+      "subtitle": "Choisis une envie, lance les dés.",
+      "category": "Catégorie",
+      "anyCategory": "Toutes les envies",
+      "roll": "Lancer les dés",
+      "dismiss": "Pas pour moi",
+      "reset": "Réafficher les {{count}} zappés",
+      "candidates": "candidats",
+      "empty": "Aucun candidat avec ces envies — essaie une autre catégorie."
+    },
+    "rails": {
+      "newcomers": "Nouveaux arrivants",
+      "newcomersSub": "Inscrits depuis moins de 3 semaines",
+      "rising": "En pleine montée",
+      "risingSub": "La plus forte progression sur 7 jours",
+      "gems": "Pépites confidentielles",
+      "gemsSub": "Peu de joueurs, mais stables et soignés",
+      "change": "Change d'air",
+      "changeSub": "Des catégories rares du catalogue"
+    },
+    "empty": "Pas assez de serveurs éligibles pour le moment.",
+    "rotation": "Tirage du {{date}}"
   },
   "comparison": {
     "title": "Comparaison de serveurs",

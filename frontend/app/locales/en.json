@@ -12,6 +12,7 @@
     "remove": "Remove",
     "back": "Back",
     "home": "Home",
+    "discover": "Discover",
     "backToHome": "Back to Home",
     "copy": "Copy",
     "copied": "Copied!",
@@ -209,6 +210,47 @@
       "languages": "Languages",
       "declaredHint": "Declared by the owner"
     }
+  },
+  "discovery": {
+    "seoTitle": "Discover | Minecraft-Stats",
+    "seoDescription": "Discover Minecraft servers you don't know yet: newcomers, hidden gems and fast-rising servers.",
+    "kicker": "Off the beaten path",
+    "title": "Discover",
+    "subtitle": "Not the biggest ones: recent, small-but-steady or fast-growing servers, with the reason we're showing them. Fresh picks every day.",
+    "spotlight": {
+      "title": "Server of the moment",
+      "why": "Why are we showing this?",
+      "view": "View details",
+      "history": "Recent activity"
+    },
+    "reasons": {
+      "new": "New",
+      "gem": "Hidden gem",
+      "risingSuffix": "in 7d"
+    },
+    "dice": {
+      "title": "Surprise me",
+      "subtitle": "Pick a vibe, roll the dice.",
+      "category": "Category",
+      "anyCategory": "Any vibe",
+      "roll": "Roll the dice",
+      "dismiss": "Not for me",
+      "reset": "Show {{count}} skipped again",
+      "candidates": "candidates",
+      "empty": "No candidates with these filters — try another category."
+    },
+    "rails": {
+      "newcomers": "Newcomers",
+      "newcomersSub": "Registered less than 3 weeks ago",
+      "rising": "Rising fast",
+      "risingSub": "Strongest 7-day growth",
+      "gems": "Hidden gems",
+      "gemsSub": "Few players, but stable and polished",
+      "change": "Change of pace",
+      "changeSub": "Rare categories from the catalogue"
+    },
+    "empty": "Not enough eligible servers yet.",
+    "rotation": "Draw of {{date}}"
   },
   "comparison": {
     "title": "Server Comparison",

@@ -3,6 +3,7 @@ import { type RouteConfig, index, route, layout } from "@react-router/dev/routes
 export default [
   layout("ui/layout/index.tsx", [
     index("pages/home/index.tsx"),
+    route("decouverte", "pages/discover/index.tsx"),
     route("server/:id", "pages/server-detail/index.tsx"),
     route("compare", "pages/compare/index.tsx"),
     route("account/*", "pages/account/index.tsx"),

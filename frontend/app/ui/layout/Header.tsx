@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
-import { ArrowLeftRight, House, LayoutDashboard, Menu, Search as SearchIcon, Server, X } from "lucide-react"
+import { ArrowLeftRight, Compass, House, LayoutDashboard, Menu, Search as SearchIcon, Server, X } from "lucide-react"
 import logo from "@/assets/logo.webp"
 import { ThemeToggle } from "./ThemeToggle"
 import { LanguageSelect } from "./LanguageSelect"
@@ -51,6 +51,7 @@ export function Header() {
     const navItems = useMemo<MobileNavItem[]>(() => {
         const items: MobileNavItem[] = [
             { to: "/", label: t("common.home"), icon: House },
+            { to: "/decouverte", label: t("common.discover"), icon: Compass },
             { to: "/compare", label: t("common.compare"), icon: ArrowLeftRight },
         ]
         if (isSignedIn)
