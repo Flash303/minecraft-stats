@@ -22,7 +22,7 @@ export function DiscoverDice({ pool, dismissedIds, onDismiss, onResetDismissed }
     const { t, language } = useLanguage();
     const [category, setCategory] = useState<string>("any");
     const [platform, setPlatform] = useState<"all" | "java" | "bedrock">("all");
-    const [roll, setRoll] = useState(0);
+    const [currentId, setCurrentId] = useState<number | null>(null);
 
     const filtered = useMemo(() => {
         return pool.filter(({ server }) => {
@@ -32,16 +32,16 @@ export function DiscoverDice({ pool, dismissedIds, onDismiss, onResetDismissed }
         });
     }, [pool, category, platform]);
 
+    // Explicit pick if still in the filtered pool, otherwise fall back to the
+    // first candidate (initial load, filter change) so the strip is never empty.
     const current = useMemo(() => {
         if (filtered.length === 0) return null;
-        // Deterministic pick seeded by the roll counter: "relancer" always
-        // changes the result, but it stays stable between re-renders.
-        let a = (2166136261 ^ roll ^ filtered.length) >>> 0;
-        a = (Math.imul(a ^ (a >>> 15), 1 | a) + 0x6d2b79f5) | 0;
-        const mixed = (a + Math.imul(a ^ (a >>> 7), 61 | a)) ^ a;
-        const r = ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
-        return filtered[Math.floor(r * filtered.length)] ?? null;
-    }, [filtered, roll]);
+        if (currentId !== null) {
+            const found = filtered.find((s) => s.server.id === currentId);
+            if (found) return found;
+        }
+        return filtered[0] ?? null;
+    }, [filtered, currentId]);
 
     const server = current?.server;
     const reasons = current?.reasons;
@@ -49,11 +49,19 @@ export function DiscoverDice({ pool, dismissedIds, onDismiss, onResetDismissed }
     const { copied, copy } = useCopyServerIp(server?.ip ?? "", server?.port ?? 25565, server?.type);
     const displayVersion = server ? resolveServerVersion(server.last_version, server.last_protocol_version, server.type) : null;
 
-    const reroll = () => setRoll((r) => r + 1);
+    const reroll = () => {
+        if (filtered.length === 0) return;
+        const exclude = current?.server.id;
+        const candidates = exclude != null && filtered.length > 1 ? filtered.filter((s) => s.server.id !== exclude) : filtered;
+        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+        if (pick) setCurrentId(pick.server.id);
+    };
     const zap = () => {
         if (server) {
             onDismiss(server.id);
-            setRoll((r) => r + 1);
+            const remaining = filtered.filter((s) => s.server.id !== server.id);
+            const pick = remaining.length > 0 ? remaining[Math.floor(Math.random() * remaining.length)] : null;
+            setCurrentId(pick ? pick.server.id : null);
         }
     };
 
@@ -81,7 +89,7 @@ export function DiscoverDice({ pool, dismissedIds, onDismiss, onResetDismissed }
                     value={category}
                     onChange={(e) => {
                         setCategory(e.target.value);
-                        setRoll((r) => r + 1);
+                        setCurrentId(null);
                     }}
                     aria-label={t("discovery.dice.category")}
                     className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-background px-3 text-sm font-medium sm:max-w-56 sm:flex-none"
@@ -99,7 +107,7 @@ export function DiscoverDice({ pool, dismissedIds, onDismiss, onResetDismissed }
                             key={p}
                             onClick={() => {
                                 setPlatform(p);
-                                setRoll((r) => r + 1);
+                                setCurrentId(null);
                             }}
                             className={cn(
                                 "rounded-lg px-3 py-1.5 transition-colors",
