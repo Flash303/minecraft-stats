@@ -51,30 +51,38 @@ async fn main() {
         "postgres://anuser:password@localhost:5432/minecraft-stats".to_string()
     });
 
-    let result =
-        PostgresRepository::from_url_with_config(database_url, PgPoolConfig::for_api_from_env())
-            .await;
-    if let Err(err) = result {
-        info!("Error on database init: {}", err);
-        return;
-    }
-    let repository = result.unwrap();
+    let repository = match PostgresRepository::from_url_with_config(
+        database_url,
+        PgPoolConfig::for_api_from_env(),
+    )
+    .await
+    {
+        Ok(rs) => rs,
+        Err(err) => {
+            info!("Error on database init: {}", err);
+            return;
+        }
+    };
 
     // Init clerk - Auth
-    let clerk_instance = env::var("CLERK_URL");
-    if clerk_instance.is_err() {
-        info!("Please provide a CLERK_URL environment variable.");
-        return;
-    }
-    let clerk_instance = clerk_instance.unwrap();
+    let clerk_instance = match env::var("CLERK_URL") {
+        Ok(rs) => rs,
+        Err(_) => {
+            info!("Please provide a CLERK_URL environment variable.");
+            return;
+        }
+    };
 
-    let result =
-        fetch_clerk_jwks(format!("{}/.well-known/jwks.json", clerk_instance).as_str()).await;
-    if let Err(err) = result {
-        info!("Error on clerk init: {}", err);
-        return;
-    }
-    let keys = result.unwrap();
+    let keys = match fetch_clerk_jwks(format!("{}/.well-known/jwks.json", clerk_instance).as_str())
+        .await
+    {
+        Ok(rs) => rs,
+        Err(err) => {
+            info!("Error on clerk init: {}", err);
+            return;
+        }
+    };
+
     let jwks_store = JwksStore::new(format!("{}/.well-known/jwks.json", clerk_instance), keys);
 
     // Init clerk - API
@@ -96,12 +104,13 @@ async fn main() {
     }
 
     // Init Pinger (for server add)
-    let pinger = MinecraftPinger::new();
-    if let Err(err) = pinger {
-        info!("Error on pinger init: {}", err);
-        return;
-    }
-    let pinger = pinger.unwrap();
+    let pinger = match MinecraftPinger::new() {
+        Ok(rs) => rs,
+        Err(err) => {
+            info!("Error on pinger init: {}", err);
+            return;
+        }
+    };
 
     // Init the main rest api
     let cors = CorsLayer::new()
