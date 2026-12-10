@@ -85,8 +85,6 @@ pub async fn get_laby_infos(state: &AppState, current_server: &Server) -> Option
     None
 }
 
-/// Réponse décodée en valeurs brutes : une entrée invalide ne doit pas
-/// invalider les ~560 autres. On parse chaque serveur séparément plus bas.
 #[derive(Deserialize, Default)]
 struct LabyServersResponse {
     #[serde(default, alias = "serverGroups")]
@@ -166,7 +164,6 @@ pub struct ServerInfo {
     pub partner: bool,
 }
 
-/// Même principe que ci-dessus : on ne jette pas tout si une entrée change.
 #[derive(Deserialize, Default)]
 struct LabyPartnerResponse {
     #[serde(default)]
