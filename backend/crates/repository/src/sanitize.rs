@@ -21,7 +21,7 @@ pub fn clean_str(s: &str) -> String {
 }
 
 pub fn clean_optional_str(opt: Option<&str>) -> Option<String> {
-    opt.map(|s| clean_str(s))
+    opt.map(clean_str)
 }
 
 pub fn clean_json(value: Value) -> Value {
