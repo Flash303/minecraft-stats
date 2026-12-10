@@ -5,6 +5,7 @@ use minecraft_pinger::{
 use repository::{
     duplicate_detection::DuplicateDetectionService,
     models::server::{Server, ServerStatus},
+    sanitize::{clean_json, clean_optional_string, clean_string},
 };
 use serde::Serialize;
 
@@ -15,7 +16,7 @@ impl PingerTask {
         server.last_status = Some(ServerStatus::Online);
         server.last_connected = Some(ping.current_players);
         server.last_max_players = Some(ping.max_players as i32);
-        server.last_version = Some(ping.version);
+        server.last_version = Some(clean_string(ping.version));
         server.last_ping_time = Some(ping.latency);
         server.last_protocol_version = Some(ping.protocol_version as i64);
 
@@ -28,7 +29,7 @@ impl PingerTask {
         server.last_status = Some(ServerStatus::Online);
         server.last_connected = ping.players.as_ref().map(|p| p.online);
         server.last_max_players = ping.players.as_ref().map(|p| p.max);
-        server.last_version = Some(ping.version.name);
+        server.last_version = Some(clean_string(ping.version.name));
         server.last_ping_time = Some(ping.latency);
         server.last_protocol_version = ping.version.protocol.map(i64::from);
         server.last_sample = Self::player_sample(&ping.players);
@@ -40,7 +41,7 @@ impl PingerTask {
 
     async fn refresh_endpoint(server: &mut Server, connected_addr: Option<String>) {
         if let Some(addr) = connected_addr {
-            server.resolved_endpoint = Some(addr);
+            server.resolved_endpoint = Some(clean_string(addr));
         } else if server.resolved_endpoint.is_none() {
             server.resolved_endpoint =
                 DuplicateDetectionService::resolve_endpoint(server.ip.as_str(), server.port).await;
@@ -52,17 +53,19 @@ impl PingerTask {
         if sample.is_empty() {
             return None;
         }
-        Some(
-            sample
-                .iter()
-                .map(|p| p.name.as_str())
-                .collect::<Vec<_>>()
-                .join("\n"),
-        )
+        let joined = sample
+            .iter()
+            .map(|p| p.name.as_str().replace('\0', ""))
+            .collect::<Vec<_>>()
+            .join("\n");
+        if joined.is_empty() {
+            return None;
+        }
+        Some(joined)
     }
 
     fn apply_motd(server: &mut Server, motd: &impl Serialize) {
-        let value = serde_json::to_value(motd).ok();
+        let value = serde_json::to_value(motd).ok().map(clean_json);
         if server.last_motd == value {
             return;
         }
@@ -71,6 +74,7 @@ impl PingerTask {
     }
 
     fn apply_favicon(server: &mut Server, favicon: Option<String>) {
+        let favicon = clean_optional_string(favicon);
         if server.forced_favicon || server.last_favicon == favicon {
             return;
         }
