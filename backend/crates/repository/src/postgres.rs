@@ -11,6 +11,7 @@ use crate::models::web_push::{
     DraftWebPushSubscription, WebPushSubscription, WebPushSubscriptionRow,
 };
 use crate::repository::Repository;
+use crate::sanitize::{clean_optional_json, clean_optional_string, clean_str, clean_string};
 use async_trait::async_trait;
 use futures::stream::StreamExt;
 use log::{info, warn};
@@ -301,13 +302,13 @@ impl Repository for PostgresRepository {
             "INSERT INTO servers (name, ip, user_id, port, favicon_hash, motd_hash, resolved_endpoint, type, categories, languages)
                     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
                     RETURNING *")
-            .bind(server.name)
-            .bind(server.ip)
+            .bind(clean_string(server.name))
+            .bind(clean_string(server.ip))
             .bind(server.user_id.unwrap())
             .bind(server.port as i32)
             .bind(server.favicon_hash)
             .bind(server.motd_hash)
-            .bind(server.resolved_endpoint)
+            .bind(clean_optional_string(server.resolved_endpoint))
             .bind(server.server_type)
             .bind(server.categories)
             .bind(server.languages)
@@ -327,7 +328,7 @@ impl Repository for PostgresRepository {
         let row: ServerRow =
             sqlx::query_as("UPDATE servers SET name = COALESCE($2, name), categories = COALESCE($3, categories), languages = COALESCE($4, languages) WHERE id = $1 RETURNING *")
                 .bind(server_id as i32)
-                .bind(name)
+                .bind(name.map(clean_str))
                 .bind(categories)
                 .bind(languages)
                 .fetch_one(&self.pool)
@@ -357,7 +358,7 @@ impl Repository for PostgresRepository {
             "UPDATE servers SET last_favicon = $2, favicon_hash = $3, forced_favicon = $4 WHERE id = $1",
         )
         .bind(server_id as i32)
-        .bind(favicon)
+        .bind(favicon.map(clean_str))
         .bind(favicon_hash)
         .bind(forced)
         .execute(&self.pool)
@@ -375,9 +376,9 @@ impl Repository for PostgresRepository {
     ) -> Result<(), RepositoryError> {
         sqlx::query("UPDATE servers SET ip = $2, port = $3, resolved_endpoint = $4 WHERE id = $1")
             .bind(server_id as i32)
-            .bind(ip)
+            .bind(clean_str(ip))
             .bind(port as i32)
-            .bind(resolved_endpoint)
+            .bind(resolved_endpoint.map(clean_str))
             .execute(&self.pool)
             .await?;
 
@@ -425,16 +426,16 @@ impl Repository for PostgresRepository {
             ids.push(u.server_id as i32);
             statuses.push(u.last_status.clone());
             last_connected.push(u.last_connected);
-            versions.push(u.last_version.clone());
+            versions.push(clean_optional_string(u.last_version.clone()));
             last_max_players.push(u.last_max_players);
-            last_motds.push(u.last_motd.clone());
+            last_motds.push(clean_optional_json(u.last_motd.clone()));
             motd_hashes.push(u.motd_hash.clone());
             last_ping_times.push(u.last_ping_time);
-            last_samples.push(u.last_sample.clone());
+            last_samples.push(clean_optional_string(u.last_sample.clone()));
             last_protocol_versions.push(u.last_protocol_version);
-            favicons.push(u.last_favicon.clone());
+            favicons.push(clean_optional_string(u.last_favicon.clone()));
             favicon_hashes.push(u.favicon_hash.clone());
-            endpoints.push(u.resolved_endpoint.clone());
+            endpoints.push(clean_optional_string(u.resolved_endpoint.clone()));
         }
 
         sqlx::query(
