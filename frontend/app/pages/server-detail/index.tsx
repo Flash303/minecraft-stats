@@ -1,4 +1,4 @@
-import { useEffect, useMemo, lazy, Suspense } from "react"
+import { useEffect, useMemo } from "react"
 import { Link, useLoaderData, useRouteError } from "react-router"
 import type { LoaderFunctionArgs, MetaFunction } from "react-router"
 import { fetchServer, getServerIconUrl } from "@/core/lib/api"
@@ -6,11 +6,8 @@ import type { Server } from "@/core/lib/api"
 import { APP_URL } from "@/core/lib/config"
 import { applyDocumentMeta, getServerDocumentMeta, serverFaviconLink, syncServerFavicon, type Language, type RouteMetaHandle } from "@/core/lib/seo-meta"
 
-const PlayerChart = lazy(() =>
-    import("@/pages/server-detail/components/PlayerChart").then((m) => ({
-        default: m.PlayerChart
-    }))
-)
+// Keep static: lazy loading shows an empty Suspense fallback on hydration refresh.
+import { PlayerChart } from "@/pages/server-detail/components/PlayerChart"
 import { ServerDetailHeader } from "@/pages/server-detail/components/ServerDetailHeader"
 import { TimeIntervalSelector } from "@/ui/components/TimeIntervalSelector"
 import { StatsSection } from "@/pages/server-detail/components/StatsSection"
@@ -147,7 +144,7 @@ export default function ServerDetail() {
         appliedRange, appliedInterval, appliedCustomRange,
         timeLimits, visibleRange, setVisibleRange,
         isChartZoomed,
-        backgroundUrl, labyBackground, isRateLimited
+        backgroundUrl, labyBackground, isRateLimited, retry
     } = useServerData(initialServer, initialRecords, initialFrom);
     const TIME_RANGES = useMemo(() => getTimeRanges(t), [t])
     const INTERVALS = useMemo(() => getIntervals(t), [t])
@@ -324,75 +321,70 @@ export default function ServerDetail() {
                     </div>
 
                     <div className="w-full">
-                        <Suspense
-                            fallback={
-                                <div className="flex min-h-[340px] w-full items-center justify-center sm:min-h-[500px]"></div>
+                        <PlayerChart
+                            isLoading={loadingRecords || isPending}
+                            overlay={
+                                (loadingRecords || isPending) && (
+                                    <ChartLoadingOverlay>
+                                        {isCustomRangeIncomplete ? (
+                                            <p className="text-muted-foreground text-sm font-medium">
+                                                {t("serverDetail.selectCustomRange")}
+                                            </p>
+                                        ) : (
+                                            <ChartLoadingSpinner label={t("serverDetail.chartLoading")} />
+                                        )}
+                                    </ChartLoadingOverlay>
+                                )
                             }
-                        >
-                            <PlayerChart
-                                isLoading={loadingRecords || isPending}
-                                overlay={
-                                    (loadingRecords || isPending) && (
-                                        <ChartLoadingOverlay>
-                                            {isCustomRangeIncomplete ? (
-                                                <p className="text-muted-foreground text-sm font-medium">
-                                                    {t("serverDetail.selectCustomRange")}
-                                                </p>
-                                            ) : (
-                                                <ChartLoadingSpinner label={t("serverDetail.chartLoading")} />
-                                            )}
-                                        </ChartLoadingOverlay>
-                                    )
-                                }
-                                data={records}
-                                    serverName={server.name}
-                                    interval={appliedInterval}
-                                    timeRange={timeLimits}
-                                    isRateLimited={isRateLimited}
-                                    zoomResetId={`${selectedRange}-${customRange?.from?.getTime()}-${customRange?.to?.getTime()}`}
-                                    onVisibleRangeChange={(min, max) =>
-                                        setVisibleRange({ min, max })
-                                    }
-                                    onZoomChange={(z) => {
-                                        // eslint-disable-next-line react-hooks/immutability
-                                        isChartZoomed.current = z;
-                                    }}
-                                    timeSelector={
-                                        <TimeIntervalSelector
-                                            selectedRange={selectedRange}
-                                            setSelectedRange={setSelectedRange}
-                                            selectedInterval={selectedInterval}
-                                            setSelectedInterval={setSelectedInterval}
-                                            customRange={customRange}
-                                            setCustomRange={setCustomRange}
-                                            timeRanges={TIME_RANGES}
-                                            intervals={INTERVALS}
-                                            containerClassName="w-full lg:w-auto"
-                                            t={t}
-                                        />
-                                    }
-                                    header={
-                                        <h2 className="flex w-full flex-col gap-1 text-lg font-semibold sm:flex-row sm:items-center sm:gap-2">
-                                            <div className="flex items-center gap-2 truncate">
-                                                <BarChart className="text-primary h-5 w-5 shrink-0" />
-                                                <span className="truncate">
-                                                    {t(
-                                                        "serverDetail.playerHistory"
-                                                    )}
-                                                </span>
-                                            </div>
-                                            {isOnline && (
-                                                <span className="text-muted-foreground text-sm font-normal sm:whitespace-nowrap">
-                                                    (
-                                                    {formatNumber(language, server.last_connected ?? 0)}{" "}
-                                                    {t("common.currentPlayers")}
-                                                    )
-                                                </span>
-                                            )}
-                                        </h2>
-                                    }
+                            data={records}
+                            serverName={server.name}
+                            interval={appliedInterval}
+                            timeRange={timeLimits}
+                            isRateLimited={isRateLimited}
+                            onRetry={retry}
+                            zoomResetId={`${selectedRange}-${customRange?.from?.getTime()}-${customRange?.to?.getTime()}`}
+                            onVisibleRangeChange={(min, max) =>
+                                setVisibleRange({ min, max })
+                            }
+                            onZoomChange={(z) => {
+                                // eslint-disable-next-line react-hooks/immutability
+                                isChartZoomed.current = z;
+                            }}
+                            timeSelector={
+                                <TimeIntervalSelector
+                                    selectedRange={selectedRange}
+                                    setSelectedRange={setSelectedRange}
+                                    selectedInterval={selectedInterval}
+                                    setSelectedInterval={setSelectedInterval}
+                                    customRange={customRange}
+                                    setCustomRange={setCustomRange}
+                                    timeRanges={TIME_RANGES}
+                                    intervals={INTERVALS}
+                                    containerClassName="w-full lg:w-auto"
+                                    t={t}
                                 />
-                            </Suspense>
+                            }
+                            header={
+                                <h2 className="flex w-full flex-col gap-1 text-lg font-semibold sm:flex-row sm:items-center sm:gap-2">
+                                    <div className="flex items-center gap-2 truncate">
+                                        <BarChart className="text-primary h-5 w-5 shrink-0" />
+                                        <span className="truncate">
+                                            {t(
+                                                "serverDetail.playerHistory"
+                                            )}
+                                        </span>
+                                    </div>
+                                    {isOnline && (
+                                        <span className="text-muted-foreground text-sm font-normal sm:whitespace-nowrap">
+                                            (
+                                            {formatNumber(language, server.last_connected ?? 0)}{" "}
+                                            {t("common.currentPlayers")}
+                                            )
+                                        </span>
+                                    )}
+                                </h2>
+                            }
+                        />
                     </div>
 
                     <div className="flex flex-col gap-8 lg:flex-row">

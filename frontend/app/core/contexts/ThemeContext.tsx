@@ -34,10 +34,26 @@ export function ThemeProvider({ children, serverTheme }: { children: ReactNode, 
     useEffect(() => {
         document.cookie = `theme=${theme}; path=/; max-age=31536000; SameSite=Lax`
         document.documentElement.classList.toggle("dark", theme === "dark")
+        // The media-based metas in root.tsx follow the OS preference only;
+        // override their content so browser chrome follows the chosen theme.
+        const themeColor = theme === "dark" ? "#09090b" : "#f4f4f5"
+        document
+            .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+            .forEach((meta) => {
+                meta.content = themeColor
+            })
     }, [theme])
 
-    const toggleTheme = () =>
-        setTheme((prev) => (prev === "light" ? "dark" : "light"))
+    const toggleTheme = () => {
+        const next: Theme = theme === "light" ? "dark" : "light"
+        // Apply the class synchronously BEFORE React re-renders consumers:
+        // chart colors resolve CSS variables during render/effects, and those
+        // run before this provider's passive effect would toggle the class.
+        if (typeof document !== "undefined") {
+            document.documentElement.classList.toggle("dark", next === "dark")
+        }
+        setTheme(next)
+    }
 
     return (
         <ThemeContext.Provider value={{ theme, toggleTheme }}>

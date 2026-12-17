@@ -36,7 +36,8 @@
     "enter": "Uđi",
     "noData": "Nema podataka",
     "noDataForRange": "Nema podataka za ovaj period",
-    "rateLimited": "Sačekaj malo...",
+    "rateLimited": "Previše ste brzi, pokušajte ponovo.",
+    "retry": "Pokušaj ponovo",
     "cancel": "Otkaži",
     "pagination": {
       "previous": "Prethodna",

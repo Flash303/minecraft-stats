@@ -10,6 +10,39 @@ export interface TooltipPluginOptions {
     deps?: unknown[];
 }
 
+export interface TooltipPositionInput {
+    cursorLeft: number;
+    cursorTop: number;
+    overRectLeft: number;
+    tooltipWidth: number;
+    viewportWidth: number;
+}
+
+/** Computes tooltip coordinates relative to u.over while clamping horizontally within the viewport. */
+export function computeTooltipPosition({
+    cursorLeft,
+    cursorTop,
+    overRectLeft,
+    tooltipWidth,
+    viewportWidth,
+}: TooltipPositionInput): { left: number; top: number } {
+    const margin = 10;
+    const offset = 15;
+    let viewportLeft = overRectLeft + cursorLeft + offset;
+
+    if (viewportLeft + tooltipWidth > viewportWidth - margin) {
+        viewportLeft = overRectLeft + cursorLeft - tooltipWidth - offset;
+    }
+    if (viewportLeft < margin) {
+        viewportLeft = margin;
+    }
+
+    return {
+        left: viewportLeft - overRectLeft,
+        top: cursorTop - offset,
+    };
+}
+
 /** Custom HTML tooltip following the cursor (coalesced to one frame per paint). */
 export function useTooltipPlugin({ language, t, renderRowsHtml, tooltipWidth = 160, deps = [] }: TooltipPluginOptions) {
     const tooltipRef = useRef<HTMLDivElement | null>(null);
@@ -50,32 +83,28 @@ export function useTooltipPlugin({ language, t, renderRowsHtml, tooltipWidth = 1
                 lastRenderedIdx = idx;
             }
 
-            const left = u.cursor.left ?? 0;
-            const top = u.cursor.top ?? 0;
-            const rect = u.over.getBoundingClientRect();
-
-            let tooltipLeft = rect.left + left + 15;
-            const actualTooltipWidth = overlay.offsetWidth || tooltipWidth;
-
-            if (tooltipLeft + actualTooltipWidth > window.innerWidth - 10) {
-                tooltipLeft = rect.left + left - actualTooltipWidth - 15;
-            }
-            if (tooltipLeft < 10) {
-                tooltipLeft = 10;
-            }
-
-            overlay.style.left = `${tooltipLeft}px`;
-            overlay.style.top = `${rect.top + top - 15}px`;
             overlay.style.display = "block";
+
+            const rect = u.over.getBoundingClientRect();
+            const pos = computeTooltipPosition({
+                cursorLeft: u.cursor.left ?? 0,
+                cursorTop: u.cursor.top ?? 0,
+                overRectLeft: rect.left,
+                tooltipWidth: overlay.offsetWidth || tooltipWidth,
+                viewportWidth: window.innerWidth,
+            });
+
+            overlay.style.left = `${pos.left}px`;
+            overlay.style.top = `${pos.top}px`;
         };
 
         return {
             hooks: {
                 init: (u: uPlot) => {
                     const el = document.createElement("div");
-                    el.className = `pointer-events-none absolute z-50 rounded-xl border border-border bg-popover/90 px-3.5 py-2.5 text-xs text-popover-foreground shadow-2xl backdrop-blur-md font-sans leading-relaxed min-w-[${tooltipWidth}px] transition-opacity duration-150`;
+                    el.className = "pointer-events-none absolute z-50 rounded-xl border border-border bg-popover/90 px-3.5 py-2.5 text-xs text-popover-foreground shadow-2xl backdrop-blur-md font-sans leading-relaxed max-w-[calc(100vw-20px)] transition-opacity duration-150";
                     el.style.display = "none";
-                    el.style.position = "fixed";
+                    el.style.minWidth = `${tooltipWidth}px`;
                     u.over.appendChild(el);
                     overlay = el;
                     tooltipRef.current = el;

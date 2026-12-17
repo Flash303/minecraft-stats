@@ -36,7 +36,8 @@
     "enter": "Vào",
     "noData": "Không có dữ liệu",
     "noDataForRange": "Không có dữ liệu cho giai đoạn này",
-    "rateLimited": "Vui lòng đợi một chút...",
+    "rateLimited": "Bạn thao tác quá nhanh, vui lòng thử lại.",
+    "retry": "Thử lại",
     "cancel": "Hủy",
     "pagination": {
       "previous": "Trước",

@@ -32,6 +32,8 @@ export interface UseCompareRecordsResult {
     serverNames: string[]
     timeRange: CompareTimeRange
     loadingRecords: boolean
+    isRateLimited: boolean
+    retry: () => void
     zoomResetId: string
     isChartZoomedRef: React.MutableRefObject<boolean>
 }
@@ -91,6 +93,10 @@ export function useCompareRecords(): UseCompareRecordsResult {
                 return fetchRecords(server.id, from, selectedInterval, token ?? undefined)
             },
             enabled: isLoaded && rangeReady && from > 0,
+            retry: (failureCount: number, error: unknown) =>
+                !(error instanceof Error && error.message === "RATE_LIMIT") && failureCount < 1,
+            refetchOnWindowFocus: (query: { state: { error: unknown } }) =>
+                !(query.state.error instanceof Error && query.state.error.message === "RATE_LIMIT"),
         })),
     })
 
@@ -110,6 +116,14 @@ export function useCompareRecords(): UseCompareRecordsResult {
         rangeReady &&
         from > 0 &&
         recordQueries.some(q => q.isFetching || q.isPending)
+
+    const isRateLimited = recordQueries.some(
+        q => q.error instanceof Error && q.error.message === "RATE_LIMIT"
+    )
+
+    const retry = useCallback(() => {
+        void queryClient.refetchQueries({ queryKey: ["compare-record"], type: "active" })
+    }, [queryClient])
 
     const removeServer = (serverId: number) => {
         setSelectedServers(prev => prev.filter(s => s.id !== serverId))
@@ -172,6 +186,8 @@ export function useCompareRecords(): UseCompareRecordsResult {
         serverNames,
         timeRange,
         loadingRecords,
+        isRateLimited,
+        retry,
         zoomResetId,
         isChartZoomedRef,
     }

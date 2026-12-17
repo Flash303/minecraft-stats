@@ -36,7 +36,8 @@
     "enter": "进入",
     "noData": "暂无数据",
     "noDataForRange": "该范围内无数据",
-    "rateLimited": "请稍等片刻...",
+    "rateLimited": "您操作得太快了，请重试。",
+    "retry": "重试",
     "cancel": "取消",
     "pagination": {
       "previous": "上一页",

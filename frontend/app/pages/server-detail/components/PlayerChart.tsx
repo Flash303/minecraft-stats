@@ -33,11 +33,12 @@ interface PlayerChartProps {
     timeSelector?: React.ReactNode
     zoomResetId?: string
     isRateLimited?: boolean
+    onRetry?: () => void
     isLoading?: boolean
     overlay?: React.ReactNode
 }
 
-export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRangeChange, onZoomChange, header, timeSelector, zoomResetId, isRateLimited, isLoading, overlay }: PlayerChartProps) {
+export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRangeChange, onZoomChange, header, timeSelector, zoomResetId, isRateLimited, onRetry, isLoading, overlay }: PlayerChartProps) {
     const { theme } = useTheme()
     const { language, t } = useLanguage()
     const chartRef = useRef<uPlot | null>(null)
@@ -54,18 +55,18 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
         language,
         t,
         tooltipWidth: 180,
-        deps: [],
+        deps: [theme],
         renderRowsHtml: (u, idx) => {
             const yVal = u.data[1][idx]
             if (yVal == null) return ""
 
-            const strokeColor = resolveToken("--primary")
+            const strokeColor = resolveToken("--info")
 
             return `
                 <div class="flex items-center gap-2 py-0.5">
                     <div class="w-2.5 h-2.5 rounded-full shadow-sm shrink-0" style="background-color: ${strokeColor}"></div>
                     <div class="flex items-center gap-1.5">
-                        <span class="font-bold text-white">${formatNumber(language, Math.round(yVal))}</span>
+                        <span class="font-bold text-popover-foreground">${formatNumber(language, Math.round(yVal))}</span>
                         <span class="text-muted-foreground text-2xs uppercase">${t("common.players")}</span>
                     </div>
                 </div>
@@ -171,14 +172,30 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                 </div>
                 <div className="relative w-full bg-card p-4 rounded-xl border shadow-sm min-h-[332px] sm:min-h-[482px] flex items-center justify-center">
                     {overlay}
-                    <div className={cn(
-                        "w-full transition-opacity duration-200 flex items-center justify-center",
-                        isLoading ? "opacity-30 pointer-events-none" : "opacity-100"
-                    )}>
-                        <p className="text-center py-4 text-muted-foreground font-medium">
-                            {isRateLimited ? t("common.rateLimited") : t("common.noDataForRange")}
-                        </p>
-                    </div>
+                    {!isLoading && (
+                        <div className="w-full flex items-center justify-center">
+                            {isRateLimited ? (
+                                <div className="flex flex-col items-center gap-3 py-4 text-center">
+                                    <p className="text-muted-foreground font-medium">
+                                        {t("common.rateLimited")}
+                                    </p>
+                                    {onRetry && (
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            onClick={onRetry}
+                                        >
+                                            {t("common.retry")}
+                                        </Button>
+                                    )}
+                                </div>
+                            ) : (
+                                <p className="text-center py-4 text-muted-foreground font-medium">
+                                    {t("common.noDataForRange")}
+                                </p>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
         )

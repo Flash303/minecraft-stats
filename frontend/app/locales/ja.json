@@ -36,7 +36,8 @@
     "enter": "入る",
     "noData": "データがありません",
     "noDataForRange": "この期間のデータはありません",
-    "rateLimited": "少々お待ちください...",
+    "rateLimited": "操作が速すぎます。もう一度お試しください。",
+    "retry": "再試行",
     "cancel": "キャンセル",
     "pagination": {
       "previous": "前へ",

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, useCallback } from "react"
 import { useParams } from "react-router"
 import { useAuth } from "@clerk/react"
 import { fetchRecords, fetchServer } from "@/core/lib/api"
@@ -29,6 +29,7 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
         customFrom?: number
         customTo?: number
         isLoaded?: boolean
+        isSignedIn?: boolean
         refreshCount?: number
     }>({ refreshCount: 0 })
 
@@ -49,6 +50,21 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
     const lunarBackground = server?.client_infos?.lunar?.background
     const backgroundUrl = labyBackground || lunarBackground
 
+    const isChartZoomed = useRef(false)
+    const fetchGenerationRef = useRef(0)
+    const pendingRecordsReadyRef = useRef(false)
+    // Event listeners read loading state through a ref to avoid stale closures.
+    const loadingRecordsRef = useRef(loadingRecords)
+    const updateLoadingRecords = useCallback((value: boolean) => {
+        loadingRecordsRef.current = value
+        setLoadingRecords(value)
+    }, [])
+    const finishPendingRecordsLoad = useCallback(() => {
+        if (!pendingRecordsReadyRef.current) return
+        pendingRecordsReadyRef.current = false
+        updateLoadingRecords(false)
+    }, [updateLoadingRecords])
+
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setServer(initialServer)
@@ -56,10 +72,10 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
         setLoadedFrom(initialFrom || Infinity)
         setRecords([])
         setLoading(!initialServer)
-    }, [id, initialServer, initialRecords, initialFrom])
-
-    const isChartZoomed = useRef(false)
-    const fetchGenerationRef = useRef(0)
+        setIsRateLimited(false)
+        pendingRecordsReadyRef.current = false
+        updateLoadingRecords(!(initialRecords && initialRecords.length > 0))
+    }, [id, initialServer, initialRecords, initialFrom, updateLoadingRecords])
 
     useEffect(() => {
         if (!id) return
@@ -71,14 +87,30 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
             customFrom: customRange?.from?.getTime(),
             customTo: customRange?.to?.getTime(),
             isLoaded,
+            isSignedIn,
             refreshCount,
             serverId: server?.id,
             hasNoRecords: rawRecords.length === 0,
             loadedFrom
         }
 
-        const paramsChanged = JSON.stringify(lastFetchParams.current) !== JSON.stringify(currentParams)
+        const prevParams = lastFetchParams.current
+        const paramsChanged = JSON.stringify(prevParams) !== JSON.stringify(currentParams)
         if (!paramsChanged) return
+
+        // Clerk finishing hydration only matters for private data (hidden
+        // server). Never duplicate or supersede an already-loaded public page.
+        const authChangedAfterMount =
+            prevParams.isLoaded !== undefined &&
+            (prevParams.isLoaded !== currentParams.isLoaded ||
+                prevParams.isSignedIn !== currentParams.isSignedIn)
+        if (authChangedAfterMount) {
+            if (loadingRecords) return
+            if (server || !(currentParams.isLoaded && currentParams.isSignedIn)) {
+                lastFetchParams.current = currentParams
+                return
+            }
+        }
 
         // Stale guard: only the last execution that actually fetches may write
         // state. The increment happens AFTER the early return above so in-flight
@@ -86,7 +118,6 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
         const generation = ++fetchGenerationRef.current
         const isStale = () => generation !== fetchGenerationRef.current
 
-        const prevParams = lastFetchParams.current
         lastFetchParams.current = currentParams
 
         let now = 0
@@ -102,10 +133,11 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
         }
 
         const isRefresh = prevParams.refreshCount !== currentParams.refreshCount
-        const clerkJustLoaded = prevParams.isLoaded === false && currentParams.isLoaded
-        const isBackground = isRefresh || clerkJustLoaded
+        // Background refreshes must not take over the initial foreground load.
+        const hasCompletedInitialRecords = loadedFrom !== Infinity
+        const isBackground = isRefresh && hasCompletedInitialRecords
 
-        if (!server || server.id !== Number(id) || isRefresh || clerkJustLoaded) {
+        if (!server || server.id !== Number(id) || isRefresh) {
             const fetchSrv = async () => {
                 if (!isBackground && !server) setLoading(true)
                 try {
@@ -114,6 +146,7 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
                     if (isStale()) return
                     if (data) setServer(data)
                 } catch (error: unknown) {
+                    if (isStale()) return
                     if (error instanceof Error && error.message === "RATE_LIMIT") setIsRateLimited(true)
                 } finally {
                     if (!isBackground && !server && !isStale()) setLoading(false)
@@ -122,9 +155,13 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
             fetchSrv()
         }
 
-        if (from < loadedFrom || rawRecords.length === 0 || isRefresh || clerkJustLoaded) {
+        if (from < loadedFrom || rawRecords.length === 0 || isRefresh) {
             const fetchRec = async () => {
-                if (!isBackground) setLoadingRecords(true)
+                if (!isBackground) {
+                    pendingRecordsReadyRef.current = false
+                    updateLoadingRecords(true)
+                }
+                let succeeded = false
                 try {
                     const token = isLoaded && isSignedIn ? await getToken() : undefined
                     const data = await fetchRecords(Number(id), from, undefined, token ?? undefined)
@@ -138,22 +175,26 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
                     setRawRecords(data)
                     setLoadedFrom(from)
                     setTimeLimits((prev) => prev.from === from && prev.to === now ? prev : { from, to: now })
+                    if (!isBackground) pendingRecordsReadyRef.current = true
+                    succeeded = true
                 } catch (error: unknown) {
-                    if (error instanceof Error && error.message === "RATE_LIMIT") {
-                        setIsRateLimited(true)
-                    }
+                    if (isStale()) return
+                    setIsRateLimited(error instanceof Error && error.message === "RATE_LIMIT")
                     if (rawRecords.length === 0 && !(isBackground && isChartZoomed.current)) {
                         setRawRecords([])
                     }
                 } finally {
-                    if (!isBackground) setLoadingRecords(false)
+                    // Success clears loading once the processing effect commits records.
+                    if (!isBackground && !isStale() && !succeeded) {
+                        updateLoadingRecords(false)
+                    }
                 }
             }
             fetchRec()
         } else {
             setTimeLimits((prev) => prev.from === from && prev.to === now ? prev : { from, to: now })
         }
-    }, [id, selectedRange, selectedInterval, customRange, isLoaded, isSignedIn, getToken, server, loadedFrom, rawRecords.length, refreshCount])
+    }, [id, selectedRange, selectedInterval, customRange, isLoaded, isSignedIn, getToken, server, loadedFrom, rawRecords.length, refreshCount, loadingRecords, updateLoadingRecords])
 
     useEffect(() => {
         if (rawRecords.length === 0) {
@@ -162,6 +203,7 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
             setAppliedRange(selectedRange)
             setAppliedInterval(selectedInterval)
             setAppliedCustomRange(customRange)
+            finishPendingRecordsLoad()
             return
         }
 
@@ -213,16 +255,19 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
             setAppliedRange(selectedRange)
             setAppliedInterval(selectedInterval)
             setAppliedCustomRange(customRange)
+            finishPendingRecordsLoad()
         }, 10)
 
         return () => clearTimeout(timer)
-    }, [rawRecords, selectedRange, selectedInterval, customRange])
+    }, [rawRecords, selectedRange, selectedInterval, customRange, finishPendingRecordsLoad])
 
     useEffect(() => {
         // Deduplication: visibilitychange and focus can fire almost simultaneously
         let lastRefreshAt = 0
         const handleVisibilityChange = () => {
             if (document.visibilityState !== "visible" || isChartZoomed.current) return
+            // Don't supersede an in-flight foreground load.
+            if (loadingRecordsRef.current) return
             const now = Date.now()
             if (now - lastRefreshAt < 1000) return
             lastRefreshAt = now
@@ -236,6 +281,8 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
         }
     }, [])
 
+    const retry = useCallback(() => setRefreshCount((c) => c + 1), [])
+
     return {
         server, loading, loadingRecords, records, rawRecords,
         selectedRange, setSelectedRange,
@@ -245,6 +292,7 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
         timeLimits, visibleRange, setVisibleRange,
         isChartZoomed,
         backgroundUrl, labyBackground,
-        isRateLimited
+        isRateLimited,
+        retry
     }
 }

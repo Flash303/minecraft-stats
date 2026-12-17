@@ -36,7 +36,8 @@
     "enter": "Siirry",
     "noData": "Ei dataa",
     "noDataForRange": "Ei dataa tältä ajalta",
-    "rateLimited": "Odota hetki...",
+    "rateLimited": "Toimit liian nopeasti, yritä uudelleen.",
+    "retry": "Yritä uudelleen",
     "cancel": "Peruuta",
     "pagination": {
       "previous": "Edellinen",

@@ -48,6 +48,8 @@ export default function ServerComparison() {
         serverNames,
         timeRange,
         loadingRecords,
+        isRateLimited,
+        retry,
         zoomResetId,
         isChartZoomedRef,
     } = useCompareRecords()
@@ -89,6 +91,8 @@ export default function ServerComparison() {
                                 zoomResetId={zoomResetId}
                                 onZoomChange={(z) => isChartZoomedRef.current = z}
                                 isLoading={loadingRecords}
+                                isRateLimited={isRateLimited}
+                                onRetry={retry}
                                 overlay={
                                     loadingRecords && (
                                         <ChartLoadingOverlay>

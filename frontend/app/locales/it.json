@@ -36,7 +36,8 @@
     "enter": "Entra",
     "noData": "Nessun dato",
     "noDataForRange": "Nessun dato per questo intervallo",
-    "rateLimited": "Attendi un momento...",
+    "rateLimited": "Stai andando troppo veloce, riprova.",
+    "retry": "Riprova",
     "cancel": "Annulla",
     "pagination": {
       "previous": "Precedente",

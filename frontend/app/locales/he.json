@@ -36,7 +36,8 @@
     "enter": "כניסה",
     "noData": "אין נתונים",
     "noDataForRange": "אין נתונים לתקופה זו",
-    "rateLimited": "...אנא המתן רגע",
+    "rateLimited": "אתה ממהר מדי, אנא נסה שוב.",
+    "retry": "נסה שוב",
     "cancel": "ביטול",
     "pagination": {
       "previous": "הקודם",

@@ -36,7 +36,8 @@
     "enter": "Enter",
     "noData": "Ingen data",
     "noDataForRange": "Ingen data for denne periode",
-    "rateLimited": "Vent venligst et øjeblik...",
+    "rateLimited": "Du går for hurtigt, prøv venligst igen.",
+    "retry": "Prøv igen",
     "cancel": "Annullér",
     "pagination": {
       "previous": "Forrige",
