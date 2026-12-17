@@ -172,32 +172,30 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                 </div>
                 <div className="relative w-full bg-card p-4 rounded-xl border shadow-sm min-h-[332px] sm:min-h-[482px] flex items-center justify-center">
                     {overlay}
-                    <div className={cn(
-                        "w-full transition-opacity duration-200 flex items-center justify-center",
-                        isLoading ? "opacity-30 pointer-events-none" : "opacity-100"
-                    )}>
-                        {isRateLimited ? (
-                            <div className="flex flex-col items-center gap-3 py-4 text-center">
-                                <p className="text-muted-foreground font-medium">
-                                    {t("common.rateLimited")}
+                    {!isLoading && (
+                        <div className="w-full flex items-center justify-center">
+                            {isRateLimited ? (
+                                <div className="flex flex-col items-center gap-3 py-4 text-center">
+                                    <p className="text-muted-foreground font-medium">
+                                        {t("common.rateLimited")}
+                                    </p>
+                                    {onRetry && (
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            onClick={onRetry}
+                                        >
+                                            {t("common.retry")}
+                                        </Button>
+                                    )}
+                                </div>
+                            ) : (
+                                <p className="text-center py-4 text-muted-foreground font-medium">
+                                    {t("common.noDataForRange")}
                                 </p>
-                                {onRetry && (
-                                    <Button
-                                        variant="outline"
-                                        size="sm"
-                                        onClick={onRetry}
-                                        disabled={isLoading}
-                                    >
-                                        {t("common.retry")}
-                                    </Button>
-                                )}
-                            </div>
-                        ) : (
-                            <p className="text-center py-4 text-muted-foreground font-medium">
-                                {t("common.noDataForRange")}
-                            </p>
-                        )}
-                    </div>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
         )
