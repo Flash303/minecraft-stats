@@ -29,6 +29,7 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
         customFrom?: number
         customTo?: number
         isLoaded?: boolean
+        isSignedIn?: boolean
         refreshCount?: number
     }>({ refreshCount: 0 })
 
@@ -86,14 +87,30 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
             customFrom: customRange?.from?.getTime(),
             customTo: customRange?.to?.getTime(),
             isLoaded,
+            isSignedIn,
             refreshCount,
             serverId: server?.id,
             hasNoRecords: rawRecords.length === 0,
             loadedFrom
         }
 
-        const paramsChanged = JSON.stringify(lastFetchParams.current) !== JSON.stringify(currentParams)
+        const prevParams = lastFetchParams.current
+        const paramsChanged = JSON.stringify(prevParams) !== JSON.stringify(currentParams)
         if (!paramsChanged) return
+
+        // Clerk finishing hydration only matters for private data (hidden
+        // server). Never duplicate or supersede an already-loaded public page.
+        const authChangedAfterMount =
+            prevParams.isLoaded !== undefined &&
+            (prevParams.isLoaded !== currentParams.isLoaded ||
+                prevParams.isSignedIn !== currentParams.isSignedIn)
+        if (authChangedAfterMount) {
+            if (loadingRecords) return
+            if (server || !(currentParams.isLoaded && currentParams.isSignedIn)) {
+                lastFetchParams.current = currentParams
+                return
+            }
+        }
 
         // Stale guard: only the last execution that actually fetches may write
         // state. The increment happens AFTER the early return above so in-flight
@@ -101,7 +118,6 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
         const generation = ++fetchGenerationRef.current
         const isStale = () => generation !== fetchGenerationRef.current
 
-        const prevParams = lastFetchParams.current
         lastFetchParams.current = currentParams
 
         let now = 0
@@ -117,12 +133,11 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
         }
 
         const isRefresh = prevParams.refreshCount !== currentParams.refreshCount
-        const clerkJustLoaded = prevParams.isLoaded === false && currentParams.isLoaded
         // Background refreshes must not take over the initial foreground load.
         const hasCompletedInitialRecords = loadedFrom !== Infinity
-        const isBackground = (isRefresh || clerkJustLoaded) && hasCompletedInitialRecords
+        const isBackground = isRefresh && hasCompletedInitialRecords
 
-        if (!server || server.id !== Number(id) || isRefresh || clerkJustLoaded) {
+        if (!server || server.id !== Number(id) || isRefresh) {
             const fetchSrv = async () => {
                 if (!isBackground && !server) setLoading(true)
                 try {
@@ -140,7 +155,7 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
             fetchSrv()
         }
 
-        if (from < loadedFrom || rawRecords.length === 0 || isRefresh || clerkJustLoaded) {
+        if (from < loadedFrom || rawRecords.length === 0 || isRefresh) {
             const fetchRec = async () => {
                 if (!isBackground) {
                     pendingRecordsReadyRef.current = false
@@ -179,7 +194,7 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
         } else {
             setTimeLimits((prev) => prev.from === from && prev.to === now ? prev : { from, to: now })
         }
-    }, [id, selectedRange, selectedInterval, customRange, isLoaded, isSignedIn, getToken, server, loadedFrom, rawRecords.length, refreshCount, updateLoadingRecords])
+    }, [id, selectedRange, selectedInterval, customRange, isLoaded, isSignedIn, getToken, server, loadedFrom, rawRecords.length, refreshCount, loadingRecords, updateLoadingRecords])
 
     useEffect(() => {
         if (rawRecords.length === 0) {
