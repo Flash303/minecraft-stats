@@ -36,7 +36,8 @@
     "enter": "Wejdź",
     "noData": "Brak danych",
     "noDataForRange": "Brak danych dla tego zakresu",
-    "rateLimited": "Proszę chwilę poczekać...",
+    "rateLimited": "Działasz zbyt szybko, spróbuj ponownie.",
+    "retry": "Spróbuj ponownie",
     "cancel": "Anuluj",
     "pagination": {
       "previous": "Poprzednia",

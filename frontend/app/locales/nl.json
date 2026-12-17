@@ -36,7 +36,8 @@
     "enter": "Betreden",
     "noData": "Geen gegevens",
     "noDataForRange": "Geen gegevens voor dit bereik",
-    "rateLimited": "Een moment geduld aub...",
+    "rateLimited": "U gaat te snel, probeer het opnieuw.",
+    "retry": "Opnieuw proberen",
     "cancel": "Annuleren",
     "pagination": {
       "previous": "Vorige",

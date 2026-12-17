@@ -36,7 +36,8 @@
     "enter": "Betreten",
     "noData": "Keine Daten",
     "noDataForRange": "Keine Daten für diesen Bereich",
-    "rateLimited": "Bitte warten Sie einen Moment...",
+    "rateLimited": "Sie sind zu schnell, bitte versuchen Sie es erneut.",
+    "retry": "Erneut versuchen",
     "cancel": "Abbrechen",
     "pagination": {
       "previous": "Zurück",

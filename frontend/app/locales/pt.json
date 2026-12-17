@@ -36,7 +36,8 @@
     "enter": "Entrar",
     "noData": "Sem dados",
     "noDataForRange": "Sem dados para este período",
-    "rateLimited": "Por favor, aguarde um momento...",
+    "rateLimited": "Você está indo rápido demais, tente novamente.",
+    "retry": "Tentar novamente",
     "cancel": "Cancelar",
     "pagination": {
       "previous": "Anterior",

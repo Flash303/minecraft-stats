@@ -36,7 +36,8 @@
     "enter": "입장",
     "noData": "데이터 없음",
     "noDataForRange": "이 범위에 대한 데이터가 없습니다",
-    "rateLimited": "잠시만 기다려주세요...",
+    "rateLimited": "너무 빠르게 요청하고 있습니다. 다시 시도해 주세요.",
+    "retry": "다시 시도",
     "cancel": "취소",
     "pagination": {
       "previous": "이전",

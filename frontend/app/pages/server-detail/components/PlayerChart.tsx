@@ -33,11 +33,12 @@ interface PlayerChartProps {
     timeSelector?: React.ReactNode
     zoomResetId?: string
     isRateLimited?: boolean
+    onRetry?: () => void
     isLoading?: boolean
     overlay?: React.ReactNode
 }
 
-export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRangeChange, onZoomChange, header, timeSelector, zoomResetId, isRateLimited, isLoading, overlay }: PlayerChartProps) {
+export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRangeChange, onZoomChange, header, timeSelector, zoomResetId, isRateLimited, onRetry, isLoading, overlay }: PlayerChartProps) {
     const { theme } = useTheme()
     const { language, t } = useLanguage()
     const chartRef = useRef<uPlot | null>(null)
@@ -175,9 +176,27 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                         "w-full transition-opacity duration-200 flex items-center justify-center",
                         isLoading ? "opacity-30 pointer-events-none" : "opacity-100"
                     )}>
-                        <p className="text-center py-4 text-muted-foreground font-medium">
-                            {isRateLimited ? t("common.rateLimited") : t("common.noDataForRange")}
-                        </p>
+                        {isRateLimited ? (
+                            <div className="flex flex-col items-center gap-3 py-4 text-center">
+                                <p className="text-muted-foreground font-medium">
+                                    {t("common.rateLimited")}
+                                </p>
+                                {onRetry && (
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        onClick={onRetry}
+                                        disabled={isLoading}
+                                    >
+                                        {t("common.retry")}
+                                    </Button>
+                                )}
+                            </div>
+                        ) : (
+                            <p className="text-center py-4 text-muted-foreground font-medium">
+                                {t("common.noDataForRange")}
+                            </p>
+                        )}
                     </div>
                 </div>
             </div>

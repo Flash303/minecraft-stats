@@ -36,7 +36,8 @@
     "enter": "Intră",
     "noData": "Niciun date",
     "noDataForRange": "Niciun date pentru această perioadă",
-    "rateLimited": "Te rog așteaptă puțin...",
+    "rateLimited": "Te miști prea repede, încearcă din nou.",
+    "retry": "Reîncearcă",
     "cancel": "Anulează",
     "pagination": {
       "previous": "Anterior",

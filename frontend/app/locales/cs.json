@@ -36,7 +36,8 @@
     "enter": "Vstoupit",
     "noData": "Žádná data",
     "noDataForRange": "Žádná data pro toto období",
-    "rateLimited": "Chvíli počkej...",
+    "rateLimited": "Jdete příliš rychle, zkuste to prosím znovu.",
+    "retry": "Zkusit znovu",
     "cancel": "Zrušit",
     "pagination": {
       "previous": "Předchozí",
