@@ -70,7 +70,7 @@ export function MultiServerChart({ data, serverNames, timeRange, zoomResetId, on
                                 <div class="w-2.5 h-2.5 rounded-full shadow-sm" style="background-color: ${color}"></div>
                                 <span class="text-muted-foreground font-medium">${escapeHtml(name)}</span>
                             </div>
-                            <span class="font-bold text-white">${formatNumber(language, Math.round(yVal))}</span>
+                            <span class="font-bold text-popover-foreground">${formatNumber(language, Math.round(yVal))}</span>
                         </div>
                     `
                 }

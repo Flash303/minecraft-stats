@@ -54,18 +54,18 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
         language,
         t,
         tooltipWidth: 180,
-        deps: [],
+        deps: [theme],
         renderRowsHtml: (u, idx) => {
             const yVal = u.data[1][idx]
             if (yVal == null) return ""
 
-            const strokeColor = resolveToken("--primary")
+            const strokeColor = resolveToken("--info")
 
             return `
                 <div class="flex items-center gap-2 py-0.5">
                     <div class="w-2.5 h-2.5 rounded-full shadow-sm shrink-0" style="background-color: ${strokeColor}"></div>
                     <div class="flex items-center gap-1.5">
-                        <span class="font-bold text-white">${formatNumber(language, Math.round(yVal))}</span>
+                        <span class="font-bold text-popover-foreground">${formatNumber(language, Math.round(yVal))}</span>
                         <span class="text-muted-foreground text-2xs uppercase">${t("common.players")}</span>
                     </div>
                 </div>
