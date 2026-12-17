@@ -31,9 +31,11 @@ interface MultiServerChartProps {
     timeSelector?: React.ReactNode
     isLoading?: boolean
     overlay?: React.ReactNode
+    isRateLimited?: boolean
+    onRetry?: () => void
 }
 
-export function MultiServerChart({ data, serverNames, timeRange, zoomResetId, onZoomChange, timeSelector, isLoading, overlay }: MultiServerChartProps) {
+export function MultiServerChart({ data, serverNames, timeRange, zoomResetId, onZoomChange, timeSelector, isLoading, overlay, isRateLimited, onRetry }: MultiServerChartProps) {
     const { theme } = useTheme()
     const { language, t } = useLanguage()
     const chartRef = useRef<uPlot | null>(null)
@@ -143,9 +145,28 @@ export function MultiServerChart({ data, serverNames, timeRange, zoomResetId, on
                         </ClientOnly>
                     ) : (
                         <div className="flex min-h-[332px] w-full items-center justify-center sm:min-h-[482px]">
-                            <p className="text-center py-4 text-muted-foreground font-medium">
-                                {t("common.noDataForRange")}
-                            </p>
+                            {!isLoading && (
+                                isRateLimited ? (
+                                    <div className="flex flex-col items-center gap-3 py-4 text-center">
+                                        <p className="text-muted-foreground font-medium">
+                                            {t("common.rateLimited")}
+                                        </p>
+                                        {onRetry && (
+                                            <Button
+                                                variant="outline"
+                                                size="sm"
+                                                onClick={onRetry}
+                                            >
+                                                {t("common.retry")}
+                                            </Button>
+                                        )}
+                                    </div>
+                                ) : (
+                                    <p className="text-center py-4 text-muted-foreground font-medium">
+                                        {t("common.noDataForRange")}
+                                    </p>
+                                )
+                            )}
                         </div>
                     )}
                 </div>
