@@ -6,9 +6,7 @@ import type { Server } from "@/core/lib/api"
 import { APP_URL } from "@/core/lib/config"
 import { applyDocumentMeta, getServerDocumentMeta, serverFaviconLink, syncServerFavicon, type Language, type RouteMetaHandle } from "@/core/lib/seo-meta"
 
-// Static import: lazy-loading PlayerChart made React hide the streamed SSR
-// chart behind an empty Suspense fallback on every refresh until the client
-// chunk was fetched, making the loading/graph area flash away then back.
+// Keep static: lazy loading shows an empty Suspense fallback on hydration refresh.
 import { PlayerChart } from "@/pages/server-detail/components/PlayerChart"
 import { ServerDetailHeader } from "@/pages/server-detail/components/ServerDetailHeader"
 import { TimeIntervalSelector } from "@/ui/components/TimeIntervalSelector"

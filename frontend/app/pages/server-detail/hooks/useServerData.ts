@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, useCallback } from "react"
 import { useParams } from "react-router"
 import { useAuth } from "@clerk/react"
 import { fetchRecords, fetchServer } from "@/core/lib/api"
@@ -51,18 +51,18 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
 
     const isChartZoomed = useRef(false)
     const fetchGenerationRef = useRef(0)
-    // Set when a foreground fetch succeeds; the loading overlay is only
-    // cleared once the debounced records-processing effect has committed the
-    // new `records` (avoids flashing an empty/no-data chart in between).
     const pendingRecordsReadyRef = useRef(false)
-    // Mirror of `loadingRecords` readable from event listeners without stale
-    // closures, so focus/visibility events don't start a competing fetch while
-    // the initial foreground load is still in flight.
+    // Event listeners read loading state through a ref to avoid stale closures.
     const loadingRecordsRef = useRef(loadingRecords)
-    const updateLoadingRecords = (value: boolean) => {
+    const updateLoadingRecords = useCallback((value: boolean) => {
         loadingRecordsRef.current = value
         setLoadingRecords(value)
-    }
+    }, [])
+    const finishPendingRecordsLoad = useCallback(() => {
+        if (!pendingRecordsReadyRef.current) return
+        pendingRecordsReadyRef.current = false
+        updateLoadingRecords(false)
+    }, [updateLoadingRecords])
 
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -74,7 +74,7 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
         setIsRateLimited(false)
         pendingRecordsReadyRef.current = false
         updateLoadingRecords(!(initialRecords && initialRecords.length > 0))
-    }, [id, initialServer, initialRecords, initialFrom])
+    }, [id, initialServer, initialRecords, initialFrom, updateLoadingRecords])
 
     useEffect(() => {
         if (!id) return
@@ -118,9 +118,7 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
 
         const isRefresh = prevParams.refreshCount !== currentParams.refreshCount
         const clerkJustLoaded = prevParams.isLoaded === false && currentParams.isLoaded
-        // A refresh only runs in the background once initial records already
-        // completed; otherwise it replaces the in-flight fetch and must own the
-        // loading state (and clear it when done).
+        // Background refreshes must not take over the initial foreground load.
         const hasCompletedInitialRecords = loadedFrom !== Infinity
         const isBackground = (isRefresh || clerkJustLoaded) && hasCompletedInitialRecords
 
@@ -166,18 +164,12 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
                     succeeded = true
                 } catch (error: unknown) {
                     if (isStale()) return
-                    if (error instanceof Error && error.message === "RATE_LIMIT") {
-                        setIsRateLimited(true)
-                    } else {
-                        setIsRateLimited(false)
-                    }
+                    setIsRateLimited(error instanceof Error && error.message === "RATE_LIMIT")
                     if (rawRecords.length === 0 && !(isBackground && isChartZoomed.current)) {
                         setRawRecords([])
                     }
                 } finally {
-                    // On success, the processing effect below clears the loading
-                    // state together with committing `records`. Errors have no
-                    // records to commit, so clear immediately.
+                    // Success clears loading once the processing effect commits records.
                     if (!isBackground && !isStale() && !succeeded) {
                         updateLoadingRecords(false)
                     }
@@ -187,7 +179,7 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
         } else {
             setTimeLimits((prev) => prev.from === from && prev.to === now ? prev : { from, to: now })
         }
-    }, [id, selectedRange, selectedInterval, customRange, isLoaded, isSignedIn, getToken, server, loadedFrom, rawRecords.length, refreshCount])
+    }, [id, selectedRange, selectedInterval, customRange, isLoaded, isSignedIn, getToken, server, loadedFrom, rawRecords.length, refreshCount, updateLoadingRecords])
 
     useEffect(() => {
         if (rawRecords.length === 0) {
@@ -196,10 +188,7 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
             setAppliedRange(selectedRange)
             setAppliedInterval(selectedInterval)
             setAppliedCustomRange(customRange)
-            if (pendingRecordsReadyRef.current) {
-                pendingRecordsReadyRef.current = false
-                updateLoadingRecords(false)
-            }
+            finishPendingRecordsLoad()
             return
         }
 
@@ -251,23 +240,18 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
             setAppliedRange(selectedRange)
             setAppliedInterval(selectedInterval)
             setAppliedCustomRange(customRange)
-            if (pendingRecordsReadyRef.current) {
-                pendingRecordsReadyRef.current = false
-                updateLoadingRecords(false)
-            }
+            finishPendingRecordsLoad()
         }, 10)
 
         return () => clearTimeout(timer)
-    }, [rawRecords, selectedRange, selectedInterval, customRange])
+    }, [rawRecords, selectedRange, selectedInterval, customRange, finishPendingRecordsLoad])
 
     useEffect(() => {
         // Deduplication: visibilitychange and focus can fire almost simultaneously
         let lastRefreshAt = 0
         const handleVisibilityChange = () => {
             if (document.visibilityState !== "visible" || isChartZoomed.current) return
-            // Do not start a competing refresh while records are still loading:
-            // the new request would supersede the foreground fetch and could
-            // leave the loading overlay stuck.
+            // Don't supersede an in-flight foreground load.
             if (loadingRecordsRef.current) return
             const now = Date.now()
             if (now - lastRefreshAt < 1000) return
@@ -282,6 +266,8 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
         }
     }, [])
 
+    const retry = useCallback(() => setRefreshCount((c) => c + 1), [])
+
     return {
         server, loading, loadingRecords, records, rawRecords,
         selectedRange, setSelectedRange,
@@ -292,6 +278,6 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
         isChartZoomed,
         backgroundUrl, labyBackground,
         isRateLimited,
-        retry: () => setRefreshCount((c) => c + 1)
+        retry
     }
 }
