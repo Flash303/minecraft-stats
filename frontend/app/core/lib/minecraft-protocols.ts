@@ -79,6 +79,7 @@ export const JAVA_RELEASE_PROTOCOL_VERSIONS: Record<number, string> = {
     776: "26.2",
     777: "26.3",
     778: "26.4",
+    779: "26.4.1",
 }
 // <-- END GENERATED BLOCK -->
 
