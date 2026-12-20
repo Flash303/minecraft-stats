@@ -1,7 +1,14 @@
 {
   "files": [],
+  "compilerOptions": {
+    // Lu par le runtime Bun (bun test, server.ts), qui ne suit pas les references.
+    "paths": {
+      "@/*": ["./app/*"]
+    }
+  },
   "references": [
     { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
+    { "path": "./tsconfig.node.json" },
+    { "path": "./tsconfig.test.json" }
   ]
 }

@@ -9,7 +9,7 @@ import { AccountServersSearchBar } from "./AccountServersSearchBar"
 import { AccountServerCard } from "./AccountServerCard"
 
 interface AccountServersTabProps {
-    t: (key: string, options?: Record<string, string | number>) => string
+    t: (key: string, options?: Record<string, string>) => string
     loading: boolean
     servers: Server[]
     loadData: () => void

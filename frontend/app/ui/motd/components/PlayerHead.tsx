@@ -1,5 +1,3 @@
-import React from "react";
-
 export function PlayerHead({ base64, playerName, hat }: { base64?: string, playerName?: string, hat: boolean }) {
     let url = "";
     if (playerName) {

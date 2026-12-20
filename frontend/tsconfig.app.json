@@ -4,7 +4,7 @@
     "target": "es2023",
     "lib": ["ES2023", "DOM"],
     "module": "esnext",
-    "types": ["vite/client"],
+    "types": ["vite/client", "bun"],
     "skipLibCheck": true,
     "strict": true,
 
@@ -17,6 +17,7 @@
     "jsx": "react-jsx",
 
     /* Path aliases */
+    "rootDirs": [".", "./.react-router/types"],
     "paths": {
       "@/*": ["./app/*"]
     },
@@ -27,5 +28,6 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["app", "**/*.ts", "**/*.tsx", ".react-router/types/**/*"]
+  "include": ["app", ".react-router/types/**/*"],
+  "exclude": ["app/**/*.test.ts", "app/**/*.test.tsx"]
 }

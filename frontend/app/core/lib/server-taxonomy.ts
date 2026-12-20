@@ -65,7 +65,7 @@ export const SERVER_LANGUAGES_API = [
     "da",
 ] as const;
 
-export type ServerLanguageApi = (typeof SERVER_LANGUAGES_API)[string];
+export type ServerLanguageApi = (typeof SERVER_LANGUAGES_API)[number];
 
 const CATEGORY_SET = new Set<string>(SERVER_CATEGORIES);
 const LANGUAGE_SET = new Set<string>(SERVER_LANGUAGES_API);
@@ -92,7 +92,7 @@ export function normalizeLanguages(values: unknown): string[] {
     return normalizeList(values, LANGUAGE_SET, (v) => v.toLowerCase());
 }
 
-function parseCsvParam(param: string | null, normalize: (v: unknown) => string[]): string[] {
+function parseCsvParam<T extends string>(param: string | null, normalize: (v: unknown) => T[]): T[] {
     if (!param) return [];
     return normalize(param.split(",").map((s) => s.trim()).filter(Boolean));
 }

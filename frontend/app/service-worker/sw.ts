@@ -1,5 +1,7 @@
 /// <reference lib="webworker" />
 
+declare const self: ServiceWorkerGlobalScope
+
 /**
  * Service Worker source — bundled by `vite.sw.config.ts` into `public/sw.js`.
  *

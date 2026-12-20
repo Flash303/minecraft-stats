@@ -25,7 +25,7 @@ export function escapeHtml(value: string): string {
     return value.replace(/[&<>"']/g, (ch) => HTML_ESCAPES[ch])
 }
 
-export function getServerIp(ip: string, port: number, type?: string) {
+export function getServerIp(ip: string, port: number, type?: string | null) {
     let displayIp: string = `${ip}`;
     if (type === "bedrock") {
         if (port !== 19132) {
@@ -39,7 +39,7 @@ export function getServerIp(ip: string, port: number, type?: string) {
     return { displayIp, fullIp };
 }
 
-export function copyServerIp(ip: string, port: number, type?: string): Promise<void> {
+export function copyServerIp(ip: string, port: number, type?: string | null): Promise<void> {
     const { displayIp } = getServerIp(ip, port, type);
     return navigator.clipboard.writeText(displayIp);
 }

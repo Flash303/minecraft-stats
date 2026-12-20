@@ -6,7 +6,7 @@ import { copyServerIp } from "@/core/lib/utils"
  * `copied` flag used for the confirmation icon. The reset timer is cleared on
  * unmount so it never updates an unmounted component.
  */
-export function useCopyServerIp(ip: string, port: number, type?: string) {
+export function useCopyServerIp(ip: string, port: number, type?: string | null) {
     const [copied, setCopied] = useState(false)
     const timerRef = useRef<number | null>(null)
 

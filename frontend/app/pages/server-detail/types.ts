@@ -20,9 +20,10 @@ export interface LunarRawInfo {
     socials?: Record<string, string>
     website?: string
     store?: string
-    gameTypes?: unknown[]
-    languages?: unknown[]
-    minecraftVersions?: unknown[]
+    gameTypes?: string[]
+    languages?: string[]
+    minecraftVersions?: string[]
+    primaryMinecraftVersion?: string
     presentationVideo?: string
 }
 
