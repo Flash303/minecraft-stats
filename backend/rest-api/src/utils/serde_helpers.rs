@@ -21,7 +21,9 @@ where
 ///
 /// Useful for query params, since `axum::extract::Query` cannot deserialize sequences.
 /// Empty items are ignored; use with `#[serde(default)]` so a missing param gives `None`.
-pub fn deserialize_opt_comma_separated<'de, D, T>(deserializer: D) -> Result<Option<Vec<T>>, D::Error>
+pub fn deserialize_opt_comma_separated<'de, D, T>(
+    deserializer: D,
+) -> Result<Option<Vec<T>>, D::Error>
 where
     D: Deserializer<'de>,
     T: FromStr,
