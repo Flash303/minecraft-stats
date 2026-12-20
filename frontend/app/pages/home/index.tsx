@@ -4,9 +4,9 @@ import {
     useLoaderData,
     type ShouldRevalidateFunctionArgs
 } from "react-router"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { useQuery } from "@tanstack/react-query"
 import { fetchServers } from "@/core/lib/api"
-import type { Server, ServerRecord } from "@/core/lib/api"
+import type { Server } from "@/core/lib/api"
 import { ServerCard } from "@/pages/home/components/ServerCard"
 import { ServerCardSkeleton } from "@/pages/home/components/ServerCardSkeleton"
 import { ServerListFilters } from "@/pages/home/components/ServerListFilters"
@@ -20,9 +20,8 @@ import {
     serializeParam,
 } from "@/core/lib/server-taxonomy"
 import { useLanguage } from "@/core/contexts/LanguageContext"
-import { SERVERS_QUERY_KEY, SERVERS_STATS_QUERY_KEY } from "@/core/lib/query-keys"
-import { useDebouncedValue } from "@/core/hooks/useDebouncedValue"
-import { MINUTE_MS } from "@/core/lib/time"
+import { SERVERS_QUERY_KEY } from "@/core/lib/query-keys"
+import { usePageServerStats } from "@/pages/home/hooks/usePageServerStats"
 
 import { Hero3D } from "@/pages/home/components/Hero3D"
 import { FaqSection } from "@/pages/home/components/FaqSection"
@@ -365,40 +364,18 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
         return sortedServers.slice(start, start + ITEMS_PER_PAGE)
     }, [sortedServers, safeCurrentPage])
 
-    // Mini-chart stats, only for the servers of the current page.
-    // Sorted ids -> stable key whatever the sort order; debounced so typing in
-    // the search bar does not fire one request per keystroke.
-    const pageIdsKey = useMemo(
-        () => pageServers.map(s => s.id).sort((a, b) => a - b).join(","),
-        [pageServers]
-    )
-    const statsIdsKey = useDebouncedValue(pageIdsKey, 250)
-    const { data: statsById, isFetching: isFetchingStats, refetch: refetchStats } = useQuery({
-        queryKey: [...SERVERS_STATS_QUERY_KEY, statsIdsKey],
-        queryFn: async () => {
-            const token = isLoaded && isSignedIn ? await getToken() : undefined
-            const ids = statsIdsKey.split(",").map(Number)
-            const withStats = await fetchServers(token ?? undefined, true, null, ids)
-            const map = new Map<number, ServerRecord[]>()
-            for (const s of withStats) {
-                if (s.data) map.set(s.id, s.data)
-            }
-            return map
-        },
-        enabled: isLoaded && statsIdsKey.length > 0,
-        staleTime: MINUTE_MS,
-        // Keep the previous page's stats while loading: servers present on
-        // both (e.g. when a search narrows the list) keep their chart.
-        placeholderData: keepPreviousData,
-    })
+    // Mini-chart stats, fetched only for the servers of the current page and
+    // cached per server until the next refresh.
+    const pageServerIds = useMemo(() => pageServers.map(s => s.id), [pageServers])
+    const { statsById, isFetching: isFetchingStats, refresh: refreshStats } = usePageServerStats(pageServerIds)
 
-    const paginatedServers = useMemo(() => {
-        if (!statsById) return pageServers
-        return pageServers.map(s => {
+    const paginatedServers = useMemo(
+        () => pageServers.map(s => {
             const data = statsById.get(s.id)
             return data ? { ...s, data } : s
-        })
-    }, [pageServers, statsById])
+        }),
+        [pageServers, statsById]
+    )
 
     const visibleCount = useMemo(() => baseServersForCounts.filter(s => s.hidden !== true).length, [baseServersForCounts])
     const onlineCount = useMemo(() => baseServersForCounts.filter(s => s.last_status === "online" && s.hidden !== true).length, [baseServersForCounts])
@@ -433,7 +410,7 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
                     onResetFilters={resetFilters}
                     onRefresh={() => {
                         refetch()
-                        refetchStats()
+                        refreshStats()
                     }}
                     isRefreshing={refreshing || isFetchingStats}
                     serversForExport={sortedServers}
