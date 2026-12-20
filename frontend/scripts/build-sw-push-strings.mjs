@@ -15,7 +15,11 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const LOCALES_DIR = join(__dirname, "..", "app", "locales");
 const OUT_FILE = join(__dirname, "..", "app", "service-worker", "push-strings.generated.ts");
 
-const files = readdirSync(LOCALES_DIR).filter((f) => f.endsWith(".json"));
+// Sorted explicitly: directory order is filesystem-dependent (hash order on
+// ext4, so in CI), and the output must be byte-identical everywhere.
+const files = readdirSync(LOCALES_DIR)
+  .filter((f) => f.endsWith(".json"))
+  .sort();
 
 const strings = {};
 for (const file of files) {
