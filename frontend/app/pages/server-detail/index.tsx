@@ -4,7 +4,7 @@ import type { LoaderFunctionArgs, MetaFunction } from "react-router"
 import { fetchServer, getServerIconUrl } from "@/core/lib/api"
 import type { Server } from "@/core/lib/api"
 import { APP_URL } from "@/core/lib/config"
-import { applyDocumentMeta, getServerDocumentMeta, serverFaviconLink, syncServerFavicon, type RouteMetaHandle } from "@/core/lib/seo-meta"
+import { alternateLanguageLinks, applyDocumentMeta, canonicalLink, getServerDocumentMeta, localizedUrl, serverFaviconLink, syncServerFavicon, urlLanguage, type RouteMetaHandle } from "@/core/lib/seo-meta"
 import type { Language } from "@/core/lib/i18n"
 
 // Keep static: lazy loading shows an empty Suspense fallback on hydration refresh.
@@ -99,16 +99,19 @@ export const meta: MetaFunction<typeof loader> = (args) => {
     }
     const server = data.initialServer
     const { title, description } = getServerDocumentMeta(server, lang)
+    const path = `/server/${server.id}`
+    const urlLang = urlLanguage(args.location)
     return [
         { title },
         { name: "description", content: description },
-        { tagName: "link", rel: "canonical", href: `${APP_URL}/server/${server.id}` },
+        canonicalLink(path, urlLang),
+        ...alternateLanguageLinks(path),
         serverFaviconLink(server.id),
         { property: "og:type", content: "website" },
         { property: "og:site_name", content: "Minecraft-Stats" },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
-        { property: "og:url", content: `${APP_URL}/server/${server.id}` },
+        { property: "og:url", content: localizedUrl(path, urlLang) },
         {
             property: "og:image",
             content: getServerIconUrl(server.id)

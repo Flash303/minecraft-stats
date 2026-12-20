@@ -152,9 +152,9 @@
     }
   },
   "hero": {
-    "title1": "Analytika",
-    "title2": "Přehled",
-    "description": "Špičková analytická platforma pro Minecraft servery. Sleduj vývoj hráčů, dostávej upozornění v reálném čase (výpadky, nápor hráčů) a prozkoumej obrovské množství dat. Ať už jsi administrátor nebo hráč, objevuj nejvýkonnější Java a Bedrock servery v reálném čase.",
+    "title1": "Tracker Minecraft",
+    "title2": "serverů",
+    "description": "Bezplatný tracker Minecraft serverů v reálném čase. Sleduj počet hráčů, uptime a historii verzí Java a Bedrock serverů, porovnávej je vedle sebe a dostávej upozornění na výpadky nebo nápor hráčů. Ať už jsi administrátor nebo hráč, objev právě nejpopulárnější servery.",
     "cta": "Procházet servery",
     "stats": {
       "servers": "Sledované servery",
@@ -231,7 +231,9 @@
     "q4": "Jak fungují upozornění?",
     "a4": "Na stránce serveru si nastav upozornění: přechod do offline, návrat online nebo prahové hodnoty hráčů. Jakmile se podmínka spustí, dostaneš oznámení.",
     "q5": "Je Minecraft Stats zdarma?",
-    "a5": "Ano. Sledování serverů, grafy, porovnání i upozornění jsou zdarma. K přidání serveru nebo přijímání upozornění stačí účet."
+    "a5": "Ano. Sledování serverů, grafy, porovnání i upozornění jsou zdarma. K přidání serveru nebo přijímání upozornění stačí účet.",
+    "q6": "Co je tracker Minecraft serverů?",
+    "a6": "Tracker (monitoring) Minecraft serverů pravidelně pinguje servery a zaznamenává jejich stav, počet hráčů, verzi a MOTD. Minecraft Stats uchovává tuto historii pro každý server a převádí ji na grafy, žebříčky a upozornění, pro Java i Bedrock."
   },
   "admin": {
     "title": "Admin konzole",
@@ -456,11 +458,10 @@
       "playerAbove": "Počet hráčů na serveru {{name}} překročil {{threshold}} (aktuálně: {{current}})!",
       "playerBelow": "Počet hráčů na serveru {{name}} klesl pod {{threshold}} (aktuálně: {{current}})!"
     }
-  }
-,
+  },
   "seo": {
-    "homeTitle": "Minecraft-Stats | Analytika Minecraft serverů",
-    "homeDescription": "Sleduj statistiky svých Minecraft serverů: hráči v reálném čase, historie, uptime a vlastní upozornění. Podpora Java & Bedrock.",
+    "homeTitle": "Minecraft-Stats | Tracker Minecraft serverů - hráči živě",
+    "homeDescription": "Bezplatný tracker a monitoring Minecraft serverů: počet hráčů živě, uptime a historie pro Java & Bedrock. Porovnávej servery a dostávej upozornění na výpadky.",
     "notFoundTitle": "Server nenalezen | Minecraft-Stats",
     "notFoundDescription": "Požadovaný Minecraft server nebyl nalezen.",
     "serverTitleSuffix": "Statistiky Minecraft serveru | Minecraft-Stats",

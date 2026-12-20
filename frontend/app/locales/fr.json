@@ -152,9 +152,9 @@
     }
   },
   "hero": {
-    "title1": "Dashboard",
-    "title2": "Analytique",
-    "description": "La plateforme d'analyse ultime pour serveurs Minecraft. Suivez l'évolution de vos joueurs, recevez des alertes (downtime, pics d'affluence) et explorez une quantité massive de données. Que vous soyez administrateur ou joueur, découvrez les serveurs Java et Bedrock les plus performants en temps réel.",
+    "title1": "Tracker de serveurs",
+    "title2": "Minecraft",
+    "description": "Le tracker de serveurs Minecraft gratuit et en temps réel. Suivez le nombre de joueurs, l'uptime et l'historique des versions des serveurs Java et Bedrock, comparez-les et recevez des alertes (downtime, pics d'affluence). Que vous soyez administrateur ou joueur, découvrez les serveurs les plus populaires du moment.",
     "cta": "Consulter la liste",
     "stats": {
       "servers": "Serveurs suivis",
@@ -231,7 +231,9 @@
     "q4": "Comment fonctionnent les alertes ?",
     "a4": "Sur la page d'un serveur, configurez une alerte : passage hors ligne, retour en ligne, ou seuils de joueurs. Vous recevez une notification dès que la condition se déclenche.",
     "q5": "Minecraft Stats est-il gratuit ?",
-    "a5": "Oui. Le suivi des serveurs, les graphiques, la comparaison et les alertes sont gratuits. Un compte suffit pour ajouter un serveur ou recevoir des alertes."
+    "a5": "Oui. Le suivi des serveurs, les graphiques, la comparaison et les alertes sont gratuits. Un compte suffit pour ajouter un serveur ou recevoir des alertes.",
+    "q6": "Qu'est-ce qu'un tracker de serveurs Minecraft ?",
+    "a6": "Un tracker de serveurs Minecraft interroge régulièrement les serveurs pour enregistrer leur statut, leur nombre de joueurs, leur version et leur MOTD. Minecraft Stats conserve cet historique pour chaque serveur et le transforme en graphiques, classements et alertes, en éditions Java comme Bedrock."
   },
   "admin": {
     "title": "Console Admin",
@@ -458,8 +460,8 @@
     }
   },
   "seo": {
-    "homeTitle": "Minecraft-Stats | Analytique de serveurs Minecraft",
-    "homeDescription": "Suivez les statistiques de vos serveurs Minecraft : joueurs en temps réel, historique, uptime et alertes personnalisées. Support Java & Bedrock.",
+    "homeTitle": "Minecraft-Stats | Tracker de serveurs Minecraft - Joueurs en direct",
+    "homeDescription": "Tracker de serveurs Minecraft gratuit : joueurs connectés en temps réel, uptime et historique pour Java & Bedrock. Comparez les serveurs, recevez des alertes.",
     "notFoundTitle": "Serveur introuvable | Minecraft-Stats",
     "notFoundDescription": "Le serveur Minecraft demandé est introuvable.",
     "serverTitleSuffix": "Statistiques du serveur Minecraft | Minecraft-Stats",

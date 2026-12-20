@@ -152,9 +152,9 @@
     }
   },
   "hero": {
-    "title1": "分析",
-    "title2": "仪表板",
-    "description": "Minecraft 服务器的终极分析平台。追踪玩家趋势，接收实时警报（停机、玩家激增），探索海量数据。无论您是管理员还是玩家，都可以实时发现顶级的 Java 和基岩版服务器。",
+    "title1": "Minecraft 服务器",
+    "title2": "追踪器",
+    "description": "免费的实时 Minecraft 服务器追踪器。查看 Java 和基岩版服务器的实时玩家数、正常运行时间和版本历史，并排对比服务器，并在停机或玩家激增时接收警报。无论您是管理员还是玩家，都能发现当下最热门的服务器。",
     "cta": "浏览服务器",
     "stats": {
       "servers": "追踪的服务器",
@@ -231,7 +231,9 @@
     "q4": "提醒功能如何运作？",
     "a4": "在服务器页面上设置提醒：服务器离线、恢复在线或玩家数量阈值。条件触发后，您会立即收到通知。",
     "q5": "Minecraft Stats 免费吗？",
-    "a5": "是的。服务器跟踪、图表、对比和提醒都是免费的。只需一个帐户即可添加服务器或接收提醒。"
+    "a5": "是的。服务器跟踪、图表、对比和提醒都是免费的。只需一个帐户即可添加服务器或接收提醒。",
+    "q6": "什么是 Minecraft 服务器追踪器？",
+    "a6": "Minecraft 服务器追踪器会定期 ping 服务器，记录其在线状态、玩家数量、版本和 MOTD。Minecraft Stats 为每台服务器保存这些历史数据，并将其转化为图表、排行榜和警报，支持 Java 和基岩版。"
   },
   "admin": {
     "title": "管理控制台",
@@ -456,11 +458,10 @@
       "playerAbove": "{{name}} 的玩家数量已超过 {{threshold}}（当前：{{current}}）！",
       "playerBelow": "{{name}} 的玩家数量已降至 {{threshold}} 以下（当前：{{current}}）！"
     }
-  }
-,
+  },
   "seo": {
-    "homeTitle": "Minecraft-Stats | Minecraft 服务器分析",
-    "homeDescription": "跟踪 Minecraft 服务器分析、玩家数量和正常运行时间。为 Java 和基岩版管理员提供实时警报和统计数据。",
+    "homeTitle": "Minecraft-Stats | Minecraft 服务器追踪器 - 实时在线玩家",
+    "homeDescription": "免费的 Minecraft 服务器追踪器：实时在线玩家数、正常运行时间和历史图表，支持 Java 和基岩版。对比服务器并接收宕机警报。",
     "notFoundTitle": "未找到服务器 | Minecraft-Stats",
     "notFoundDescription": "无法找到请求的 Minecraft 服务器。",
     "serverTitleSuffix": "Minecraft 服务器统计 | Minecraft-Stats",

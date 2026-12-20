@@ -30,11 +30,11 @@ import { PageContainer } from "@/ui/layout/PageContainer"
 
 import type { LoaderFunctionArgs, MetaFunction } from "react-router"
 import type { Language } from "@/core/lib/i18n"
-import { resolveMetaLanguage, staticPageMeta, translateMeta, type DocumentMeta, type RouteMetaHandle } from "@/core/lib/seo-meta"
+import { resolveMetaLanguage, staticPageMeta, translateMeta, urlLanguage, type DocumentMeta, type RouteMetaHandle } from "@/core/lib/seo-meta"
 
-export const meta: MetaFunction = ({ matches }) => {
+export const meta: MetaFunction = ({ matches, location }) => {
     const lang = resolveMetaLanguage(matches)
-    return staticPageMeta({ ...homeMetaStrings(lang), path: "/" })
+    return staticPageMeta({ ...homeMetaStrings(lang), path: "/", urlLang: urlLanguage(location) })
 }
 
 function homeMetaStrings(lang: Language): DocumentMeta {

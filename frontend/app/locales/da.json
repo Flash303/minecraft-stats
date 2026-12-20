@@ -152,9 +152,9 @@
     }
   },
   "hero": {
-    "title1": "Analyse",
-    "title2": "Dashboard",
-    "description": "Den ultimative analyseplatform for Minecraft-servere. Følg spillerudviklingen, modtag advarsler i realtid (nedetid, spillerbooms) og udforsk enorme mængder data. Uanset om du er administrator eller spiller, kan du i realtid opdage de bedste Java- og Bedrock-servere.",
+    "title1": "Minecraft server",
+    "title2": "tracker",
+    "description": "Den gratis Minecraft server tracker i realtid. Følg spillertal, oppetid og versionshistorik for Java- og Bedrock-servere, sammenlign servere side om side og få advarsler ved nedetid eller spillerbooms. Uanset om du er administrator eller spiller, kan du finde de mest populære servere lige nu.",
     "cta": "Se serverlisten",
     "stats": {
       "servers": "Overvågede servere",
@@ -231,7 +231,9 @@
     "q4": "Hvordan fungerer advarsler?",
     "a4": "På en serverside kan du opsætte en advarsel: går offline, kommer online igen eller spillertærskler. Du får en besked, så snart betingelsen udløses.",
     "q5": "Er Minecraft Stats gratis?",
-    "a5": "Ja. Serverovervågning, diagrammer, sammenligning og advarsler er gratis. Du skal blot bruge en konto for at tilføje en server eller modtage advarsler."
+    "a5": "Ja. Serverovervågning, diagrammer, sammenligning og advarsler er gratis. Du skal blot bruge en konto for at tilføje en server eller modtage advarsler.",
+    "q6": "Hvad er en Minecraft server tracker?",
+    "a6": "En Minecraft server tracker pinger servere regelmæssigt for at registrere deres onlinestatus, spillertal, version og MOTD. Minecraft Stats gemmer denne historik for hver server og omdanner den til grafer, ranglister og advarsler, for både Java og Bedrock."
   },
   "admin": {
     "title": "Adminkonsol",
@@ -456,11 +458,10 @@
       "playerAbove": "Antallet af spillere på {{name}} har oversteget {{threshold}} (aktuelt: {{current}})!",
       "playerBelow": "Antallet af spillere på {{name}} er faldet under {{threshold}} (aktuelt: {{current}})!"
     }
-  }
-,
+  },
   "seo": {
-    "homeTitle": "Minecraft-Stats | Minecraft-serveranalyse",
-    "homeDescription": "Følg statistik for dine Minecraft-servere: spillere i realtid, historik, oppetid og brugerdefinerede advarsler. Understøtter Java & Bedrock.",
+    "homeTitle": "Minecraft-Stats | Minecraft server tracker - spillere live",
+    "homeDescription": "Gratis Minecraft server tracker: spillertal live, oppetid og historik for Java- & Bedrock-servere. Sammenlign servere og få advarsler ved nedetid.",
     "notFoundTitle": "Server ikke fundet | Minecraft-Stats",
     "notFoundDescription": "Den ønskede Minecraft-server kunne ikke findes.",
     "serverTitleSuffix": "Minecraft-serverstatistik | Minecraft-Stats",

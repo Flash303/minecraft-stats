@@ -1,12 +1,16 @@
 import { describe, it, expect } from "vitest"
 import { registerTranslations } from "./i18n"
 import {
+    alternateLanguageLinks,
+    canonicalLink,
     getServerDocumentMeta,
     getServerFaviconUrl,
     resolveMetaLanguage,
     serverFaviconLink,
     translateMeta,
+    urlLanguage,
 } from "./seo-meta"
+import { APP_URL } from "./config"
 import type { Server } from "./api"
 
 registerTranslations("fr", {
@@ -103,6 +107,36 @@ describe("server favicon", () => {
             tagName: "link",
             rel: "icon",
             href: "/api/favicon/42",
+        })
+    })
+})
+
+describe("localized URLs (hreflang)", () => {
+    it("reads the language pinned by the URL", () => {
+        expect(urlLanguage({ search: "?lang=en" })).toBe("en")
+        expect(urlLanguage({ search: "?tab=online" })).toBeNull()
+        expect(urlLanguage(undefined)).toBeNull()
+    })
+
+    it("builds a self-referencing canonical", () => {
+        expect(canonicalLink("/").href).toBe(`${APP_URL}/`)
+        expect(canonicalLink("/server/42", "en").href).toBe(`${APP_URL}/server/42?lang=en`)
+    })
+
+    it("lists one alternate per language plus x-default", () => {
+        const links = alternateLanguageLinks("/compare")
+        expect(links).toHaveLength(21)
+        expect(links).toContainEqual({
+            tagName: "link",
+            rel: "alternate",
+            hrefLang: "en",
+            href: `${APP_URL}/compare?lang=en`,
+        })
+        expect(links.at(-1)).toEqual({
+            tagName: "link",
+            rel: "alternate",
+            hrefLang: "x-default",
+            href: `${APP_URL}/compare`,
         })
     })
 })

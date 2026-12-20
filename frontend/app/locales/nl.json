@@ -152,9 +152,9 @@
     }
   },
   "hero": {
-    "title1": "Analytics",
-    "title2": "Dashboard",
-    "description": "Het ultieme analyseplatform voor Minecraft servers. Volg spelersevolutie, ontvang realtime meldingen (downtimes, spelerpieken) en verken enorme hoeveelheden gegevens. Of je nu een beheerder of een speler bent, ontdek de beste Java- en Bedrock-servers in realtime.",
+    "title1": "Minecraft Server",
+    "title2": "Tracker",
+    "description": "De gratis realtime Minecraft server tracker. Volg live spelersaantallen, uptime en versiegeschiedenis van Java- en Bedrock-servers, vergelijk servers naast elkaar en ontvang meldingen bij downtime of spelerpieken. Of je nu beheerder of speler bent, ontdek de populairste servers van dit moment.",
     "cta": "Servers bekijken",
     "stats": {
       "servers": "Gevolgde servers",
@@ -231,7 +231,9 @@
     "q4": "Hoe werken waarschuwingen?",
     "a4": "Stel op een serverpagina een waarschuwing in: offline gaan, weer online komen of spelersdrempels. Je ontvangt een melding zodra aan de voorwaarde is voldaan.",
     "q5": "Is Minecraft Stats gratis?",
-    "a5": "Ja. Servertracking, grafieken, vergelijking en waarschuwingen zijn gratis. Een account is voldoende om een server toe te voegen of waarschuwingen te ontvangen."
+    "a5": "Ja. Servertracking, grafieken, vergelijking en waarschuwingen zijn gratis. Een account is voldoende om een server toe te voegen of waarschuwingen te ontvangen.",
+    "q6": "Wat is een Minecraft server tracker?",
+    "a6": "Een Minecraft server tracker pingt servers regelmatig om hun online status, spelersaantal, versie en MOTD vast te leggen. Minecraft Stats bewaart deze geschiedenis voor elke server en zet die om in grafieken, ranglijsten en meldingen, voor zowel Java als Bedrock."
   },
   "admin": {
     "title": "Beheerdersconsole",
@@ -456,11 +458,10 @@
       "playerAbove": "Het aantal spelers op {{name}} heeft {{threshold}} overschreden (actueel: {{current}})!",
       "playerBelow": "Het aantal spelers op {{name}} is onder {{threshold}} gezakt (actueel: {{current}})!"
     }
-  }
-,
+  },
   "seo": {
-    "homeTitle": "Minecraft-Stats | Minecraft Server Analytics",
-    "homeDescription": "Volg Minecraft-serveranalyses, spelersaantallen en uptime. Realtime waarschuwingen en statistieken voor Java- & Bedrock-beheerders.",
+    "homeTitle": "Minecraft-Stats | Minecraft Server Tracker - Live spelersaantallen",
+    "homeDescription": "Gratis Minecraft server tracker: live spelersaantallen, uptime en geschiedenis voor Java- & Bedrock-servers. Vergelijk servers en ontvang storingsmeldingen.",
     "notFoundTitle": "Server niet gevonden | Minecraft-Stats",
     "notFoundDescription": "De opgevraagde Minecraft-server kon niet worden gevonden.",
     "serverTitleSuffix": "Minecraft Server Stats | Minecraft-Stats",

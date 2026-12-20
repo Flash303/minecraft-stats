@@ -152,9 +152,9 @@
     }
   },
   "hero": {
-    "title1": "Analityka",
-    "title2": "Dashboard",
-    "description": "Najlepsza platforma analityczna dla serwerów Minecraft. Śledź aktywność graczy, otrzymuj powiadomienia w czasie rzeczywistym (przestoje, skoki liczby graczy) i eksploruj ogromne ilości danych. Niezależnie od tego, czy jesteś administratorem, czy graczem, odkrywaj najlepsze serwery Java i Bedrock w czasie rzeczywistym.",
+    "title1": "Tracker serwerów",
+    "title2": "Minecraft",
+    "description": "Darmowy tracker serwerów Minecraft w czasie rzeczywistym. Śledź liczbę graczy, uptime i historię wersji serwerów Java i Bedrock, porównuj je ze sobą i otrzymuj powiadomienia o przestojach lub skokach liczby graczy. Niezależnie od tego, czy jesteś administratorem, czy graczem, odkrywaj najpopularniejsze serwery w tej chwili.",
     "cta": "Przeglądaj Serwery",
     "stats": {
       "servers": "Śledzone serwery",
@@ -231,7 +231,9 @@
     "q4": "Jak działają alerty?",
     "a4": "Na stronie serwera skonfiguruj alert: przejście w tryb offline, powrót online lub progi liczby graczy. Otrzymasz powiadomienie, gdy tylko warunek zostanie spełniony.",
     "q5": "Czy Minecraft Stats jest darmowy?",
-    "a5": "Tak. Śledzenie serwerów, wykresy, porównanie i alerty są darmowe. Wystarczy konto, aby dodać serwer lub otrzymywać alerty."
+    "a5": "Tak. Śledzenie serwerów, wykresy, porównanie i alerty są darmowe. Wystarczy konto, aby dodać serwer lub otrzymywać alerty.",
+    "q6": "Czym jest tracker serwerów Minecraft?",
+    "a6": "Tracker (monitoring) serwerów Minecraft regularnie odpytuje serwery, zapisując ich status, liczbę graczy, wersję i MOTD. Minecraft Stats przechowuje tę historię dla każdego serwera i zamienia ją w wykresy, rankingi i alerty, zarówno dla Java, jak i Bedrock."
   },
   "admin": {
     "title": "Konsola Administratora",
@@ -456,11 +458,10 @@
       "playerAbove": "Liczba graczy na serwerze {{name}} przekroczyła {{threshold}} (obecnie: {{current}})!",
       "playerBelow": "Liczba graczy na serwerze {{name}} spadła poniżej {{threshold}} (obecnie: {{current}})!"
     }
-  }
-,
+  },
   "seo": {
-    "homeTitle": "Minecraft-Stats | Statystyki Serwerów Minecraft",
-    "homeDescription": "Śledź analitykę serwerów Minecraft, liczbę graczy i czas działania. Alerty w czasie rzeczywistym i statystyki dla administratorów Java i Bedrock.",
+    "homeTitle": "Minecraft-Stats | Tracker serwerów Minecraft - gracze na żywo",
+    "homeDescription": "Darmowy tracker i monitoring serwerów Minecraft: liczba graczy na żywo, uptime i historia dla Java i Bedrock. Porównuj serwery i otrzymuj alerty o awariach.",
     "notFoundTitle": "Nie Znaleziono Serwera | Minecraft-Stats",
     "notFoundDescription": "Żądany serwer Minecraft nie został znaleziony.",
     "serverTitleSuffix": "Statystyki Serwera Minecraft | Minecraft-Stats",

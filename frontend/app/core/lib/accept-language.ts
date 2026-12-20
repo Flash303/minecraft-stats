@@ -1,9 +1,41 @@
 /**
  * Language resolution shared by the SSR loader (root.tsx) and the ISR cache
- * (server.ts): cookie first, then the Accept-Language header.
+ * (server.ts): `?lang=` URL parameter first, then the cookie, then the
+ * Accept-Language header.
  */
 
 export type Language = "fr" | "en" | "es" | "it" | "de" | "pt" | "ru" | "pl" | "zh" | "ja" | "ko" | "nl" | "he" | "cs" | "fi" | "vi" | "sr" | "ro" | "ka" | "da"
+
+/** Every supported language, in the order used for hreflang alternates. */
+export const LANGUAGES: readonly Language[] = [
+    "fr", "en", "es", "it", "de", "pt", "ru", "pl", "zh", "ja", "ko", "nl",
+    "he", "cs", "fi", "vi", "sr", "ro", "ka", "da",
+]
+
+/** Query parameter that pins the language of a URL (hreflang alternates). */
+export const LANGUAGE_PARAM = "lang"
+
+/**
+ * Explicit language from the `?lang=` query parameter, or null.
+ * Search engines send neither the language cookie nor Accept-Language, so
+ * each language needs its own crawlable URL (`/?lang=en`) for hreflang.
+ */
+export function parseLanguageParam(search: URLSearchParams | string | null | undefined): Language | null {
+    if (search == null) return null
+    const params = typeof search === "string" ? new URLSearchParams(search) : search
+    const value = params.get(LANGUAGE_PARAM)?.toLowerCase()
+    return value && (LANGUAGES as readonly string[]).includes(value) ? (value as Language) : null
+}
+
+/**
+ * Full server-side resolution: `?lang=` first, then the cookie, then the
+ * Accept-Language header. Shared by the SSR loader and the ISR cache key.
+ */
+export function resolveRequestLanguage(request: Request): Language {
+    return parseLanguageParam(new URL(request.url).searchParams)
+        ?? parseLanguageCookie(request.headers.get("Cookie"))
+        ?? resolveLanguageFromHeader(request.headers.get("Accept-Language"))
+}
 
 /** Reads the language cookie from the full Cookie header. */
 export function parseLanguageCookie(cookieHeader: string | null): Language | null {

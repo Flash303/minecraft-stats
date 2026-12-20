@@ -152,9 +152,9 @@
     }
   },
   "hero": {
-    "title1": "Análises",
-    "title2": "Painel",
-    "description": "A plataforma de análise definitiva para servidores de Minecraft. Acompanhe a evolução dos jogadores, receba alertas em tempo real (quedas, picos de jogadores) e explore grandes quantidades de dados. Seja você um administrador ou um jogador, descubra os melhores servidores de Java e Bedrock em tempo real.",
+    "title1": "Rastreador de servidores",
+    "title2": "Minecraft",
+    "description": "O rastreador de servidores Minecraft gratuito e em tempo real. Acompanhe o número de jogadores, o tempo de atividade e o histórico de versões de servidores Java e Bedrock, compare-os lado a lado e receba alertas de quedas ou picos de jogadores. Seja você administrador ou jogador, descubra os servidores mais populares do momento.",
     "cta": "Procurar Servidores",
     "stats": {
       "servers": "Servidores rastreados",
@@ -231,7 +231,9 @@
     "q4": "Como funcionam os alertas?",
     "a4": "Na página de um servidor, configure um alerta: ficar offline, voltar online ou limites de jogadores. Você recebe uma notificação assim que a condição for atendida.",
     "q5": "O Minecraft Stats é grátis?",
-    "a5": "Sim. O acompanhamento de servidores, gráficos, comparação e alertas são grátis. Basta uma conta para adicionar um servidor ou receber alertas."
+    "a5": "Sim. O acompanhamento de servidores, gráficos, comparação e alertas são grátis. Basta uma conta para adicionar um servidor ou receber alertas.",
+    "q6": "O que é um rastreador de servidores Minecraft?",
+    "a6": "Um rastreador (tracker) de servidores Minecraft consulta os servidores regularmente para registrar o status, o número de jogadores, a versão e o MOTD. O Minecraft Stats guarda esse histórico para cada servidor e o transforma em gráficos, rankings e alertas, tanto no Java quanto no Bedrock."
   },
   "admin": {
     "title": "Console de Administração",
@@ -456,11 +458,10 @@
       "playerAbove": "O número de jogadores em {{name}} ultrapassou {{threshold}} (atual: {{current}})!",
       "playerBelow": "O número de jogadores em {{name}} caiu abaixo de {{threshold}} (atual: {{current}})!"
     }
-  }
-,
+  },
   "seo": {
-    "homeTitle": "Minecraft-Stats | Análises de Servidores de Minecraft",
-    "homeDescription": "Acompanhe análises, contagem de jogadores e tempo de atividade de servidores de Minecraft. Alertas em tempo real e estatísticas para administradores de Java e Bedrock.",
+    "homeTitle": "Minecraft-Stats | Rastreador de servidores Minecraft - Jogadores ao vivo",
+    "homeDescription": "Rastreador (tracker) gratuito de servidores Minecraft: jogadores em tempo real, uptime e histórico para Java e Bedrock. Compare servidores e receba alertas.",
     "notFoundTitle": "Servidor Não Encontrado | Minecraft-Stats",
     "notFoundDescription": "O servidor de Minecraft solicitado não pôde ser encontrado.",
     "serverTitleSuffix": "Estatísticas do Servidor de Minecraft | Minecraft-Stats",

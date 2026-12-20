@@ -152,9 +152,9 @@
     }
   },
   "hero": {
-    "title1": "Analitika",
-    "title2": "Kontrolna tabla",
-    "description": "Vrhunska analitička platforma za Minecraft servere. Prati razvoj igrača, primaj obaveštenja u realnom vremenu (padovi, skokovi posećenosti) i istražuj ogromne količine podataka. Bilo da si administrator ili igrač, otkrij najbolje Java i Bedrock servere u realnom vremenu.",
+    "title1": "Tracker Minecraft",
+    "title2": "servera",
+    "description": "Besplatan tracker Minecraft servera u realnom vremenu. Prati broj igrača, uptime i istoriju verzija Java i Bedrock servera, uporedi ih jedan pored drugog i primaj obaveštenja o padovima ili skokovima posećenosti. Bilo da si administrator ili igrač, otkrij trenutno najpopularnije servere.",
     "cta": "Pogledaj servere",
     "stats": {
       "servers": "Praćeni serveri",
@@ -231,7 +231,9 @@
     "q4": "Kako funkcionišu obaveštenja?",
     "a4": "Na stranici servera podesi obaveštenje: prelazak u offline, povratak online ili pragove igrača. Dobijaš obaveštenje čim se uslov ispuni.",
     "q5": "Da li je Minecraft Stats besplatan?",
-    "a5": "Da. Praćenje servera, grafikoni, poređenje i obaveštenja su besplatni. Treba ti samo nalog da dodaš server ili primaš obaveštenja."
+    "a5": "Da. Praćenje servera, grafikoni, poređenje i obaveštenja su besplatni. Treba ti samo nalog da dodaš server ili primaš obaveštenja.",
+    "q6": "Šta je tracker Minecraft servera?",
+    "a6": "Tracker Minecraft servera redovno pinguje servere i beleži njihov status, broj igrača, verziju i MOTD. Minecraft Stats čuva tu istoriju za svaki server i pretvara je u grafikone, rang-liste i obaveštenja, za Java i Bedrock."
   },
   "admin": {
     "title": "Admin konzola",
@@ -456,11 +458,10 @@
       "playerAbove": "Broj igrača na serveru {{name}} premašio je {{threshold}} (trenutno: {{current}})!",
       "playerBelow": "Broj igrača na serveru {{name}} pao je ispod {{threshold}} (trenutno: {{current}})!"
     }
-  }
-,
+  },
   "seo": {
-    "homeTitle": "Minecraft-Stats | Analitika Minecraft servera",
-    "homeDescription": "Prati statistiku svojih Minecraft servera: igrači u realnom vremenu, istorija, uptime i prilagođena obaveštenja. Podrška za Java & Bedrock.",
+    "homeTitle": "Minecraft-Stats | Tracker Minecraft servera - igrači uživo",
+    "homeDescription": "Besplatan tracker Minecraft servera: broj igrača uživo, uptime i istorija za Java & Bedrock servere. Uporedi servere i primaj obaveštenja o padovima.",
     "notFoundTitle": "Server nije pronađen | Minecraft-Stats",
     "notFoundDescription": "Traženi Minecraft server nije pronađen.",
     "serverTitleSuffix": "Statistika Minecraft servera | Minecraft-Stats",

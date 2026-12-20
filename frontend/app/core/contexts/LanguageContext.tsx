@@ -1,6 +1,8 @@
 /* eslint-disable react/only-export-components */
 import { createContext, useContext, useState, useCallback, useEffect, useRef, type ReactNode } from "react"
+import { useNavigate } from "react-router"
 import { translate, loadLanguage, type Language } from "@/core/lib/i18n"
+import { LANGUAGE_PARAM } from "@/core/lib/accept-language"
 import { persistSwLanguage } from "../../service-worker/sw-language-store"
 import type fr from "../../locales/fr.json"
 
@@ -29,6 +31,9 @@ export function LanguageProvider({ children, serverLanguage }: { children: React
     // Target language reference: if the user switches quickly between two
     // languages that are not loaded yet, only the last request is applied.
     const pendingRef = useRef<Language | null>(null)
+    // useNavigate (not useSearchParams): the provider must not re-render on
+    // every location change (filters, pagination...).
+    const navigate = useNavigate()
 
     const setLanguage = useCallback((lang: Language) => {
         pendingRef.current = lang
@@ -37,9 +42,21 @@ export function LanguageProvider({ children, serverLanguage }: { children: React
         void loadLanguage(lang).then(() => {
             if (pendingRef.current === lang) {
                 setLanguageState(lang)
+                // A `?lang=` URL (hreflang alternate) pins the SSR language and
+                // wins over the cookie: drop it so the user's choice survives a
+                // reload.
+                const params = new URLSearchParams(window.location.search)
+                if (params.has(LANGUAGE_PARAM)) {
+                    params.delete(LANGUAGE_PARAM)
+                    const search = params.toString()
+                    void navigate(
+                        { search: search ? `?${search}` : "", hash: window.location.hash },
+                        { replace: true, preventScrollReset: true }
+                    )
+                }
             }
         })
-    }, [])
+    }, [navigate])
 
     useEffect(() => {
         document.cookie = `language=${language}; path=/; max-age=31536000; SameSite=Lax`

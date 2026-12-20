@@ -1,14 +1,12 @@
 import { translate, type Language } from "@/core/lib/i18n";
 import { APP_URL } from "@/core/lib/config";
+import { LANGUAGES, LANGUAGE_PARAM, parseLanguageParam } from "@/core/lib/accept-language";
 import { formatNumber } from "./utils";
 import type { Server } from "@/core/lib/api";
 
 export const DEFAULT_LANGUAGE: Language = "fr";
 
-const SUPPORTED_LANGUAGES: ReadonlySet<string> = new Set([
-    "fr", "en", "es", "it", "de", "pt", "ru", "pl", "zh", "ja", "ko", "nl",
-    "he", "cs", "fi", "vi", "sr", "ro", "ka", "da",
-]);
+const SUPPORTED_LANGUAGES: ReadonlySet<string> = new Set(LANGUAGES);
 
 function isSupportedLanguage(lang: unknown): lang is Language {
     return typeof lang === "string" && SUPPORTED_LANGUAGES.has(lang);
@@ -87,8 +85,44 @@ export function truncateDescription(text: string, max = 157): string {
     return `${(lastSpace > 100 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
 }
 
-export function canonicalLink(path: string) {
-    return { tagName: "link", rel: "canonical", href: `${APP_URL}${path}` } as const;
+/** Absolute URL of `path`, pinned to `lang` with `?lang=` when given. */
+export function localizedUrl(path: string, lang?: Language | null): string {
+    return lang ? `${APP_URL}${path}?${LANGUAGE_PARAM}=${lang}` : `${APP_URL}${path}`;
+}
+
+/**
+ * Language explicitly pinned by the current URL (`?lang=xx`), or null.
+ * Pass the `location` received by a route `meta()` function.
+ */
+export function urlLanguage(location: { search?: string } | undefined): Language | null {
+    return parseLanguageParam(location?.search);
+}
+
+/**
+ * Self-referencing canonical: `/path` for the language-negotiated URL,
+ * `/path?lang=xx` for a pinned one (each hreflang variant must be its own
+ * canonical, otherwise search engines ignore the alternates).
+ */
+export function canonicalLink(path: string, lang?: Language | null) {
+    return { tagName: "link", rel: "canonical", href: localizedUrl(path, lang) } as const;
+}
+
+/**
+ * hreflang alternates for every supported language, plus `x-default`
+ * pointing to the language-negotiated URL (cookie / Accept-Language).
+ * Search engines crawl without a language cookie or Accept-Language and
+ * would otherwise only ever index the default (French) rendering.
+ */
+export function alternateLanguageLinks(path: string) {
+    return [
+        ...LANGUAGES.map((lang) => ({
+            tagName: "link",
+            rel: "alternate",
+            hrefLang: lang,
+            href: localizedUrl(path, lang),
+        } as const)),
+        { tagName: "link", rel: "alternate", hrefLang: "x-default", href: localizedUrl(path) } as const,
+    ];
 }
 
 export const DEFAULT_FAVICON_URL = "/logo.webp";
@@ -150,13 +184,20 @@ export function syncServerFavicon(serverId: number | string): () => void {
     };
 }
 
-export function staticPageMeta(opts: { title: string; description: string; path: string }) {
-    const url = `${APP_URL}${opts.path}`;
+export function staticPageMeta(opts: {
+    title: string;
+    description: string;
+    path: string;
+    /** Language pinned by the URL (`urlLanguage(location)`), if any. */
+    urlLang?: Language | null;
+}) {
+    const url = localizedUrl(opts.path, opts.urlLang);
     const image = `${APP_URL}/opengraph.webp`;
     return [
         { title: opts.title },
         { name: "description", content: opts.description },
-        canonicalLink(opts.path),
+        canonicalLink(opts.path, opts.urlLang),
+        ...alternateLanguageLinks(opts.path),
         { property: "og:type", content: "website" },
         { property: "og:site_name", content: "Minecraft-Stats" },
         { property: "og:title", content: opts.title },
