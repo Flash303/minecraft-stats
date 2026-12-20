@@ -1,4 +1,4 @@
-import type { AppLoadContext, EntryContext } from "react-router";
+import type { EntryContext } from "react-router";
 import { ServerRouter } from "react-router";
 import { renderToReadableStream } from "react-dom/server";
 import { isbot } from "isbot";
@@ -7,13 +7,15 @@ import { applySecurityHeaders } from "../security";
 // meta() and the HTML depend on the language resolved from the cookie.
 import "./core/lib/i18n.server";
 
+// Pending deferred data is rejected after 5s (replaces the `abortDelay`
+// prop of <ServerRouter>, removed in React Router 8).
+export const streamTimeout = 5000;
+
 export default async function handleRequest(
   request: Request,
   responseStatusCode: number,
   responseHeaders: Headers,
-  reactRouterContext: EntryContext,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  loadContext: AppLoadContext
+  reactRouterContext: EntryContext
 ) {
   const prohibitOutOfOrder =
     isbot(request.headers.get("user-agent")) || reactRouterContext.isSpaMode;
@@ -22,7 +24,6 @@ export default async function handleRequest(
     <ServerRouter
       context={reactRouterContext}
       url={request.url}
-      abortDelay={5000}
     />,
     {
       signal: request.signal,

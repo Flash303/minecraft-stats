@@ -18,7 +18,7 @@ export function DocumentMetaSync() {
         if (!leaf) return
         const handle = leaf.handle as RouteMetaHandle
         if (handle.syncLiveTitle) return
-        const meta = handle.getDocumentMeta?.(leaf.data, language)
+        const meta = handle.getDocumentMeta?.(leaf.loaderData, language)
         if (meta) applyDocumentMeta(meta)
     }, [language, matches])
 

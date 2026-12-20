@@ -64,6 +64,7 @@ function toServerCardSummary(server: Server): Server {
         last_connected: server.last_connected,
         last_version: server.last_version,
         last_sample: server.last_sample,
+        last_motd: undefined,
         categories: server.categories,
         languages: server.languages,
         client_infos: {
