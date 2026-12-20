@@ -21,6 +21,7 @@ import {
 } from "@/core/lib/server-taxonomy"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { SERVERS_QUERY_KEY } from "@/core/lib/query-keys"
+import { usePageServerStats } from "@/pages/home/hooks/usePageServerStats"
 
 import { Hero3D } from "@/pages/home/components/Hero3D"
 import { FaqSection } from "@/pages/home/components/FaqSection"
@@ -49,8 +50,8 @@ export const handle: RouteMetaHandle = {
 
 // Reduce each server to what the home page actually needs before serializing
 // it into the SSR HTML (~90% of the raw payload is unused: full client_infos,
-// motd...). The client then performs its full fetch with `include_stats=true`,
-// so no field listed here may be missing from the initial card render.
+// motd...). The client then refetches the full list, so no field listed here
+// may be missing from the initial card render.
 function toServerCardSummary(server: Server): Server {
     return {
         id: server.id,
@@ -64,6 +65,7 @@ function toServerCardSummary(server: Server): Server {
         last_connected: server.last_connected,
         last_version: server.last_version,
         last_sample: server.last_sample,
+        last_motd: undefined,
         categories: server.categories,
         languages: server.languages,
         client_infos: {
@@ -85,7 +87,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
     // HTML carries the resolved list (or vice versa) -> hydration error #418.
     // Awaiting here only delays TTFB by the (fast, stats-free) API call, and
     // changes nothing client-side (React Query seeding + background refetch
-    // with `include_stats=true` are untouched).
+    // are untouched; the mini-chart stats are fetched per page on the client).
     try {
         const servers = await fetchServers(undefined, false, forwardedFor)
         return { initialServers: servers.map(toServerCardSummary) }
@@ -99,7 +101,7 @@ export async function clientLoader(): Promise<{ initialServers: Server[] }> {
     // SPA navigations (e.g. /server/:id -> /): skip the server `_.data`
     // roundtrip. The TanStack Query cache (`SERVERS_QUERY_KEY`, seeded by SSR
     // on first paint) serves the list instantly, otherwise the `useQuery`
-    // below fetches `include_stats=true` straight from the API.
+    // below fetches it straight from the API.
     return { initialServers: [] }
 }
 
@@ -132,11 +134,13 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
     // Single source of truth: the TanStack Query cache, seeded with the SSR
     // data. It replaces the former duplicated load()/handleRefresh(), the
     // module-level caches and the manual refetch on mount.
+    // The full list is fetched WITHOUT stats (filters/pagination stay
+    // client-side over it); the mini-chart stats are fetched per page below.
     const { data: servers = initialServers || [], isPending, isFetching, error, refetch } = useQuery({
         queryKey: SERVERS_QUERY_KEY,
         queryFn: async () => {
             const token = isLoaded && isSignedIn ? await getToken() : undefined
-            return fetchServers(token ?? undefined, true)
+            return fetchServers(token ?? undefined, false)
         },
         enabled: isLoaded,
         initialData: initialServers || [],
@@ -355,10 +359,25 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
     const totalPages = Math.ceil(sortedServers.length / ITEMS_PER_PAGE) || 1
     const safeCurrentPage = Math.min(currentPage, totalPages)
 
-    const paginatedServers = useMemo(() => {
+    const pageServers = useMemo(() => {
         const start = (safeCurrentPage - 1) * ITEMS_PER_PAGE
         return sortedServers.slice(start, start + ITEMS_PER_PAGE)
     }, [sortedServers, safeCurrentPage])
+
+    // Mini-chart stats, fetched only for the servers of the current page and
+    // cached per server until the next refresh.
+    const pageServerIds = useMemo(() => pageServers.map(s => s.id), [pageServers])
+    const { statsById, isFetching: isFetchingStats, refresh: refreshStats } = usePageServerStats(pageServerIds)
+
+    const paginatedServers = useMemo(
+        () => pageServers.map(s => {
+            // undefined = not fetched yet (skeleton); null = fetched without
+            // stats -> empty list so MiniChart shows "No data".
+            if (!statsById.has(s.id)) return s
+            return { ...s, data: statsById.get(s.id) ?? [] }
+        }),
+        [pageServers, statsById]
+    )
 
     const visibleCount = useMemo(() => baseServersForCounts.filter(s => s.hidden !== true).length, [baseServersForCounts])
     const onlineCount = useMemo(() => baseServersForCounts.filter(s => s.last_status === "online" && s.hidden !== true).length, [baseServersForCounts])
@@ -391,8 +410,11 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
                     sortDirection={sortDirection}
                     setSortDirection={setSortDirection}
                     onResetFilters={resetFilters}
-                    onRefresh={() => refetch()}
-                    isRefreshing={refreshing}
+                    onRefresh={() => {
+                        refetch()
+                        refreshStats()
+                    }}
+                    isRefreshing={refreshing || isFetchingStats}
                     serversForExport={sortedServers}
                 />
 

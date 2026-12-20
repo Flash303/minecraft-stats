@@ -72,7 +72,11 @@ pub trait Repository: Send + Sync {
         &self,
         server_id: u32,
     ) -> Result<Option<Server>, RepositoryError>;
-    async fn list_servers_without_favicon(&self) -> Result<Vec<Server>, RepositoryError>;
+    /// Lists servers without their favicon. When `ids` is `Some`, only those servers are returned.
+    async fn list_servers_without_favicon(
+        &self,
+        ids: Option<&[u32]>,
+    ) -> Result<Vec<Server>, RepositoryError>;
     async fn get_servers_of_user_without_favicon(
         &self,
         user_id: String,

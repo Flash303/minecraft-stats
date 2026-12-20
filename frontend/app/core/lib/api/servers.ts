@@ -42,8 +42,20 @@ export function normalizeServerData(server: unknown): Server {
     }
     return server as Server;
 }
-export async function fetchServers(token?: string, includeStats?: boolean, forwardedFor?: string | null): Promise<Server[]> {
-    const url = includeStats ? `${API_BASE}/servers?include_stats=true` : `${API_BASE}/servers`
+/**
+ * @param ids Only return these servers (`?ids=1,2,3`). Omit to list every server.
+ */
+export async function fetchServers(
+    token?: string,
+    includeStats?: boolean,
+    forwardedFor?: string | null,
+    ids?: readonly number[]
+): Promise<Server[]> {
+    const params = new URLSearchParams()
+    if (includeStats) params.set("include_stats", "true")
+    if (ids) params.set("ids", ids.join(","))
+    const query = params.toString()
+    const url = `${API_BASE}/servers${query ? "?" + query : ""}`
     const res = await fetch(url, {
         headers: getHeaders(token, forwardedFor)
     })

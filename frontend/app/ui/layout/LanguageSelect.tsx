@@ -9,6 +9,7 @@ import { useLanguage } from "@/core/contexts/LanguageContext"
 import { getLanguageOption, LANGUAGES } from "@/core/lib/languages"
 import type { Language } from "@/core/lib/i18n"
 import { cn } from "@/core/lib/utils"
+import { LanguageFlag } from "@/ui/components/TaxonomyIcons"
 
 interface LanguageSelectProps {
     /**
@@ -44,7 +45,7 @@ export function LanguageSelect({ variant = "icon", className }: LanguageSelectPr
                     <Languages aria-hidden="true" className="size-4 text-muted-foreground" />
                 ) : (
                     <span className="flex min-w-0 items-center gap-2">
-                        <Languages aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+                        <LanguageFlag code={current.value} className="w-4" />
                         <span className="truncate">{current.label}</span>
                     </span>
                 )}
@@ -52,7 +53,10 @@ export function LanguageSelect({ variant = "icon", className }: LanguageSelectPr
             <SelectContent align="end" className="max-h-[min(24rem,var(--radix-select-content-available-height))]">
                 {LANGUAGES.map((option) => (
                     <SelectItem key={option.value} value={option.value} className="cursor-pointer">
-                        <span lang={option.value}>{option.label}</span>
+                        <span className="flex items-center gap-2">
+                            <LanguageFlag code={option.value} className="w-4" />
+                            <span lang={option.value}>{option.label}</span>
+                        </span>
                     </SelectItem>
                 ))}
             </SelectContent>

@@ -13,7 +13,7 @@ Use the links below to find content: Start lists all servers and the comparison 
 
 ## Data
 
-- [List servers (API)](https://mc-stats.fr/api/servers): public JSON list of servers; add `?include_stats=true` for last ping and `?include_owners=true` for owner info.
+- [List servers (API)](https://mc-stats.fr/api/servers): public JSON list of servers; add `?ids=1,2,3` to only return those servers, `?include_stats=true` for the last 24h of player counts (5-minute buckets, base64 binary in `stats_data`) and `?include_owners=true` for owner info; parameters can be combined.
 - [Server detail (API)](https://mc-stats.fr/api/servers/1): public JSON for one server at `/api/servers/{id}` with status, version, MOTD, favicon and client info.
 - [Server history (API)](https://mc-stats.fr/api/records/1?from=0): binary player-count history at `/api/records/{id}?from={unix_ts}&to={unix_ts}&json=true` for JSON output.
 - [Server icon (API)](https://mc-stats.fr/api/servers/1/icon): PNG or WebP favicon for one server at `/api/servers/{id}/icon`.

@@ -4,7 +4,8 @@ import type { LoaderFunctionArgs, MetaFunction } from "react-router"
 import { fetchServer, getServerIconUrl } from "@/core/lib/api"
 import type { Server } from "@/core/lib/api"
 import { APP_URL } from "@/core/lib/config"
-import { applyDocumentMeta, getServerDocumentMeta, serverFaviconLink, syncServerFavicon, type Language, type RouteMetaHandle } from "@/core/lib/seo-meta"
+import { applyDocumentMeta, getServerDocumentMeta, serverFaviconLink, syncServerFavicon, type RouteMetaHandle } from "@/core/lib/seo-meta"
+import type { Language } from "@/core/lib/i18n"
 
 // Keep static: lazy loading shows an empty Suspense fallback on hydration refresh.
 import { PlayerChart } from "@/pages/server-detail/components/PlayerChart"

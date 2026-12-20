@@ -24,7 +24,7 @@ const VALUE_SIZE = 4;
 
 /** Decode a base64 string into an `ArrayBuffer` (Node + browser safe). */
 export function base64ToArrayBuffer(base64: string): ArrayBuffer {
-    const nodeBuffer = (globalThis as { Buffer?: { from(s: string, e: string): Uint8Array } }).Buffer;
+    const nodeBuffer = (globalThis as { Buffer?: { from(s: string, e: string): Uint8Array<ArrayBuffer> } }).Buffer;
     if (nodeBuffer) {
         const bytes = nodeBuffer.from(base64, "base64");
         // Slice to detach from a potentially pooled underlying ArrayBuffer.

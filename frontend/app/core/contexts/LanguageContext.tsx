@@ -1,10 +1,18 @@
-/* eslint-disable react-refresh/only-export-components */
+/* eslint-disable react/only-export-components */
 import { createContext, useContext, useState, useCallback, useEffect, useRef, type ReactNode } from "react"
 import { translate, loadLanguage, type Language } from "@/core/lib/i18n"
 import { persistSwLanguage } from "../../service-worker/sw-language-store"
 import type fr from "../../locales/fr.json"
 
-export type TranslationKey = NestedKeyOf<typeof fr>
+type NestedKeyOf<ObjectType extends object> = {
+    [Key in keyof ObjectType & (string | number)]: ObjectType[Key] extends object
+        ? `${Key}` | `${Key}.${NestedKeyOf<ObjectType[Key]>}`
+        : `${Key}`
+}[keyof ObjectType & (string | number)]
+
+// Known keys are suggested by autocomplete; `string & {}` still accepts
+// keys built at runtime (taxonomy, FAQ, API error codes…).
+export type TranslationKey = NestedKeyOf<typeof fr> | (string & {})
 
 interface LanguageContextType {
     language: Language

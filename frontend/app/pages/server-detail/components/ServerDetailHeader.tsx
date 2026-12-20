@@ -14,7 +14,7 @@ import { TaxonomyBadges } from "@/ui/components/TaxonomyBadges"
 
 interface ServerDetailHeaderProps {
     server: Server
-    t: (key: string) => string
+    t: (key: string, replacements?: Record<string, string>) => string
     language?: string | null
 }
 export function ServerDetailHeader({ server, t, language }: ServerDetailHeaderProps) {

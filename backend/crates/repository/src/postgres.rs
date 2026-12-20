@@ -534,7 +534,12 @@ impl Repository for PostgresRepository {
         Ok(result.map(|r| r.into()))
     }
 
-    async fn list_servers_without_favicon(&self) -> Result<Vec<Server>, RepositoryError> {
+    async fn list_servers_without_favicon(
+        &self,
+        ids: Option<&[u32]>,
+    ) -> Result<Vec<Server>, RepositoryError> {
+        let ids: Option<Vec<i32>> = ids.map(|ids| ids.iter().map(|&id| id as i32).collect());
+
         let rows: Vec<ServerRow> = sqlx::query_as(
             "SELECT id, name, user_id, ip, port, type, hidden, registered_date, forced_favicon,
                     NULL::text AS last_favicon,
@@ -542,8 +547,10 @@ impl Repository for PostgresRepository {
                     last_ping_time, last_sample, last_protocol_version,
                     favicon_hash, motd_hash, resolved_endpoint,
                     categories, languages
-             FROM servers",
+             FROM servers
+             WHERE $1::int4[] IS NULL OR id = ANY($1)",
         )
+        .bind(ids)
         .fetch_all(&self.pool)
         .await?;
 
