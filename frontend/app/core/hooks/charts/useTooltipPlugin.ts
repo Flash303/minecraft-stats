@@ -2,6 +2,9 @@ import { useMemo, useRef } from 'react';
 import uPlot from 'uplot';
 import { formatTooltipDateTime } from '@/core/lib/chartUtils';
 
+/** Lucide `Calendar` icon as static markup (the tooltip is raw HTML injected into uPlot's overlay). */
+const CALENDAR_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar shrink-0" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>`;
+
 export interface TooltipPluginOptions {
     language: string;
     t: (key: string) => string;
@@ -77,7 +80,7 @@ export function useTooltipPlugin({ language, t, renderRowsHtml, tooltipWidth = 1
                 if (!rowsHtml) return hideOverlay();
 
                 overlay.innerHTML = `
-                    <div class="border-b border-border/60 pb-1.5 mb-1.5 text-muted-foreground font-semibold flex items-center gap-1.5">📅 ${dateTimeStr}</div>
+                    <div class="border-b border-border/60 pb-1.5 mb-1.5 text-muted-foreground font-semibold flex items-center gap-1.5">${CALENDAR_ICON_SVG}<span>${dateTimeStr}</span></div>
                     <div class="space-y-1">${rowsHtml}</div>
                 `;
                 lastRenderedIdx = idx;
