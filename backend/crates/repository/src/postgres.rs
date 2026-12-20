@@ -783,22 +783,22 @@ impl Repository for PostgresRepository {
         Ok(row.0)
     }
 
-    async fn set_mojang_api_status(&self, is_down: bool) -> Result<(), RepositoryError> {
-        sqlx::query("UPDATE mojang_api_status SET is_down = $1, updated_at = NOW() WHERE id = 1")
-            .bind(is_down)
-            .execute(&self.pool)
-            .await?;
-        Ok(())
-    }
-
     async fn start_mojang_api_downtime(
         &self,
         start_time: OffsetDateTime,
     ) -> Result<(), RepositoryError> {
-        sqlx::query("INSERT INTO mojang_api_downtimes (start_time) VALUES ($1)")
-            .bind(start_time)
-            .execute(&self.pool)
+        let mut tx = self.pool.begin().await?;
+        sqlx::query("UPDATE mojang_api_status SET is_down = true, updated_at = NOW() WHERE id = 1")
+            .execute(&mut *tx)
             .await?;
+        sqlx::query(
+            "INSERT INTO mojang_api_downtimes (start_time) SELECT $1 \
+             WHERE NOT EXISTS (SELECT 1 FROM mojang_api_downtimes WHERE end_time IS NULL)",
+        )
+        .bind(start_time)
+        .execute(&mut *tx)
+        .await?;
+        tx.commit().await?;
         Ok(())
     }
 
@@ -806,10 +806,17 @@ impl Repository for PostgresRepository {
         &self,
         end_time: OffsetDateTime,
     ) -> Result<(), RepositoryError> {
+        let mut tx = self.pool.begin().await?;
+        sqlx::query(
+            "UPDATE mojang_api_status SET is_down = false, updated_at = NOW() WHERE id = 1",
+        )
+        .execute(&mut *tx)
+        .await?;
         sqlx::query("UPDATE mojang_api_downtimes SET end_time = $1 WHERE end_time IS NULL")
             .bind(end_time)
-            .execute(&self.pool)
+            .execute(&mut *tx)
             .await?;
+        tx.commit().await?;
         Ok(())
     }
 

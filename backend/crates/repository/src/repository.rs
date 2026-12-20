@@ -123,11 +123,12 @@ pub trait Repository: Send + Sync {
 
     // Mojang API
     async fn get_mojang_api_status(&self) -> Result<bool, RepositoryError>;
-    async fn set_mojang_api_status(&self, is_down: bool) -> Result<(), RepositoryError>;
+    /// Marks the API as down and opens a downtime, unless one is already open.
     async fn start_mojang_api_downtime(
         &self,
         start_time: OffsetDateTime,
     ) -> Result<(), RepositoryError>;
+    /// Marks the API as up and closes the open downtime.
     async fn end_mojang_api_downtime(
         &self,
         end_time: OffsetDateTime,
