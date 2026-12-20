@@ -371,8 +371,10 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
 
     const paginatedServers = useMemo(
         () => pageServers.map(s => {
-            const data = statsById.get(s.id)
-            return data ? { ...s, data } : s
+            // undefined = not fetched yet (skeleton); null = fetched without
+            // stats -> empty list so MiniChart shows "No data".
+            if (!statsById.has(s.id)) return s
+            return { ...s, data: statsById.get(s.id) ?? [] }
         }),
         [pageServers, statsById]
     )
