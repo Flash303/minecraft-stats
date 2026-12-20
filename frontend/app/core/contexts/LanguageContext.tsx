@@ -1,4 +1,4 @@
-/* eslint-disable react-refresh/only-export-components */
+/* eslint-disable react/only-export-components */
 import { createContext, useContext, useState, useCallback, useEffect, useRef, type ReactNode } from "react"
 import { translate, loadLanguage, type Language } from "@/core/lib/i18n"
 import { persistSwLanguage } from "../../service-worker/sw-language-store"

@@ -1,0 +1,97 @@
+# Bun 1.5 : linter, formatter, type checker et test runner sont intégrés.
+# Remplace eslint.config.js, .prettierrc et vitest (voir package.json).
+
+# `bun lint` — reprend l'ancienne config ESLint (js recommended,
+# typescript-eslint recommended, react-hooks v7 recommended, react-refresh).
+[lint]
+ignorePatterns = ["build", "dist", ".react-router", "public/sw.js"]
+
+[lint.rules]
+# Bun rétrograde en « warn » une partie de js/typescript-eslint recommended :
+# on garde la sévérité d’ESLint (error), pour que la CI échoue comme avant.
+"@typescript-eslint/ban-ts-comment" = "error"
+"@typescript-eslint/no-array-constructor" = "error"
+"@typescript-eslint/no-duplicate-enum-values" = "error"
+"@typescript-eslint/no-empty-object-type" = "error"
+"@typescript-eslint/no-explicit-any" = "error"
+"@typescript-eslint/no-extra-non-null-assertion" = "error"
+"@typescript-eslint/no-namespace" = "error"
+"@typescript-eslint/no-non-null-asserted-optional-chain" = "error"
+"@typescript-eslint/no-require-imports" = "error"
+"@typescript-eslint/no-this-alias" = "error"
+"@typescript-eslint/no-unnecessary-type-constraint" = "error"
+"@typescript-eslint/no-unsafe-declaration-merging" = "error"
+"@typescript-eslint/no-unsafe-function-type" = "error"
+"@typescript-eslint/no-unused-expressions" = "error"
+"@typescript-eslint/no-unused-vars" = "error"
+"@typescript-eslint/no-wrapper-object-types" = "error"
+"@typescript-eslint/prefer-as-const" = "error"
+"@typescript-eslint/prefer-namespace-keyword" = "error"
+"@typescript-eslint/triple-slash-reference" = "error"
+"no-case-declarations" = "error"
+"no-cond-assign" = "error"
+"no-constant-binary-expression" = "error"
+"no-constant-condition" = "error"
+"no-control-regex" = "error"
+"no-delete-var" = "error"
+"no-empty-character-class" = "error"
+"no-empty-pattern" = "error"
+"no-empty-static-block" = "error"
+"no-empty" = "error"
+"no-ex-assign" = "error"
+"no-extra-boolean-cast" = "error"
+"no-fallthrough" = "error"
+"no-global-assign" = "error"
+"no-irregular-whitespace" = "error"
+"no-loss-of-precision" = "error"
+"no-nonoctal-decimal-escape" = "error"
+"no-octal" = "error"
+"no-prototype-builtins" = "error"
+"no-regex-spaces" = "error"
+"no-self-assign" = "error"
+"no-shadow-restricted-names" = "error"
+"no-unassigned-vars" = "error"
+"no-unused-labels" = "error"
+"no-unused-private-class-members" = "error"
+"no-useless-assignment" = "error"
+"no-useless-backreference" = "error"
+"no-useless-catch" = "error"
+"no-useless-escape" = "error"
+"no-var" = "error"
+"prefer-const" = "error"
+"prefer-rest-params" = "error"
+"prefer-spread" = "error"
+"preserve-caught-error" = "error"
+"require-yield" = "error"
+
+# eslint-plugin-react-hooks 7 « recommended » (règles du React Compiler incluses)
+"react-hooks/rules-of-hooks" = "error"
+"react-hooks/exhaustive-deps" = "warn"
+"react-hooks/static-components" = "error"
+"react-hooks/use-memo" = "error"
+"react-hooks/preserve-manual-memoization" = "error"
+"react-hooks/incompatible-library" = "warn"
+"react-hooks/immutability" = "error"
+"react-hooks/globals" = "error"
+"react-hooks/refs" = "error"
+"react-hooks/set-state-in-effect" = "error"
+"react-hooks/error-boundaries" = "error"
+"react-hooks/purity" = "error"
+"react-hooks/set-state-in-render" = "error"
+"react-hooks/unsupported-syntax" = "warn"
+"react-hooks/config" = "error"
+"react-hooks/gating" = "error"
+# Ex-`react-refresh/only-export-components` (eslint-plugin-react-refresh),
+# désormais natif. Les exports de route React Router sont autorisés.
+"react/only-export-components" = ["warn", { allowConstantExport = true, allowExportNames = ["meta", "links", "headers", "loader", "clientLoader", "action", "shouldRevalidate"] }]
+
+# `bun fmt` — ex-.prettierrc (+ prettier-plugin-tailwindcss).
+[fmt]
+tabWidth = 4
+useTabs = false
+semi = false
+singleQuote = false
+trailingComma = "none"
+
+[fmt.sortTailwindcss]
+stylesheet = "./app/index.css"
