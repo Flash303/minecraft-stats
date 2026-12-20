@@ -1,7 +1,7 @@
 {
   "name": "Minecraft-Stats",
   "short_name": "MC Stats",
-  "description": "Track Minecraft server players, uptime and stats in real time.",
+  "description": "Free Minecraft server tracker: live player counts, uptime and stats for Java & Bedrock servers.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

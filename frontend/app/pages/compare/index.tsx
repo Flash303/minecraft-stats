@@ -9,12 +9,12 @@ import { SelectedServersTags } from "@/pages/compare/components/SelectedServersT
 import { useCompareRecords } from "@/pages/compare/hooks/useCompareRecords"
 import type { MetaFunction } from "react-router"
 import type { Language } from "@/core/lib/i18n"
-import { resolveMetaLanguage, siteTitle, staticPageMeta, translateMeta, type DocumentMeta, type RouteMetaHandle } from "@/core/lib/seo-meta"
+import { resolveMetaLanguage, siteTitle, staticPageMeta, translateMeta, urlLanguage, type DocumentMeta, type RouteMetaHandle } from "@/core/lib/seo-meta"
 import { PageContainer } from "@/ui/layout/PageContainer"
 
-export const meta: MetaFunction = ({ matches }) => {
+export const meta: MetaFunction = ({ matches, location }) => {
     const lang = resolveMetaLanguage(matches)
-    return staticPageMeta({ ...compareMetaStrings(lang), path: "/compare" })
+    return staticPageMeta({ ...compareMetaStrings(lang), path: "/compare", urlLang: urlLanguage(location) })
 }
 
 function compareMetaStrings(lang: Language): DocumentMeta {

@@ -5,7 +5,7 @@ import { useLanguage } from "@/core/contexts/LanguageContext"
 import { Button } from "@/ui/components/button"
 import { PageContainer } from "@/ui/layout/PageContainer"
 
-const FAQ_COUNT = 5
+const FAQ_COUNT = 6
 
 export function FaqSection() {
     const { t } = useLanguage()

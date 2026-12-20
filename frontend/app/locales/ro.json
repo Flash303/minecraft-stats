@@ -152,9 +152,9 @@
     }
   },
   "hero": {
-    "title1": "Analitice",
-    "title2": "Dashboard",
-    "description": "Platforma supremă de analiză pentru servere Minecraft. Urmărește evoluția jucătorilor, primește alerte în timp real (căderi, vârfuri de afluență) și explorează o cantitate masivă de date. Fie că ești administrator sau jucător, descoperă în timp real cele mai performante servere Java și Bedrock.",
+    "title1": "Tracker servere",
+    "title2": "Minecraft",
+    "description": "Trackerul de servere Minecraft gratuit, în timp real. Urmărește numărul de jucători, uptime-ul și istoricul versiunilor serverelor Java și Bedrock, compară-le unul lângă altul și primește alerte la căderi sau vârfuri de afluență. Fie că ești administrator sau jucător, descoperă cele mai populare servere ale momentului.",
     "cta": "Vezi serverele",
     "stats": {
       "servers": "Servere monitorizate",
@@ -231,7 +231,9 @@
     "q4": "Cum funcționează alertele?",
     "a4": "Pe pagina unui server, configurează o alertă: trecere offline, revenire online sau praguri de jucători. Primești o notificare imediat ce condiția se declanșează.",
     "q5": "Minecraft Stats este gratuit?",
-    "a5": "Da. Monitorizarea serverelor, graficele, compararea și alertele sunt gratuite. Ai nevoie doar de un cont pentru a adăuga un server sau a primi alerte."
+    "a5": "Da. Monitorizarea serverelor, graficele, compararea și alertele sunt gratuite. Ai nevoie doar de un cont pentru a adăuga un server sau a primi alerte.",
+    "q6": "Ce este un tracker de servere Minecraft?",
+    "a6": "Un tracker de servere Minecraft interoghează regulat serverele pentru a le înregistra statusul, numărul de jucători, versiunea și MOTD-ul. Minecraft Stats păstrează acest istoric pentru fiecare server și îl transformă în grafice, clasamente și alerte, atât pentru Java, cât și pentru Bedrock."
   },
   "admin": {
     "title": "Consolă Admin",
@@ -456,11 +458,10 @@
       "playerAbove": "Numărul de jucători de pe {{name}} a depășit {{threshold}} (actual: {{current}})!",
       "playerBelow": "Numărul de jucători de pe {{name}} a scăzut sub {{threshold}} (actual: {{current}})!"
     }
-  }
-,
+  },
   "seo": {
-    "homeTitle": "Minecraft-Stats | Analize servere Minecraft",
-    "homeDescription": "Urmărește statisticile serverelor tale Minecraft: jucători în timp real, istoric, uptime și alerte personalizate. Suport Java & Bedrock.",
+    "homeTitle": "Minecraft-Stats | Tracker servere Minecraft - jucători live",
+    "homeDescription": "Tracker gratuit de servere Minecraft: jucători online în timp real, uptime și istoric pentru Java & Bedrock. Compară servere și primește alerte la căderi.",
     "notFoundTitle": "Server negăsit | Minecraft-Stats",
     "notFoundDescription": "Serverul Minecraft cerut nu a fost găsit.",
     "serverTitleSuffix": "Statistici server Minecraft | Minecraft-Stats",

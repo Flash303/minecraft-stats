@@ -152,9 +152,9 @@
     }
   },
   "hero": {
-    "title1": "Phân tích",
-    "title2": "Tổng quan",
-    "description": "Nền tảng phân tích hàng đầu cho máy chủ Minecraft. Theo dõi lượng người chơi, nhận cảnh báo theo thời gian thực (sập server, đột biến người chơi) và khám phá kho dữ liệu khổng lồ. Dù bạn là quản trị viên hay người chơi, hãy khám phá các máy chủ Java và Bedrock hàng đầu theo thời gian thực.",
+    "title1": "Theo dõi máy chủ",
+    "title2": "Minecraft",
+    "description": "Công cụ theo dõi máy chủ Minecraft miễn phí theo thời gian thực. Theo dõi số người chơi, uptime và lịch sử phiên bản của máy chủ Java và Bedrock, so sánh các máy chủ cạnh nhau và nhận cảnh báo khi sập server hoặc đột biến người chơi. Dù bạn là quản trị viên hay người chơi, hãy khám phá các máy chủ phổ biến nhất hiện nay.",
     "cta": "Xem máy chủ",
     "stats": {
       "servers": "Máy chủ đang theo dõi",
@@ -231,7 +231,9 @@
     "q4": "Cảnh báo hoạt động thế nào?",
     "a4": "Trên trang máy chủ, thiết lập cảnh báo: chuyển ngoại tuyến, trực tuyến trở lại, hoặc ngưỡng người chơi. Bạn sẽ nhận thông báo ngay khi điều kiện kích hoạt.",
     "q5": "Minecraft Stats có miễn phí không?",
-    "a5": "Có. Theo dõi máy chủ, biểu đồ, so sánh và cảnh báo đều miễn phí. Bạn chỉ cần một tài khoản để thêm máy chủ hoặc nhận cảnh báo."
+    "a5": "Có. Theo dõi máy chủ, biểu đồ, so sánh và cảnh báo đều miễn phí. Bạn chỉ cần một tài khoản để thêm máy chủ hoặc nhận cảnh báo.",
+    "q6": "Công cụ theo dõi máy chủ Minecraft là gì?",
+    "a6": "Công cụ theo dõi (tracker) máy chủ Minecraft thường xuyên ping các máy chủ để ghi lại trạng thái, số người chơi, phiên bản và MOTD. Minecraft Stats lưu lịch sử này cho từng máy chủ và biến nó thành biểu đồ, bảng xếp hạng và cảnh báo, cho cả Java và Bedrock."
   },
   "admin": {
     "title": "Bảng điều khiển quản trị",
@@ -456,11 +458,10 @@
       "playerAbove": "Số người chơi trên {{name}} đã vượt quá {{threshold}} (hiện tại: {{current}})!",
       "playerBelow": "Số người chơi trên {{name}} đã giảm xuống dưới {{threshold}} (hiện tại: {{current}})!"
     }
-  }
-,
+  },
   "seo": {
-    "homeTitle": "Minecraft-Stats | Phân tích máy chủ Minecraft",
-    "homeDescription": "Theo dõi thống kê máy chủ Minecraft của bạn: người chơi theo thời gian thực, lịch sử, uptime và cảnh báo tùy chỉnh. Hỗ trợ Java & Bedrock.",
+    "homeTitle": "Minecraft-Stats | Theo dõi máy chủ Minecraft - Người chơi trực tiếp",
+    "homeDescription": "Công cụ theo dõi (tracker) máy chủ Minecraft miễn phí: số người chơi trực tiếp, uptime và lịch sử cho Java & Bedrock. So sánh máy chủ, nhận cảnh báo sập.",
     "notFoundTitle": "Không tìm thấy máy chủ | Minecraft-Stats",
     "notFoundDescription": "Không tìm thấy máy chủ Minecraft được yêu cầu.",
     "serverTitleSuffix": "Thống kê máy chủ Minecraft | Minecraft-Stats",

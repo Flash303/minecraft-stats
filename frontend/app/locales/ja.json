@@ -152,9 +152,9 @@
     }
   },
   "hero": {
-    "title1": "アナリティクス",
-    "title2": "ダッシュボード",
-    "description": "Minecraftサーバー向けの究極のアナリティクスプラットフォーム。プレイヤーの推移を追跡し、リアルタイムのアラート（ダウンタイム、プレイヤー急増）を受け取り、膨大なデータを探索します。管理者でもプレイヤーでも、トップのJavaおよびBedrockサーバーをリアルタイムで発見できます。",
+    "title1": "Minecraftサーバー",
+    "title2": "トラッカー",
+    "description": "無料のリアルタイムMinecraftサーバートラッカー。JavaとBedrockサーバーのプレイヤー数、稼働率、バージョン履歴を追跡し、サーバーを並べて比較し、ダウンやプレイヤー急増時にアラートを受け取れます。管理者でもプレイヤーでも、今いちばん人気のサーバーが見つかります。",
     "cta": "サーバーを閲覧",
     "stats": {
       "servers": "追跡中のサーバー",
@@ -231,7 +231,9 @@
     "q4": "アラートはどのように機能しますか？",
     "a4": "サーバーページでアラートを設定できます：オフライン、オンライン復帰、プレイヤー数のしきい値。条件が満たされると通知が届きます。",
     "q5": "Minecraft Stats は無料ですか？",
-    "a5": "はい。サーバー追跡、グラフ、比較、アラートはすべて無料です。サーバーの追加やアラートの受信にはアカウントだけで十分です。"
+    "a5": "はい。サーバー追跡、グラフ、比較、アラートはすべて無料です。サーバーの追加やアラートの受信にはアカウントだけで十分です。",
+    "q6": "Minecraftサーバートラッカーとは何ですか？",
+    "a6": "Minecraftサーバートラッカーは、サーバーに定期的にpingを送り、オンライン状態、プレイヤー数、バージョン、MOTDを記録します。Minecraft Statsはサーバーごとにこの履歴を保存し、JavaとBedrockの両方でグラフ、ランキング、アラートに変換します。"
   },
   "admin": {
     "title": "管理コンソール",
@@ -456,11 +458,10 @@
       "playerAbove": "{{name}} のプレイヤー数が {{threshold}} を超えました（現在: {{current}}）！",
       "playerBelow": "{{name}} のプレイヤー数が {{threshold}} を下回りました（現在: {{current}}）！"
     }
-  }
-,
+  },
   "seo": {
-    "homeTitle": "Minecraft-Stats | Minecraftサーバーアナリティクス",
-    "homeDescription": "Minecraftサーバーのアナリティクス、プレイヤー数、アップタイムを追跡します。JavaおよびBedrock管理者向けのリアルタイムアラートと統計。",
+    "homeTitle": "Minecraft-Stats | Minecraftサーバートラッカー - リアルタイム人数",
+    "homeDescription": "無料のMinecraftサーバートラッカー。JavaとBedrockサーバーのリアルタイムのプレイヤー数、稼働率、履歴グラフを確認。サーバー比較やダウン通知も。",
     "notFoundTitle": "サーバーが見つかりません | Minecraft-Stats",
     "notFoundDescription": "要求されたMinecraftサーバーが見つかりませんでした。",
     "serverTitleSuffix": "Minecraftサーバー統計 | Minecraft-Stats",

@@ -152,9 +152,9 @@
     }
   },
   "hero": {
-    "title1": "Analytics",
-    "title2": "Dashboard",
-    "description": "The ultimate analytics platform for Minecraft servers. Track player evolution, receive real-time alerts (downtimes, player surges), and explore massive amounts of data. Whether you are an administrator or a player, discover top Java and Bedrock servers in real-time.",
+    "title1": "Minecraft Server",
+    "title2": "Tracker",
+    "description": "Free real-time Minecraft server tracker. Follow live player counts, uptime and version history for Java and Bedrock servers, compare them side by side and get alerts on downtime or player surges. Whether you are an administrator or a player, find the most popular servers right now.",
     "cta": "Browse Servers",
     "stats": {
       "servers": "Tracked servers",
@@ -231,7 +231,9 @@
     "q4": "How do alerts work?",
     "a4": "On a server page, set up an alert: going offline, coming back online, or player thresholds. You receive a notification as soon as the condition triggers.",
     "q5": "Is Minecraft Stats free?",
-    "a5": "Yes. Server tracking, charts, comparison and alerts are free. An account is all you need to add a server or receive alerts."
+    "a5": "Yes. Server tracking, charts, comparison and alerts are free. An account is all you need to add a server or receive alerts.",
+    "q6": "What is a Minecraft server tracker?",
+    "a6": "A Minecraft server tracker regularly pings servers to record their online status, player count, version and MOTD. Minecraft Stats keeps this history for every server and turns it into charts, rankings and alerts, for both Java and Bedrock editions."
   },
   "admin": {
     "title": "Admin Console",
@@ -458,8 +460,8 @@
     }
   },
   "seo": {
-    "homeTitle": "Minecraft-Stats | Minecraft Server Analytics",
-    "homeDescription": "Track Minecraft server analytics, player counts, and uptime. Real-time alerts and stats for Java & Bedrock admins.",
+    "homeTitle": "Minecraft-Stats | Minecraft Server Tracker - Live Player Counts",
+    "homeDescription": "Free Minecraft server tracker: live player counts, uptime and history charts for Java & Bedrock servers. Compare servers and get downtime alerts.",
     "notFoundTitle": "Server Not Found | Minecraft-Stats",
     "notFoundDescription": "The requested Minecraft server could not be found.",
     "serverTitleSuffix": "Minecraft Server Stats | Minecraft-Stats",

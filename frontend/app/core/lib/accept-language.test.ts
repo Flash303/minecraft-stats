@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { parseLanguageCookie, resolveLanguageFromHeader } from "./accept-language"
+import { parseLanguageCookie, parseLanguageParam, resolveLanguageFromHeader, resolveRequestLanguage } from "./accept-language"
 
 describe("parseLanguageCookie", () => {
     it("returns null for missing or foreign cookies", () => {
@@ -37,5 +37,39 @@ describe("resolveLanguageFromHeader", () => {
         expect(resolveLanguageFromHeader("zh-CN,zh;q=0.9")).toBe("zh")
         expect(resolveLanguageFromHeader("pt-BR")).toBe("pt")
         expect(resolveLanguageFromHeader("es-MX")).toBe("es")
+    })
+})
+
+describe("parseLanguageParam", () => {
+    it("reads a supported ?lang= value", () => {
+        expect(parseLanguageParam("?lang=en")).toBe("en")
+        expect(parseLanguageParam("tab=online&lang=DE")).toBe("de")
+        expect(parseLanguageParam(new URLSearchParams("lang=zh"))).toBe("zh")
+    })
+
+    it("ignores missing or unsupported values", () => {
+        expect(parseLanguageParam(undefined)).toBeNull()
+        expect(parseLanguageParam("")).toBeNull()
+        expect(parseLanguageParam("?lang=xx")).toBeNull()
+        expect(parseLanguageParam("?language=en")).toBeNull()
+    })
+})
+
+describe("resolveRequestLanguage", () => {
+    const req = (url: string, headers: Record<string, string> = {}) =>
+        new Request(url, { headers })
+
+    it("prefers ?lang= over the cookie and Accept-Language", () => {
+        expect(
+            resolveRequestLanguage(
+                req("https://mc-stats.fr/?lang=en", { Cookie: "language=de", "Accept-Language": "es" })
+            )
+        ).toBe("en")
+    })
+
+    it("falls back to the cookie, then Accept-Language, then French", () => {
+        expect(resolveRequestLanguage(req("https://mc-stats.fr/", { Cookie: "language=de" }))).toBe("de")
+        expect(resolveRequestLanguage(req("https://mc-stats.fr/?lang=xx", { "Accept-Language": "es-ES" }))).toBe("es")
+        expect(resolveRequestLanguage(req("https://mc-stats.fr/"))).toBe("fr")
     })
 })

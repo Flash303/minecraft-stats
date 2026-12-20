@@ -152,9 +152,9 @@
     }
   },
   "hero": {
-    "title1": "Analytiikka",
-    "title2": "Kojelauta",
-    "description": "Paras analytiikka-alusta Minecraft-palvelimille. Seuraa pelaajamäärien kehitystä, vastaanota hälytyksiä reaaliajassa (katkokset, pelaajapiikit) ja tutki valtavia datamääriä. Olitpa ylläpitäjä tai pelaaja, löydä parhaat Java- ja Bedrock-palvelimet reaaliajassa.",
+    "title1": "Minecraft-palvelinten",
+    "title2": "seuranta",
+    "description": "Ilmainen reaaliaikainen Minecraft-palvelinseuranta. Seuraa Java- ja Bedrock-palvelinten pelaajamääriä, uptimea ja versiohistoriaa, vertaile palvelimia rinnakkain ja saa hälytyksiä katkoksista tai pelaajapiikeistä. Olitpa ylläpitäjä tai pelaaja, löydä juuri nyt suosituimmat palvelimet.",
     "cta": "Selaa palvelimia",
     "stats": {
       "servers": "Seurattuja palvelimia",
@@ -231,7 +231,9 @@
     "q4": "Miten hälytykset toimivat?",
     "a4": "Aseta palvelimen sivulla hälytys: offlineen siirtyminen, onlineen palaaminen tai pelaajarajat. Saat ilmoituksen heti, kun ehto täyttyy.",
     "q5": "Onko Minecraft Stats ilmainen?",
-    "a5": "Kyllä. Palvelinten seuranta, kaaviot, vertailu ja hälytykset ovat ilmaisia. Tarvitset vain tilin lisätäksesi palvelimen tai vastaanottaaksesi hälytyksiä."
+    "a5": "Kyllä. Palvelinten seuranta, kaaviot, vertailu ja hälytykset ovat ilmaisia. Tarvitset vain tilin lisätäksesi palvelimen tai vastaanottaaksesi hälytyksiä.",
+    "q6": "Mikä on Minecraft-palvelinseuranta (tracker)?",
+    "a6": "Minecraft-palvelinseuranta pingaa palvelimia säännöllisesti ja tallentaa niiden tilan, pelaajamäärän, version ja MOTD:n. Minecraft Stats säilyttää tämän historian jokaiselle palvelimelle ja muuttaa sen kaavioiksi, rankingeiksi ja hälytyksiksi sekä Javalle että Bedrockille."
   },
   "admin": {
     "title": "Ylläpitokonsoli",
@@ -456,11 +458,10 @@
       "playerAbove": "Pelaajamäärä palvelimella {{name}} ylitti rajan {{threshold}} (nyt: {{current}})!",
       "playerBelow": "Pelaajamäärä palvelimella {{name}} laski alle rajan {{threshold}} (nyt: {{current}})!"
     }
-  }
-,
+  },
   "seo": {
-    "homeTitle": "Minecraft-Stats | Minecraft-palvelinten analytiikka",
-    "homeDescription": "Seuraa Minecraft-palvelintesi tilastoja: pelaajat reaaliajassa, historia, uptime ja mukautetut hälytykset. Tuki Java & Bedrock.",
+    "homeTitle": "Minecraft-Stats | Minecraft-palvelinseuranta - pelaajat livenä",
+    "homeDescription": "Ilmainen Minecraft-palvelinseuranta (tracker): pelaajamäärät reaaliajassa, uptime ja historia Java- ja Bedrock-palvelimille. Vertaile ja saa katkohälytyksiä.",
     "notFoundTitle": "Palvelinta ei löytynyt | Minecraft-Stats",
     "notFoundDescription": "Pyydettyä Minecraft-palvelinta ei löytynyt.",
     "serverTitleSuffix": "Minecraft-palvelimen tilastot | Minecraft-Stats",

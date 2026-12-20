@@ -25,7 +25,7 @@ import { GlobalLoading } from "@/ui/components/global-loading";
 import { BedrockLogoSprite } from "@/ui/components/BedrockLogo";
 import { LabyLogoSprite } from "@/ui/components/LabyLogo";
 import { APP_URL } from "@/core/lib/config";
-import { parseLanguageCookie, resolveLanguageFromHeader } from "@/core/lib/accept-language";
+import { LANGUAGES, resolveRequestLanguage } from "@/core/lib/accept-language";
 import { type Language } from "@/core/lib/i18n";
 import { translateMeta } from "@/core/lib/seo-meta";
 
@@ -53,10 +53,10 @@ export function loader({ request }: LoaderFunctionArgs) {
   const cookieHeader = request.headers.get("Cookie") || "";
   const matchTheme = cookieHeader.match(/theme=(light|dark)/);
 
-  // Language: cookie first, otherwise server-side Accept-Language detection
-  // -> SSR renders the right language directly, with no flash.
-  const serverLanguage = parseLanguageCookie(cookieHeader)
-    ?? resolveLanguageFromHeader(request.headers.get("Accept-Language"));
+  // Language: explicit ?lang= (crawlable hreflang URLs), then the cookie,
+  // otherwise server-side Accept-Language detection -> SSR renders the right
+  // language directly, with no flash.
+  const serverLanguage = resolveRequestLanguage(request);
 
   return {
     serverTheme: matchTheme ? (matchTheme[1] as "light" | "dark") : null,
@@ -146,12 +146,31 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   "alternateName": "Minecraft Stats",
                   "url": APP_URL,
                   "description": translateMeta(lang, "seo.homeDescription"),
+                  "inLanguage": lang,
                   "publisher": { "@id": `${APP_URL}/#organization` },
                   "potentialAction": {
                     "@type": "SearchAction",
                     "target": `${APP_URL}/?search={search_term_string}`,
                     "query-input": "required name=search_term_string"
                   }
+                },
+                {
+                  // The product itself: a free web-based Minecraft server
+                  // tracker (eligible for software rich results).
+                  "@type": "WebApplication",
+                  "@id": `${APP_URL}/#app`,
+                  "name": "Minecraft-Stats",
+                  "alternateName": ["Minecraft Stats", "Minecraft Server Tracker"],
+                  "url": APP_URL,
+                  "description": translateMeta(lang, "seo.homeDescription"),
+                  "applicationCategory": "UtilitiesApplication",
+                  "applicationSubCategory": "Minecraft server tracker",
+                  "operatingSystem": "Any",
+                  "browserRequirements": "Requires JavaScript",
+                  "inLanguage": LANGUAGES,
+                  "isAccessibleForFree": true,
+                  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+                  "publisher": { "@id": `${APP_URL}/#organization` }
                 },
                 {
                   "@type": "Organization",
