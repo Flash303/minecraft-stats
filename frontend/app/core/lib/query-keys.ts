@@ -6,8 +6,15 @@
  * constants.
  */
 
-/** Global server list (home, `include_stats=true`), seeded by SSR. */
+/** Global server list (home, without stats), seeded by SSR. */
 export const SERVERS_QUERY_KEY = ["servers"] as const
+
+/**
+ * Mini-chart stats of the servers shown on the current home page
+ * (`include_stats=true&ids=...`). The full key is `[..., ...sortedIds]`.
+ * Prefixed by `SERVERS_QUERY_KEY` so invalidating the list also refreshes it.
+ */
+export const SERVERS_STATS_QUERY_KEY = [...SERVERS_QUERY_KEY, "stats"] as const
 
 /**
  * Ctrl+K search cache prefix.

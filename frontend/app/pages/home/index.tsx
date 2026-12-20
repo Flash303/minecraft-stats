@@ -4,9 +4,9 @@ import {
     useLoaderData,
     type ShouldRevalidateFunctionArgs
 } from "react-router"
-import { useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { fetchServers } from "@/core/lib/api"
-import type { Server } from "@/core/lib/api"
+import type { Server, ServerRecord } from "@/core/lib/api"
 import { ServerCard } from "@/pages/home/components/ServerCard"
 import { ServerCardSkeleton } from "@/pages/home/components/ServerCardSkeleton"
 import { ServerListFilters } from "@/pages/home/components/ServerListFilters"
@@ -20,7 +20,9 @@ import {
     serializeParam,
 } from "@/core/lib/server-taxonomy"
 import { useLanguage } from "@/core/contexts/LanguageContext"
-import { SERVERS_QUERY_KEY } from "@/core/lib/query-keys"
+import { SERVERS_QUERY_KEY, SERVERS_STATS_QUERY_KEY } from "@/core/lib/query-keys"
+import { useDebouncedValue } from "@/core/hooks/useDebouncedValue"
+import { MINUTE_MS } from "@/core/lib/time"
 
 import { Hero3D } from "@/pages/home/components/Hero3D"
 import { FaqSection } from "@/pages/home/components/FaqSection"
@@ -49,8 +51,8 @@ export const handle: RouteMetaHandle = {
 
 // Reduce each server to what the home page actually needs before serializing
 // it into the SSR HTML (~90% of the raw payload is unused: full client_infos,
-// motd...). The client then performs its full fetch with `include_stats=true`,
-// so no field listed here may be missing from the initial card render.
+// motd...). The client then refetches the full list, so no field listed here
+// may be missing from the initial card render.
 function toServerCardSummary(server: Server): Server {
     return {
         id: server.id,
@@ -86,7 +88,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
     // HTML carries the resolved list (or vice versa) -> hydration error #418.
     // Awaiting here only delays TTFB by the (fast, stats-free) API call, and
     // changes nothing client-side (React Query seeding + background refetch
-    // with `include_stats=true` are untouched).
+    // are untouched; the mini-chart stats are fetched per page on the client).
     try {
         const servers = await fetchServers(undefined, false, forwardedFor)
         return { initialServers: servers.map(toServerCardSummary) }
@@ -100,7 +102,7 @@ export async function clientLoader(): Promise<{ initialServers: Server[] }> {
     // SPA navigations (e.g. /server/:id -> /): skip the server `_.data`
     // roundtrip. The TanStack Query cache (`SERVERS_QUERY_KEY`, seeded by SSR
     // on first paint) serves the list instantly, otherwise the `useQuery`
-    // below fetches `include_stats=true` straight from the API.
+    // below fetches it straight from the API.
     return { initialServers: [] }
 }
 
@@ -133,11 +135,13 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
     // Single source of truth: the TanStack Query cache, seeded with the SSR
     // data. It replaces the former duplicated load()/handleRefresh(), the
     // module-level caches and the manual refetch on mount.
+    // The full list is fetched WITHOUT stats (filters/pagination stay
+    // client-side over it); the mini-chart stats are fetched per page below.
     const { data: servers = initialServers || [], isPending, isFetching, error, refetch } = useQuery({
         queryKey: SERVERS_QUERY_KEY,
         queryFn: async () => {
             const token = isLoaded && isSignedIn ? await getToken() : undefined
-            return fetchServers(token ?? undefined, true)
+            return fetchServers(token ?? undefined, false)
         },
         enabled: isLoaded,
         initialData: initialServers || [],
@@ -356,10 +360,45 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
     const totalPages = Math.ceil(sortedServers.length / ITEMS_PER_PAGE) || 1
     const safeCurrentPage = Math.min(currentPage, totalPages)
 
-    const paginatedServers = useMemo(() => {
+    const pageServers = useMemo(() => {
         const start = (safeCurrentPage - 1) * ITEMS_PER_PAGE
         return sortedServers.slice(start, start + ITEMS_PER_PAGE)
     }, [sortedServers, safeCurrentPage])
+
+    // Mini-chart stats, only for the servers of the current page.
+    // Sorted ids -> stable key whatever the sort order; debounced so typing in
+    // the search bar does not fire one request per keystroke.
+    const pageIdsKey = useMemo(
+        () => pageServers.map(s => s.id).sort((a, b) => a - b).join(","),
+        [pageServers]
+    )
+    const statsIdsKey = useDebouncedValue(pageIdsKey, 250)
+    const { data: statsById, isFetching: isFetchingStats, refetch: refetchStats } = useQuery({
+        queryKey: [...SERVERS_STATS_QUERY_KEY, statsIdsKey],
+        queryFn: async () => {
+            const token = isLoaded && isSignedIn ? await getToken() : undefined
+            const ids = statsIdsKey.split(",").map(Number)
+            const withStats = await fetchServers(token ?? undefined, true, null, ids)
+            const map = new Map<number, ServerRecord[]>()
+            for (const s of withStats) {
+                if (s.data) map.set(s.id, s.data)
+            }
+            return map
+        },
+        enabled: isLoaded && statsIdsKey.length > 0,
+        staleTime: MINUTE_MS,
+        // Keep the previous page's stats while loading: servers present on
+        // both (e.g. when a search narrows the list) keep their chart.
+        placeholderData: keepPreviousData,
+    })
+
+    const paginatedServers = useMemo(() => {
+        if (!statsById) return pageServers
+        return pageServers.map(s => {
+            const data = statsById.get(s.id)
+            return data ? { ...s, data } : s
+        })
+    }, [pageServers, statsById])
 
     const visibleCount = useMemo(() => baseServersForCounts.filter(s => s.hidden !== true).length, [baseServersForCounts])
     const onlineCount = useMemo(() => baseServersForCounts.filter(s => s.last_status === "online" && s.hidden !== true).length, [baseServersForCounts])
@@ -392,8 +431,11 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
                     sortDirection={sortDirection}
                     setSortDirection={setSortDirection}
                     onResetFilters={resetFilters}
-                    onRefresh={() => refetch()}
-                    isRefreshing={refreshing}
+                    onRefresh={() => {
+                        refetch()
+                        refetchStats()
+                    }}
+                    isRefreshing={refreshing || isFetchingStats}
                     serversForExport={sortedServers}
                 />
 
