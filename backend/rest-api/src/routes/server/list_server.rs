@@ -17,7 +17,10 @@ pub(super) async fn list_all_servers(
 ) -> Result<ResponseFormat<Vec<BiggerServerResponse>>, AppError> {
     let do_include_stats = query.include_stats.unwrap_or(false);
 
-    let server_list = state.repository.list_servers_without_favicon().await?;
+    let server_list = state
+        .repository
+        .list_servers_without_favicon(query.ids.as_deref())
+        .await?;
 
     let is_admin = user.is_some_and(|u| u.is_admin());
     let mut servers: Vec<BiggerServerResponse> =

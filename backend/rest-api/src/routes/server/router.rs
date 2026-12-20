@@ -11,11 +11,11 @@ use crate::services::clerk::model::ClerkUser;
 use crate::services::clients::{ClientInfos, get_client_infos};
 use crate::state::AppState;
 use crate::utils::rate_limit::ClientIpKeyExtractor;
+use crate::utils::serde_helpers::{deserialize_opt_comma_separated, serialize_opt_base64};
 use axum::Router;
 use axum::routing::{delete, get, patch, post};
-use base64::prelude::*;
 use repository::models::server::Server;
-use serde::{Deserialize, Serialize, Serializer};
+use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 use std::time::Duration;
 use tower_governor::GovernorLayer;
@@ -124,16 +124,9 @@ pub(super) async fn include_stats(
 pub(super) struct ServerListQueryParams {
     pub include_stats: Option<bool>,
     pub include_owners: Option<bool>,
-}
-
-fn serialize_opt_base64<S>(data: &Option<Vec<u8>>, serializer: S) -> Result<S::Ok, S::Error>
-where
-    S: Serializer,
-{
-    match data {
-        Some(bytes) => serializer.serialize_str(&BASE64_STANDARD.encode(bytes)),
-        None => serializer.serialize_none(),
-    }
+    /// Only return these servers, e.g. `?ids=1,2,3`.
+    #[serde(default, deserialize_with = "deserialize_opt_comma_separated")]
+    pub ids: Option<Vec<u32>>,
 }
 
 #[derive(Serialize)]
