@@ -188,6 +188,11 @@
     "interval30m": "30 min",
     "interval1h": "1 sat",
     "offlineMotdNotice": "Server je trenutno offline, prikazan je poslednji sačuvani status",
+    "info": {
+      "version": "Verzija",
+      "reportedVersion": "Verzija koju prijavljuje server",
+      "trackedSince": "Praćen od"
+    },
     "growth": {
       "title": "Kretanje broja igrača",
       "comparedTo": "u odnosu na prethodnih {{days}} dana",

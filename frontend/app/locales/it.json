@@ -188,6 +188,11 @@
     "interval30m": "30 min",
     "interval1h": "1 ora",
     "offlineMotdNotice": "Questo server è attualmente offline, viene mostrato l'ultimo stato salvato",
+    "info": {
+      "version": "Versione",
+      "reportedVersion": "Versione dichiarata dal server",
+      "trackedSince": "Monitorato dal"
+    },
     "growth": {
       "title": "Andamento dei giocatori",
       "comparedTo": "rispetto ai {{days}} giorni precedenti",

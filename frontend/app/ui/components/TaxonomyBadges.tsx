@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { getCategoryLabel, getLanguageLabel } from "@/core/lib/server-taxonomy"
 import { CategoryIcon, LanguageFlag } from "@/ui/components/TaxonomyIcons"
@@ -10,6 +11,8 @@ interface TaxonomyBadgesProps {
     maxLanguages?: number
     /** `"flag"` = drapeau seul (cartes compactes), `"label"` = drapeau + nom (défaut). */
     languageDisplay?: "flag" | "label"
+    /** Makes the `+n` badge a button that reveals the hidden items. */
+    expandable?: boolean
     className?: string
 }
 
@@ -23,23 +26,27 @@ export function TaxonomyBadges({
     maxCategories = 2,
     maxLanguages = 2,
     languageDisplay = "label",
+    expandable = false,
     className,
 }: TaxonomyBadgesProps) {
     const { t } = useLanguage()
+    const [expanded, setExpanded] = useState(false)
 
     const cats = (categories ?? []).filter(Boolean)
     const langs = (languages ?? []).filter(Boolean)
     if (cats.length === 0 && langs.length === 0) return null
 
-    const visibleCats = cats.slice(0, maxCategories).map((c) => ({ value: c, label: getCategoryLabel(c, t) }))
+    const visibleCats = cats.slice(0, expanded ? undefined : maxCategories).map((c) => ({ value: c, label: getCategoryLabel(c, t) }))
     const hiddenCats = cats.slice(maxCategories).map((c) => getCategoryLabel(c, t))
-    const visibleLangs = langs.slice(0, maxLanguages).map((l) => ({
+    const visibleLangs = langs.slice(0, expanded ? undefined : maxLanguages).map((l) => ({
         value: l,
         label: getLanguageLabel(l, t),
         code: l.toUpperCase(),
     }))
     const hiddenLangs = langs.slice(maxLanguages).map((l) => getLanguageLabel(l, t))
-    const hiddenCount = cats.length - visibleCats.length + (langs.length - visibleLangs.length)
+    const hiddenCount = hiddenCats.length + hiddenLangs.length
+    const hiddenLabels = [...hiddenCats, ...hiddenLangs].join(", ")
+    const moreClass = "inline-flex items-center rounded-md border border-dashed border-border/60 px-1.5 py-0.5 text-2xs font-semibold text-muted-foreground"
 
     return (
         <div className={cn("flex min-w-0 flex-wrap items-center gap-1", className)}>
@@ -63,14 +70,22 @@ export function TaxonomyBadges({
                     {languageDisplay === "label" && <span>{label}</span>}
                 </span>
             ))}
-            {hiddenCount > 0 && (
-                <span
-                    className="inline-flex items-center rounded-md border border-dashed border-border/60 px-1.5 py-0.5 text-2xs font-semibold text-muted-foreground"
-                    title={[...hiddenCats, ...hiddenLangs].join(", ")}
+            {hiddenCount > 0 && (expandable ? (
+                <button
+                    type="button"
+                    onClick={() => setExpanded(!expanded)}
+                    aria-expanded={expanded}
+                    aria-label={expanded ? undefined : t("serverDetail.sidebar.showMore").replace("{count}", String(hiddenCount))}
+                    title={expanded ? undefined : hiddenLabels}
+                    className={cn(moreClass, "cursor-pointer transition-colors hover:border-primary/40 hover:text-primary")}
                 >
+                    {expanded ? t("serverDetail.sidebar.showLess") : `+${hiddenCount}`}
+                </button>
+            ) : (
+                <span className={moreClass} title={hiddenLabels}>
                     +{hiddenCount}
                 </span>
-            )}
+            ))}
         </div>
     )
 }

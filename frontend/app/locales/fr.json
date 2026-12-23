@@ -188,6 +188,11 @@
     "interval30m": "30 min",
     "interval1h": "1 heure",
     "offlineMotdNotice": "Le serveur est actuellement hors ligne, il s'agit du dernier statut enregistré",
+    "info": {
+      "version": "Version",
+      "reportedVersion": "Version annoncée par le serveur",
+      "trackedSince": "Suivi depuis"
+    },
     "growth": {
       "title": "Évolution des joueurs",
       "comparedTo": "par rapport aux {{days}} jours précédents",

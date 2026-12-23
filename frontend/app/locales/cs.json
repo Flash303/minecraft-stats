@@ -188,6 +188,11 @@
     "interval30m": "30 min",
     "interval1h": "1 hod",
     "offlineMotdNotice": "Server je momentálně offline, zobrazuje se poslední uložený stav",
+    "info": {
+      "version": "Verze",
+      "reportedVersion": "Verze uváděná serverem",
+      "trackedSince": "Sledováno od"
+    },
     "growth": {
       "title": "Vývoj počtu hráčů",
       "comparedTo": "oproti předchozím {{days}} dnům",

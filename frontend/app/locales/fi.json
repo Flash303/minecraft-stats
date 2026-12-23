@@ -188,6 +188,11 @@
     "interval30m": "30 min",
     "interval1h": "1 tunti",
     "offlineMotdNotice": "Palvelin on parhaillaan offline, näytetään viimeisin tallennettu tila",
+    "info": {
+      "version": "Versio",
+      "reportedVersion": "Palvelimen ilmoittama versio",
+      "trackedSince": "Seurattu alkaen"
+    },
     "growth": {
       "title": "Pelaajamäärän kehitys",
       "comparedTo": "verrattuna edellisiin {{days}} päivään",

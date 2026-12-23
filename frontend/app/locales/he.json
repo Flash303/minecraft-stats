@@ -188,6 +188,11 @@
     "interval30m": "30 דקות",
     "interval1h": "שעה",
     "offlineMotdNotice": "השרת מנותק כעת, מוצג הסטטוס האחרון שנשמר",
+    "info": {
+      "version": "גרסה",
+      "reportedVersion": "הגרסה שהשרת מדווח",
+      "trackedSince": "במעקב מאז"
+    },
     "growth": {
       "title": "מגמת שחקנים",
       "comparedTo": "לעומת {{days}} הימים הקודמים",

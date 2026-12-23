@@ -188,6 +188,11 @@
     "interval30m": "30 min",
     "interval1h": "1 hora",
     "offlineMotdNotice": "Este servidor está fuera de línea, se muestra el último estado registrado",
+    "info": {
+      "version": "Versión",
+      "reportedVersion": "Versión anunciada por el servidor",
+      "trackedSince": "Seguido desde"
+    },
     "growth": {
       "title": "Evolución de jugadores",
       "comparedTo": "respecto a los {{days}} días anteriores",

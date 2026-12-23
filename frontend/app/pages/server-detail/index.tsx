@@ -267,16 +267,12 @@ export default function ServerDetail() {
                 />
             )}
             <PageContainer size="full" className="relative z-10 flex flex-col gap-8 pt-6 pb-12">
-                <div className="flex flex-col gap-6 border-b pb-6">
-                    <ServerDetailHeader
-                        server={server}
-                        t={t}
-                        language={language}
-                    />
-                </div>
-
-                <div className="flex w-full flex-col gap-8">
-                    <div className="mt-[-1rem] flex w-full flex-col items-center gap-2">
+                <ServerDetailHeader
+                    server={server}
+                    t={t}
+                    language={language}
+                >
+                    <div className="flex max-w-full shrink-0 flex-col items-start gap-2 xl:items-end">
                         {server.last_status === "offline" && (
                             <div className="flex items-center gap-1.5 rounded-md border border-destructive/20 bg-destructive/10 px-3 py-1.5 text-xs italic text-muted-foreground">
                                 <WifiOff className="h-3.5 w-3.5 shrink-0 text-destructive" />
@@ -311,7 +307,9 @@ export default function ServerDetail() {
                             </div>
                         </div>
                     </div>
+                </ServerDetailHeader>
 
+                <div className="flex w-full flex-col gap-8">
                     <div className="w-full">
                         <PlayerChart
                             isLoading={loadingRecords || isPending}

@@ -188,6 +188,11 @@
     "interval30m": "30 phút",
     "interval1h": "1 giờ",
     "offlineMotdNotice": "Máy chủ hiện đang ngoại tuyến, hiển thị trạng thái đã lưu gần nhất",
+    "info": {
+      "version": "Phiên bản",
+      "reportedVersion": "Phiên bản do máy chủ công bố",
+      "trackedSince": "Theo dõi từ"
+    },
     "growth": {
       "title": "Biến động người chơi",
       "comparedTo": "so với {{days}} ngày trước đó",

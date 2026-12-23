@@ -188,6 +188,11 @@
     "interval30m": "30分",
     "interval1h": "1時間",
     "offlineMotdNotice": "このサーバーは現在オフラインのため、最後に保存されたステータスを表示しています",
+    "info": {
+      "version": "バージョン",
+      "reportedVersion": "サーバーが通知したバージョン",
+      "trackedSince": "追跡開始日"
+    },
     "growth": {
       "title": "プレイヤー数の推移",
       "comparedTo": "その前の{{days}}日間との比較",

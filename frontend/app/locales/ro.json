@@ -188,6 +188,11 @@
     "interval30m": "30 min",
     "interval1h": "1 oră",
     "offlineMotdNotice": "Serverul este momentan offline, se afișează ultima stare salvată",
+    "info": {
+      "version": "Versiune",
+      "reportedVersion": "Versiunea anunțată de server",
+      "trackedSince": "Urmărit din"
+    },
     "growth": {
       "title": "Evoluția jucătorilor",
       "comparedTo": "față de perioada anterioară",

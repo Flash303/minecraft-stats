@@ -188,6 +188,11 @@
     "interval30m": "30 min",
     "interval1h": "1 uur",
     "offlineMotdNotice": "Deze server is momenteel offline, de laatst opgeslagen status wordt weergegeven",
+    "info": {
+      "version": "Versie",
+      "reportedVersion": "Door de server opgegeven versie",
+      "trackedSince": "Gevolgd sinds"
+    },
     "growth": {
       "title": "Spelersontwikkeling",
       "comparedTo": "vergeleken met de {{days}} dagen ervoor",

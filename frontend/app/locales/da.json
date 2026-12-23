@@ -188,6 +188,11 @@
     "interval30m": "30 min",
     "interval1h": "1 time",
     "offlineMotdNotice": "Serveren er i øjeblikket offline, viser den sidst gemte status",
+    "info": {
+      "version": "Version",
+      "reportedVersion": "Version oplyst af serveren",
+      "trackedSince": "Fulgt siden"
+    },
     "growth": {
       "title": "Spillerudvikling",
       "comparedTo": "sammenlignet med de foregående {{days}} dage",
