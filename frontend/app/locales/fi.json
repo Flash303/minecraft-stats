@@ -26,6 +26,7 @@
     "date": "Päivämäärä",
     "time": "klo",
     "currentPlayers": "pelaajaa juuri nyt",
+    "growth7d": "Viimeisten 7 päivän pelaajakeskiarvo verrattuna edellisiin 7 päivään",
     "version": "Versio {{version}}",
     "unknownVersion": "Tuntematon versio",
     "pointsCount": "{{count}} datapistettä näytetään",
@@ -186,6 +187,11 @@
     "interval30m": "30 min",
     "interval1h": "1 tunti",
     "offlineMotdNotice": "Palvelin on parhaillaan offline, näytetään viimeisin tallennettu tila",
+    "peakHours": {
+      "title": "Ruuhka-ajat",
+      "summary": "Tavallinen huippu: {{hours}}, noin {{players}} pelaajaa",
+      "hint": "Tuntikeskiarvo viimeisten 28 päivän ajalta omalla aikavyöhykkeelläsi"
+    },
     "sidebar": {
       "socials": "Sosiaaliset mediat",
       "labyEmpty": "Tämä palvelin on rekisteröity LabyClientiin, mutta se ei ole vielä täyttänyt tietojaan.",

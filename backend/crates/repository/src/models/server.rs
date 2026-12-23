@@ -36,6 +36,8 @@ pub struct Server {
     pub last_sample: Option<String>,
     pub last_protocol_version: Option<i64>,
 
+    pub growth_7d: Option<i32>,
+
     #[serde(skip_serializing)]
     pub favicon_hash: Option<String>,
     #[serde(skip_serializing)]
@@ -76,6 +78,8 @@ pub struct ServerRow {
     last_sample: Option<String>,
     last_protocol_version: Option<i64>,
 
+    growth_7d: Option<i32>,
+
     favicon_hash: Option<String>,
     motd_hash: Option<String>,
     resolved_endpoint: Option<String>,
@@ -110,6 +114,8 @@ impl From<ServerRow> for Server {
             last_ping_time: row.last_ping_time.map(|v| v as u32),
             last_sample: row.last_sample,
             last_protocol_version: row.last_protocol_version,
+
+            growth_7d: row.growth_7d,
 
             favicon_hash: row.favicon_hash,
             motd_hash: row.motd_hash,

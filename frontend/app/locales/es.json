@@ -26,6 +26,7 @@
     "date": "Fecha",
     "time": "a las",
     "currentPlayers": "jugadores actuales",
+    "growth7d": "Media de jugadores de los últimos 7 días respecto a los 7 anteriores",
     "version": "Versión {{version}}",
     "unknownVersion": "Versión desconocida",
     "pointsCount": "{{count}} puntos de datos mostrados",
@@ -186,6 +187,11 @@
     "interval30m": "30 min",
     "interval1h": "1 hora",
     "offlineMotdNotice": "Este servidor está fuera de línea, se muestra el último estado registrado",
+    "peakHours": {
+      "title": "Horas punta",
+      "summary": "Pico habitual: {{hours}}, unos {{players}} jugadores",
+      "hint": "Media por hora de los últimos 28 días, en tu zona horaria"
+    },
     "sidebar": {
       "socials": "Redes sociales",
       "labyEmpty": "Este servidor está registrado en LabyClient pero aún no ha completado su información.",

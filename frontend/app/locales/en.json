@@ -26,6 +26,7 @@
     "date": "Date",
     "time": "at",
     "currentPlayers": "current players",
+    "growth7d": "Average players over the last 7 days compared to the previous 7",
     "version": "Version {{version}}",
     "unknownVersion": "Unknown version",
     "pointsCount": "{{count}} data points displayed",
@@ -186,6 +187,11 @@
     "interval30m": "30 min",
     "interval1h": "1 hour",
     "offlineMotdNotice": "This server is currently offline, showing the last saved status",
+    "peakHours": {
+      "title": "Peak hours",
+      "summary": "Usual peak: {{hours}}, around {{players}} players",
+      "hint": "Hourly average over the last 28 days, in your time zone"
+    },
     "sidebar": {
       "socials": "Social Networks",
       "labyEmpty": "This server is registered on LabyClient but hasn't filled in its information yet.",

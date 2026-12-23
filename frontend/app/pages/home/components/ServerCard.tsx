@@ -13,6 +13,7 @@ import { CursorTooltip } from "@/ui/motd/components/CursorTooltip"
 
 import { LunarLogo } from "@/ui/components/LunarLogo"
 import { LabyLogo } from "@/ui/components/LabyLogo"
+import { GrowthBadge } from "@/ui/components/GrowthBadge"
 import { PlatformBadge } from "@/ui/components/PlatformBadge"
 import { TaxonomyBadges } from "@/ui/components/TaxonomyBadges"
 import { Link, useNavigate } from "react-router"
@@ -167,6 +168,7 @@ export function ServerCard({ server, to }: ServerCardProps) {
                             {t("common.players")}
                         </span>
                     )}
+                    <GrowthBadge growth={server.growth_7d} className="mt-1" />
                 </div>
             </div>
 

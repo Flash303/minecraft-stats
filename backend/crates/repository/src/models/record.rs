@@ -1,5 +1,6 @@
 use serde::{Deserialize, Serialize};
 use time::OffsetDateTime;
+use utoipa::ToSchema;
 
 #[derive(Serialize, Deserialize)]
 pub struct RecordData(pub Vec<i64>, pub Vec<i32>);
@@ -55,4 +56,10 @@ pub struct AggregatedRecord {
 
     pub average_players: i32,
     pub peak_players: i32,
+}
+
+#[derive(sqlx::FromRow, Serialize, ToSchema, Debug)]
+pub struct HourlyAverage {
+    pub hour: i32, // from 0 to 23
+    pub average_players: i32,
 }

@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use crate::models::alert::{Alert, DraftAlert};
 use crate::models::mojang::MojangApiDowntime;
-use crate::models::record::{AggregatedRecord, Record, RecordData};
+use crate::models::record::{AggregatedRecord, HourlyAverage, Record, RecordData};
 use crate::models::server::{
     DraftServer, Server, ServerCategory, ServerLanguage, ServerStatusUpdate,
 };
@@ -22,6 +22,7 @@ pub trait Repository: Send + Sync {
         from: OffsetDateTime,
         to: Option<OffsetDateTime>,
     ) -> Result<RecordData, RepositoryError>;
+    
     async fn get_aggregated_pings(
         &self,
         server_id: u32,
@@ -29,10 +30,17 @@ pub trait Repository: Send + Sync {
         to: OffsetDateTime,
         interval: Duration,
     ) -> Result<Vec<AggregatedRecord>, RepositoryError>;
+    
     async fn get_last_pings_for_servers(
         &self,
         server_ids: &[u32],
     ) -> Result<HashMap<u32, RecordData>, RepositoryError>;
+    
+    async fn get_hourly_averages(
+        &self,
+        server_id: u32,
+        from: OffsetDateTime,
+    ) -> Result<Vec<HourlyAverage>, RepositoryError>;
 
     // Servers
     async fn create_server(&self, server: DraftServer) -> Result<Server, RepositoryError>;
@@ -40,6 +48,7 @@ pub trait Repository: Send + Sync {
         &self,
         updates: &[ServerStatusUpdate],
     ) -> Result<(), RepositoryError>;
+    async fn update_servers_growth(&self) -> Result<(), RepositoryError>;
 
     async fn update_server_details(
         &self,
@@ -48,6 +57,7 @@ pub trait Repository: Send + Sync {
         categories: Option<Vec<ServerCategory>>,
         languages: Option<Vec<ServerLanguage>>,
     ) -> Result<Server, RepositoryError>;
+    
     async fn set_server_hidden(&self, server_id: u32, hidden: bool) -> Result<(), RepositoryError>;
     async fn set_server_favicon(
         &self,
@@ -79,21 +89,24 @@ pub trait Repository: Send + Sync {
         &self,
         server_id: u32,
     ) -> Result<Option<Server>, RepositoryError>;
-    /// Lists servers without their favicon. When `ids` is `Some`, only those servers are returned.
+
     async fn list_servers_without_favicon(
         &self,
         ids: Option<&[u32]>,
     ) -> Result<Vec<Server>, RepositoryError>;
+    
     async fn get_servers_of_user_without_favicon(
         &self,
         user_id: String,
     ) -> Result<Vec<Server>, RepositoryError>;
+    
     async fn find_servers(
         &self,
         favicon_hash: Option<&str>,
         resolved_endpoint: Option<&str>,
         motd_hash: Option<&str>,
     ) -> Result<Vec<Server>, RepositoryError>;
+    
     async fn count_resolved_endpoints(
         &self,
         resolved_endpoint: &str,
@@ -130,16 +143,17 @@ pub trait Repository: Send + Sync {
 
     // Mojang API
     async fn get_mojang_api_status(&self) -> Result<bool, RepositoryError>;
-    /// Marks the API as down and opens a downtime, unless one is already open.
+
     async fn start_mojang_api_downtime(
         &self,
         start_time: OffsetDateTime,
     ) -> Result<(), RepositoryError>;
-    /// Marks the API as up and closes the open downtime.
+
     async fn end_mojang_api_downtime(
         &self,
         end_time: OffsetDateTime,
     ) -> Result<(), RepositoryError>;
+    
     async fn get_mojang_api_downtimes(
         &self,
         limit: u32,

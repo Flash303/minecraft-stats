@@ -9,6 +9,7 @@ import { ServerIcon } from "@/ui/components/ServerIcon"
 import { lunarLogoClass } from "@/core/lib/theme-colors"
 import { LunarLogo } from "@/ui/components/LunarLogo"
 import { LabyLogo } from "@/ui/components/LabyLogo"
+import { GrowthBadge } from "@/ui/components/GrowthBadge"
 import { PlatformBadge } from "@/ui/components/PlatformBadge"
 import { TaxonomyBadges } from "@/ui/components/TaxonomyBadges"
 
@@ -83,6 +84,7 @@ export function ServerDetailHeader({ server, t, language }: ServerDetailHeaderPr
                                 {isOnline ? t("common.online") : t("common.offline")}
                             </div>
                             {server.type && <PlatformBadge type={server.type} />}
+                            <GrowthBadge growth={server.growth_7d} />
                             <button
                                 type="button"
                                 onClick={handleCopy}

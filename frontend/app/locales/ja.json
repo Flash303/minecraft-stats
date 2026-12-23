@@ -26,6 +26,7 @@
     "date": "日付",
     "time": "時間",
     "currentPlayers": "現在のプレイヤー",
+    "growth7d": "過去7日間の平均プレイヤー数(その前の7日間との比較)",
     "version": "バージョン {{version}}",
     "unknownVersion": "不明なバージョン",
     "pointsCount": "{{count}}件のデータを表示",
@@ -186,6 +187,11 @@
     "interval30m": "30分",
     "interval1h": "1時間",
     "offlineMotdNotice": "このサーバーは現在オフラインのため、最後に保存されたステータスを表示しています",
+    "peakHours": {
+      "title": "ピーク時間帯",
+      "summary": "通常のピーク：{{hours}}、約{{players}}人",
+      "hint": "過去28日間の時間別平均(お使いのタイムゾーン)"
+    },
     "sidebar": {
       "socials": "ソーシャルネットワーク",
       "labyEmpty": "このサーバーはLabyClientに登録されていますが、情報はまだ入力されていません。",

@@ -1,4 +1,5 @@
 use crate::tasks::communication::{VerifierToSender, WorkerToVerifier};
+use crate::tasks::growth::growth_worker;
 use crate::tasks::mojang_checker::mojang_checker_worker;
 use crate::tasks::pinger::PingerTask;
 use crate::tasks::sender::SenderTask;
@@ -66,6 +67,7 @@ async fn main() {
     let mut tasks = JoinSet::new();
     tasks.spawn(pinger.run(tx_verifier));
     tasks.spawn(mojang_checker_worker(repository.clone()));
+    tasks.spawn(growth_worker(repository.clone()));
 
     if let Some(sender) = sender {
         // state verifier -> notification sender

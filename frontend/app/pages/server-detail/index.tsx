@@ -13,6 +13,7 @@ import { ServerDetailHeader } from "@/pages/server-detail/components/ServerDetai
 import { TimeIntervalSelector } from "@/ui/components/TimeIntervalSelector"
 import { ComparePeriodPicker } from "@/pages/server-detail/components/ComparePeriodPicker"
 import { StatsSection } from "@/pages/server-detail/components/StatsSection"
+import { PeakHoursSection } from "@/pages/server-detail/components/PeakHoursSection"
 import { AlertsSection } from "@/pages/server-detail/components/AlertsSection"
 import { Button } from "@/ui/components/button"
 import { ChartLoadingOverlay, ChartLoadingSpinner } from "@/ui/components/ChartLoadingOverlay"
@@ -421,6 +422,7 @@ export default function ServerDetail() {
                                     t={t}
                                 />
                             )}
+                            <PeakHoursSection serverId={server.id} language={language} t={t} />
                             <AlertsSection serverId={server.id} t={t} />
                         </div>
 

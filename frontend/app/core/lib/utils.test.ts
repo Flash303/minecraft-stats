@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest"
 import { registerTranslations } from "./i18n"
-import { formatDate, formatNumber } from "./utils"
+import { formatDate, formatGrowth, formatNumber } from "./utils"
 
 // Minimal dictionaries: formatDate only depends on common.months and
 // common.dateFormat (same contract as the real locales).
@@ -44,5 +44,13 @@ describe("formatNumber", () => {
         expect(formatNumber("fr", 1234567)).toBe("1\u202F234\u202F567")
         expect(formatNumber("en", 1234567)).toBe("1,234,567")
         expect(formatNumber("fr", 0)).toBe("0")
+    })
+})
+
+describe("formatGrowth", () => {
+    it("always shows the sign, except for zero", () => {
+        expect(formatGrowth("en", 12)).toBe("+12%")
+        expect(formatGrowth("en", -8)).toBe("-8%")
+        expect(formatGrowth("en", 0)).toBe("0%")
     })
 })

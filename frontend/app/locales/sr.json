@@ -26,6 +26,7 @@
     "date": "Datum",
     "time": "u",
     "currentPlayers": "trenutnih igrača",
+    "growth7d": "Prosečan broj igrača u poslednjih 7 dana u odnosu na prethodnih 7",
     "version": "Verzija {{version}}",
     "unknownVersion": "Nepoznata verzija",
     "pointsCount": "Prikazano {{count}} tačaka podataka",
@@ -186,6 +187,11 @@
     "interval30m": "30 min",
     "interval1h": "1 sat",
     "offlineMotdNotice": "Server je trenutno offline, prikazan je poslednji sačuvani status",
+    "peakHours": {
+      "title": "Udarni sati",
+      "summary": "Uobičajen vrhunac: {{hours}}, oko {{players}} igrača",
+      "hint": "Prosek po satu za poslednjih 28 dana, u vašoj vremenskoj zoni"
+    },
     "sidebar": {
       "socials": "Društvene mreže",
       "labyEmpty": "Ovaj server je registrovan na LabyClientu, ali još nije popunio svoje podatke.",

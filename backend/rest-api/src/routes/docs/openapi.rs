@@ -17,6 +17,7 @@ use utoipa::OpenApi;
         server::get_server::get_server,
         server::get_icon::get_server_icon,
         record::fetch_records,
+        server::get_peak_hours::get_peak_hours,
         mojang::status::get_status,
     ),
     tags(

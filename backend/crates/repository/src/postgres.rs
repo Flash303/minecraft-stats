@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use crate::error::RepositoryError;
 use crate::models::alert::{Alert, AlertRow, DraftAlert};
 use crate::models::mojang::MojangApiDowntime;
-use crate::models::record::{AggregatedRecord, Record, RecordData};
+use crate::models::record::{AggregatedRecord, HourlyAverage, Record, RecordData};
 use crate::models::server::{
     DraftServer, Server, ServerCategory, ServerLanguage, ServerRow, ServerStatusUpdate,
 };
@@ -18,6 +18,12 @@ use log::{info, warn};
 use sqlx::postgres::PgPoolOptions;
 use sqlx::{PgPool, QueryBuilder, Row};
 use time::{Duration, OffsetDateTime};
+
+/// Half of the 5-minute points of a week. Offline servers have no points, so
+/// a long downtime would otherwise skew the average.
+const GROWTH_MIN_POINTS: i32 = 7 * 24 * 12 / 2;
+const GROWTH_MIN_PLAYERS: i32 = 5;
+const GROWTH_MAX_PERCENT: i32 = 9999;
 
 /// Configurable PostgreSQL connection pool options.
 ///
@@ -293,7 +299,7 @@ impl Repository for PostgresRepository {
         let from = OffsetDateTime::now_utc() - Duration::days(1);
 
         let records = sqlx::query(
-            "SELECT 
+            "SELECT
                 server_id,
                 time_bucket,
                 agg_value
@@ -322,6 +328,28 @@ impl Repository for PostgresRepository {
         }
 
         Ok(map)
+    }
+
+    async fn get_hourly_averages(
+        &self,
+        server_id: u32,
+        from: OffsetDateTime,
+    ) -> Result<Vec<HourlyAverage>, RepositoryError> {
+        let averages = sqlx::query_as::<_, HourlyAverage>(
+            "SELECT
+                EXTRACT(HOUR FROM time_bucket AT TIME ZONE 'UTC')::integer AS hour,
+                AVG(agg_value)::integer AS average_players
+            FROM ping_records_5m_agg
+            WHERE server_id = $1 AND time_bucket >= $2
+            GROUP BY hour
+            ORDER BY hour ASC",
+        )
+        .bind(server_id as i32)
+        .bind(from)
+        .fetch_all(&self.pool)
+        .await?;
+
+        Ok(averages)
     }
 
     async fn create_server(&self, server: DraftServer) -> Result<Server, RepositoryError> {
@@ -505,6 +533,44 @@ impl Repository for PostgresRepository {
         Ok(())
     }
 
+    async fn update_servers_growth(&self) -> Result<(), RepositoryError> {
+        sqlx::query(
+            r#"
+            WITH weeks AS (
+                SELECT
+                    server_id,
+                    AVG(agg_value) FILTER (WHERE time_bucket >= NOW() - INTERVAL '7 days') AS current_avg,
+                    COUNT(*) FILTER (WHERE time_bucket >= NOW() - INTERVAL '7 days') AS current_points,
+                    AVG(agg_value) FILTER (WHERE time_bucket < NOW() - INTERVAL '7 days') AS previous_avg,
+                    COUNT(*) FILTER (WHERE time_bucket < NOW() - INTERVAL '7 days') AS previous_points
+                FROM ping_records_5m_agg
+                WHERE time_bucket >= NOW() - INTERVAL '14 days'
+                GROUP BY server_id
+            ),
+            growth AS (
+                SELECT
+                    s.id,
+                    CASE WHEN w.previous_avg >= $1 AND w.current_points >= $2 AND w.previous_points >= $2
+                        THEN LEAST(ROUND((w.current_avg - w.previous_avg) * 100 / w.previous_avg), $3)::integer
+                    END AS percent
+                FROM servers s
+                LEFT JOIN weeks w ON w.server_id = s.id
+            )
+            UPDATE servers AS s
+            SET growth_7d = g.percent
+            FROM growth g
+            WHERE s.id = g.id AND s.growth_7d IS DISTINCT FROM g.percent
+            "#,
+        )
+        .bind(GROWTH_MIN_PLAYERS)
+        .bind(GROWTH_MIN_POINTS)
+        .bind(GROWTH_MAX_PERCENT)
+        .execute(&self.pool)
+        .await?;
+
+        Ok(())
+    }
+
     async fn get_server(&self, server_id: u32) -> Result<Option<Server>, RepositoryError> {
         let result: Option<ServerRow> = sqlx::query_as("SELECT * FROM servers WHERE id = $1")
             .bind(server_id as i32)
@@ -549,7 +615,7 @@ impl Repository for PostgresRepository {
             "SELECT id, name, user_id, ip, port, type, hidden, registered_date, forced_favicon,
                     NULL::text AS last_favicon,
                     last_status, last_connected, last_version, last_max_players, last_motd,
-                    last_ping_time, last_sample, last_protocol_version,
+                    last_ping_time, last_sample, last_protocol_version, growth_7d,
                     favicon_hash, motd_hash, resolved_endpoint,
                     categories, languages
              FROM servers WHERE id = $1",
@@ -571,7 +637,7 @@ impl Repository for PostgresRepository {
             "SELECT id, name, user_id, ip, port, type, hidden, registered_date, forced_favicon,
                     NULL::text AS last_favicon,
                     last_status, last_connected, last_version, last_max_players, last_motd,
-                    last_ping_time, last_sample, last_protocol_version,
+                    last_ping_time, last_sample, last_protocol_version, growth_7d,
                     favicon_hash, motd_hash, resolved_endpoint,
                     categories, languages
              FROM servers
@@ -597,7 +663,7 @@ impl Repository for PostgresRepository {
             "SELECT id, name, user_id, ip, port, type, hidden, registered_date, forced_favicon,
                     NULL::text AS last_favicon,
                     last_status, last_connected, last_version, last_max_players, last_motd,
-                    last_ping_time, last_sample, last_protocol_version,
+                    last_ping_time, last_sample, last_protocol_version, growth_7d,
                     favicon_hash, motd_hash, resolved_endpoint,
                     categories, languages
              FROM servers WHERE user_id = $1",

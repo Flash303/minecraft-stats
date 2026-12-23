@@ -1,5 +1,6 @@
 use dashmap::DashMap;
 use minecraft_pinger::MinecraftPinger;
+use repository::models::record::HourlyAverage;
 use repository::repository::Repository;
 use reqwest::Client;
 use std::sync::Arc;
@@ -26,6 +27,8 @@ pub struct AppState {
     pub admin_api_key: Arc<Option<String>>,
 
     pub user_cache: TtlCache<String, Arc<ClerkUser>>,
+
+    pub peak_hours_cache: TtlCache<u32, Arc<Vec<HourlyAverage>>>,
 
     pub laby_partner_cache: Arc<DashMap<String, bool>>,
     pub laby_servers_cache: Arc<RwLock<Vec<Arc<RawLabyServer>>>>,

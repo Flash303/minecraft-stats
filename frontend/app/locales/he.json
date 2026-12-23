@@ -26,6 +26,7 @@
     "date": "תאריך",
     "time": "בשעה",
     "currentPlayers": "שחקנים מחוברים",
+    "growth7d": "ממוצע השחקנים ב-7 הימים האחרונים לעומת 7 הימים הקודמים",
     "version": "גרסה {{version}}",
     "unknownVersion": "גרסה לא ידועה",
     "pointsCount": "מוצגות {{count}} נקודות נתונים",
@@ -186,6 +187,11 @@
     "interval30m": "30 דקות",
     "interval1h": "שעה",
     "offlineMotdNotice": "השרת מנותק כעת, מוצג הסטטוס האחרון שנשמר",
+    "peakHours": {
+      "title": "שעות עומס",
+      "summary": "שיא רגיל: {{hours}}, כ-{{players}} שחקנים",
+      "hint": "ממוצע לפי שעה ב-28 הימים האחרונים, באזור הזמן שלך"
+    },
     "sidebar": {
       "socials": "רשתות חברתיות",
       "labyEmpty": ".שרת זה רשום ב-LabyClient אך טרם מילא את פרטיו",
