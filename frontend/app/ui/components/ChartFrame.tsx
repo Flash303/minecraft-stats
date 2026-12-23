@@ -47,21 +47,25 @@ export function ChartFrame({ children, chartContainerRef, title, overlay, isLoad
             {overlay}
             {(hasChart || isFullscreen) && (
                 <div className="relative z-20 flex shrink-0 items-center gap-2 pr-2 pl-3 sm:px-0">
-                    <p className="min-w-0 flex-1 truncate text-base font-bold sm:text-lg">{title}</p>
-                    {isZoomed && (
-                        <Button variant="outline" size="sm" onClick={onResetZoom}>
-                            {t("comparison.resetZoom")}
+                    {/* Balances the buttons so the title is centered on the whole card. */}
+                    <div className="hidden flex-1 sm:block" aria-hidden />
+                    <p className="min-w-0 flex-1 truncate text-base font-bold sm:flex-initial sm:text-center sm:text-lg">{title}</p>
+                    <div className="flex shrink-0 items-center justify-end gap-2 sm:flex-1">
+                        {isZoomed && (
+                            <Button variant="outline" size="sm" onClick={onResetZoom}>
+                                {t("comparison.resetZoom")}
+                            </Button>
+                        )}
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={toggleFullscreen}
+                            aria-label={fullscreenLabel}
+                            title={fullscreenLabel}
+                        >
+                            {isFullscreen ? <Minimize2 /> : <Maximize2 />}
                         </Button>
-                    )}
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={toggleFullscreen}
-                        aria-label={fullscreenLabel}
-                        title={fullscreenLabel}
-                    >
-                        {isFullscreen ? <Minimize2 /> : <Maximize2 />}
-                    </Button>
+                    </div>
                 </div>
             )}
             <div
