@@ -8,6 +8,7 @@ import { useTheme } from "@/core/hooks/useTheme"
 import { Button } from "@/ui/components/button"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { prepareSingleChartData, formatAxisTick, formatTooltipDateTime } from "@/core/lib/chartUtils"
+import { preparePeriodComparisonData } from "@/core/lib/periodChartData"
 import { formatNumber } from "@/core/lib/utils"
 import {
     useChartResize,
@@ -21,6 +22,17 @@ import {
 import { cn } from "@/core/lib/utils"
 import { resolveToken, withAlpha } from "@/core/lib/theme-colors"
 import { ClientOnly } from "@/ui/components/ClientOnly"
+
+export interface ChartComparison {
+    /** Records already aligned on the main period's time axis. */
+    data: { date: number; value: number }[]
+    /** Seconds added to the original dates to align them. */
+    shift: number
+    /** Legend label of the comparison period. */
+    label: string
+    /** Legend label of the main period. */
+    mainLabel: string
+}
 
 interface PlayerChartProps {
     data: { date: number; value: number }[]
@@ -36,9 +48,11 @@ interface PlayerChartProps {
     onRetry?: () => void
     isLoading?: boolean
     overlay?: React.ReactNode
+    comparison?: ChartComparison
+    notice?: React.ReactNode
 }
 
-export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRangeChange, onZoomChange, header, timeSelector, zoomResetId, isRateLimited, onRetry, isLoading, overlay }: PlayerChartProps) {
+export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRangeChange, onZoomChange, header, timeSelector, zoomResetId, isRateLimited, onRetry, isLoading, overlay, comparison, notice }: PlayerChartProps) {
     const { theme } = useTheme()
     const { language, t } = useLanguage()
     const chartRef = useRef<uPlot | null>(null)
@@ -49,28 +63,45 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
     const timeRangeRef = useRef(timeRange)
     timeRangeRef.current = timeRange
 
-    const chartData = useMemo(() => prepareSingleChartData(data, interval), [data, interval])
+    const comparisonData = comparison?.data
+    const comparisonShift = comparison?.shift
+    const comparisonLabel = comparison?.label
+    const mainLabel = comparison?.mainLabel
+
+    const chartData = useMemo(
+        () => comparisonData
+            ? preparePeriodComparisonData(data, comparisonData, interval)
+            : prepareSingleChartData(data, interval),
+        [data, interval, comparisonData]
+    )
 
     const tooltipPlugin = useTooltipPlugin({
         language,
         t,
         tooltipWidth: 180,
-        deps: [theme],
+        deps: [theme, comparisonShift],
         renderRowsHtml: (u, idx) => {
-            const yVal = u.data[1][idx]
-            if (yVal == null) return ""
-
-            const strokeColor = resolveToken("--info")
-
-            return `
+            const row = (yVal: number | null | undefined, color: string, dateHtml = "") => yVal == null ? "" : `
                 <div class="flex items-center gap-2 py-0.5">
-                    <div class="w-2.5 h-2.5 rounded-full shadow-sm shrink-0" style="background-color: ${strokeColor}"></div>
+                    <div class="w-2.5 h-2.5 rounded-full shadow-sm shrink-0" style="background-color: ${color}"></div>
                     <div class="flex items-center gap-1.5">
                         <span class="font-bold text-popover-foreground">${formatNumber(language, Math.round(yVal))}</span>
                         <span class="text-muted-foreground text-2xs uppercase">${t("common.players")}</span>
+                        ${dateHtml}
                     </div>
                 </div>
             `
+
+            const mainRow = u.series[1].show ? row(u.data[1][idx], resolveToken("--info")) : ""
+            if (comparisonShift === undefined || !u.series[2]?.show) return mainRow
+
+            const locale = language === "fr" ? "fr-FR" : "en-US"
+            const date = formatTooltipDateTime(u.data[0][idx] - comparisonShift, language, locale, t("common.time"))
+            return mainRow + row(
+                u.data[2]?.[idx],
+                resolveToken("--warning"),
+                `<span class="text-muted-foreground whitespace-nowrap">(${date})</span>`
+            )
         }
     })
 
@@ -86,7 +117,7 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
         onVisibleRangeChange,
     })
 
-    const hasData = data.length > 0
+    const hasData = data.length > 0 || (comparisonData?.length ?? 0) > 0
     const options = useMemo(() => {
         const isDark = theme === "dark"
         const strokeColor = resolveToken("--info")
@@ -143,7 +174,7 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                     }
                 },
                 {
-                    label: t("common.players_maj"),
+                    label: mainLabel ?? t("common.players_maj"),
                     stroke: strokeColor,
                     fill: fillColor,
                     width: 2,
@@ -152,12 +183,22 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                         if (val == null) return ""
                         return formatNumber(language, Math.round(val)) + ` ${t("common.players")}`
                     }
-                }
+                },
+                ...(comparisonLabel === undefined ? [] : [{
+                    label: comparisonLabel,
+                    stroke: resolveToken("--warning"),
+                    width: 2,
+                    spanGaps: false,
+                    value: (_u: uPlot, val: number) => {
+                        if (val == null) return ""
+                        return formatNumber(language, Math.round(val)) + ` ${t("common.players")}`
+                    }
+                }])
             ]
         } as uPlot.Options
-    }, [serverName, theme, tooltipPlugin, touchInteractPlugin, language, t, hasData])
+    }, [serverName, theme, tooltipPlugin, touchInteractPlugin, language, t, hasData, mainLabel, comparisonLabel])
 
-    if (data.length === 0) {
+    if (!hasData) {
         return (
             <div className="w-full space-y-4">
                 <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4 items-start">
@@ -170,6 +211,7 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                         )}
                     </div>
                 </div>
+                {notice}
                 <div className="relative w-full bg-card p-4 rounded-xl border shadow-sm min-h-[332px] sm:min-h-[482px] flex items-center justify-center">
                     {overlay}
                     {!isLoading && (
@@ -228,6 +270,8 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                     )}
                 </div>
             </div>
+
+            {notice}
 
             <div ref={containerRef} className="relative w-full bg-card p-4 rounded-xl border shadow-sm">
                 {overlay}

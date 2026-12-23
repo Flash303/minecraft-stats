@@ -176,6 +176,8 @@
     "last60Days": "지난 2개월",
     "custom": "사용자 지정",
     "selectCustomRange": "시작 날짜와 종료 날짜를 선택하세요",
+    "comparePeriod": "다른 기간과 비교",
+    "comparePeriodHint": "첫 날짜를 선택하세요. 기간의 길이는 동일합니다",
     "interval10s": "10초",
     "interval1m": "1분",
     "interval5m": "5분",

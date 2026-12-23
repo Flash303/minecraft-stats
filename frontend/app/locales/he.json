@@ -176,6 +176,8 @@
     "last60Days": "חודשיים אחרונים",
     "custom": "מותאם",
     "selectCustomRange": "בחר תאריך התחלה וסיום",
+    "comparePeriod": "השוואה לתקופה אחרת",
+    "comparePeriodHint": "בחר את היום הראשון, משך התקופה נשאר זהה",
     "interval10s": "10 שניות",
     "interval1m": "דקה",
     "interval5m": "5 דקות",

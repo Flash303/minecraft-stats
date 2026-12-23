@@ -176,6 +176,8 @@
     "last60Days": "Poslednja 2 meseca",
     "custom": "Prilagođeno",
     "selectCustomRange": "Izaberi početni i krajnji datum",
+    "comparePeriod": "Uporedi sa drugim periodom",
+    "comparePeriodHint": "Izaberi prvi dan, trajanje ostaje isto",
     "interval10s": "10 sek",
     "interval1m": "1 min",
     "interval5m": "5 min",

@@ -23,6 +23,52 @@ const MAX_GAP_SECONDS = 30 * 60
 const GAP_MULTIPLIER = 2
 
 /**
+ * Averages records (unix seconds) into fixed-size time buckets, sorted by date.
+ */
+export function averageByInterval(records: PlayerDataPoint[], intervalMs: number): PlayerDataPoint[] {
+    const intervalSec = intervalMs / 1000
+    const buckets = new Map<number, { sum: number; count: number }>()
+
+    for (const record of records) {
+        const bucketTime = Math.floor(record.date / intervalSec) * intervalSec
+        const bucket = buckets.get(bucketTime)
+        if (bucket) {
+            bucket.sum += record.value
+            bucket.count += 1
+        } else {
+            buckets.set(bucketTime, { sum: record.value, count: 1 })
+        }
+    }
+
+    return Array.from(buckets, ([date, b]) => ({ date, value: Math.round(b.sum / b.count) }))
+        .sort((a, b) => a.date - b.date)
+}
+
+/**
+ * Max, min and average of the records (unix seconds) inside the visible range,
+ * or of all of them without one. Null when there is nothing to summarize.
+ */
+export function computePlayerStats(
+    records: PlayerDataPoint[],
+    visibleRange?: { min: number; max: number } | null
+): { max: number; min: number; avg: number } | null {
+    let max = -Infinity
+    let min = Infinity
+    let sum = 0
+    let count = 0
+
+    for (const { date, value } of records) {
+        if (visibleRange && (date < visibleRange.min || date > visibleRange.max)) continue
+        if (value > max) max = value
+        if (value < min) min = value
+        sum += value
+        count++
+    }
+
+    return count === 0 ? null : { max, min, avg: Math.round(sum / count) }
+}
+
+/**
  * Transforms records for a single server into uPlot.AlignedData.
  * Injects NULL values to represent gaps in data.
  */

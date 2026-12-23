@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { PUBLIC_API_URL } from "@/core/lib/config";
+import { averageByInterval } from "@/core/lib/chartUtils";
 import { API_BASE, getHeaders } from "./client";
 import { ServerSchema, type Server, type ServerRecord } from "./schemas";
 import { decodeStatsBase64, parseRecordBinary } from "./records-binary";
@@ -129,11 +130,13 @@ export async function fetchRecords(
     serverId: number,
     from?: number,
     interval?: number,
-    token?: string
+    token?: string,
+    to?: number
 ): Promise<ServerRecord[]> {
     try {
         const params = new URLSearchParams()
         if (from !== undefined) params.set("from", String(from))
+        if (to !== undefined) params.set("to", String(to))
         const query = params.toString()
         const url = `${API_BASE}/records/${serverId}${query ? "?" + query : ""}`
         const res = await fetch(url, {
@@ -145,30 +148,7 @@ export async function fetchRecords(
         const buffer = await res.arrayBuffer()
         const records = parseRecordBinary(buffer)
 
-        if (interval && interval > 0) {
-            const intervalSec = interval / 1000
-            const buckets: Record<number, { sum: number; count: number }> = {}
-
-            for (const record of records) {
-                const bucketTime = Math.floor(record.date / intervalSec) * intervalSec
-                if (!buckets[bucketTime]) {
-                    buckets[bucketTime] = { sum: 0, count: 0 }
-                }
-                buckets[bucketTime].sum += record.value
-                buckets[bucketTime].count += 1
-            }
-
-            return Object.keys(buckets).map(k => {
-                const bucketTime = Number(k)
-                const b = buckets[bucketTime]
-                return {
-                    date: bucketTime,
-                    value: Math.round(b.sum / b.count)
-                }
-            }).sort((a, b) => a.date - b.date)
-        } else {
-            return records
-        }
+        return interval && interval > 0 ? averageByInterval(records, interval) : records
     } catch (error: unknown) {
         if (error instanceof Error && error.message === 'RATE_LIMIT') throw error;
         console.error(`Failed to fetch records for server ${serverId}:`, error)

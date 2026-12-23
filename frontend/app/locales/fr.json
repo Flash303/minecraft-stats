@@ -176,6 +176,8 @@
     "last60Days": "Derniers 2 mois",
     "custom": "Personnalisé",
     "selectCustomRange": "Veuillez sélectionner une date de début et de fin",
+    "comparePeriod": "Comparer à une autre période",
+    "comparePeriodHint": "Choisissez le premier jour, la durée reste la même",
     "interval10s": "10 sec",
     "interval1m": "1 min",
     "interval5m": "5 min",

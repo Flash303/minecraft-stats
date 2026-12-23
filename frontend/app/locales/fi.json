@@ -176,6 +176,8 @@
     "last60Days": "Viimeiset 2 kuukautta",
     "custom": "Mukautettu",
     "selectCustomRange": "Valitse alku- ja loppupäivämäärä",
+    "comparePeriod": "Vertaa toiseen ajanjaksoon",
+    "comparePeriodHint": "Valitse ensimmäinen päivä, kesto pysyy samana",
     "interval10s": "10 s",
     "interval1m": "1 min",
     "interval5m": "5 min",

@@ -176,6 +176,8 @@
     "last60Days": "过去 2 个月",
     "custom": "自定义",
     "selectCustomRange": "请选择开始和结束日期",
+    "comparePeriod": "与其他时段比较",
+    "comparePeriodHint": "选择第一天，时长保持不变",
     "interval10s": "10 秒",
     "interval1m": "1 分钟",
     "interval5m": "5 分钟",

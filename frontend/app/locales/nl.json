@@ -176,6 +176,8 @@
     "last60Days": "Laatste 2 maanden",
     "custom": "Aangepast",
     "selectCustomRange": "Selecteer een start- en einddatum",
+    "comparePeriod": "Vergelijken met andere periode",
+    "comparePeriodHint": "Kies de eerste dag, de duur blijft gelijk",
     "interval10s": "10 sec",
     "interval1m": "1 min",
     "interval5m": "5 min",

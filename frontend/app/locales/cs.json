@@ -176,6 +176,8 @@
     "last60Days": "Poslední 2 měsíce",
     "custom": "Vlastní",
     "selectCustomRange": "Vyber prosím počáteční a koncové datum",
+    "comparePeriod": "Porovnat s jiným obdobím",
+    "comparePeriodHint": "Vyber první den, délka období zůstane stejná",
     "interval10s": "10 s",
     "interval1m": "1 min",
     "interval5m": "5 min",

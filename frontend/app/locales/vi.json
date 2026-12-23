@@ -176,6 +176,8 @@
     "last60Days": "2 tháng qua",
     "custom": "Tùy chỉnh",
     "selectCustomRange": "Vui lòng chọn ngày bắt đầu và kết thúc",
+    "comparePeriod": "So sánh với khoảng thời gian khác",
+    "comparePeriodHint": "Chọn ngày đầu tiên, thời lượng giữ nguyên",
     "interval10s": "10 giây",
     "interval1m": "1 phút",
     "interval5m": "5 phút",
