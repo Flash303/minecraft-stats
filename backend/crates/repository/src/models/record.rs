@@ -48,3 +48,11 @@ pub struct Record {
     pub date: OffsetDateTime,
     pub value: i32,
 }
+
+#[derive(sqlx::FromRow, Debug)]
+pub struct AggregatedRecord {
+    pub interval_start: OffsetDateTime,
+
+    pub average_players: i32,
+    pub peak_players: i32,
+}

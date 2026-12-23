@@ -54,6 +54,18 @@ To keep the codebase maintainable and clear, the project is split into multiple 
 
 > ⚡ **Network Optimization:** To deliver extensive historical data to the frontend while minimizing bandwidth impact, the API does not use standard text formats (like JSON) for stats. Instead, all statistical data is **encoded and transmitted in binary**, ensuring ultra-fast and lightweight transfers for the client.
 
+### MCP server
+
+The `rest-api` also exposes a read-only [MCP](https://modelcontextprotocol.io/) server on `/mcp`, so that AI assistants can query the player statistics. It is public and requires no authentication.
+
+🔗 **MCP URL:** `https://api.mc-stats.fr/mcp`
+
+| Tool | Description |
+| :--- | :--- |
+| `search_servers` | Search servers by name, address, category or language, sorted by online players. |
+| `get_server` | Current state of a server. |
+| `get_player_history` | Player count over a period, as at most ~200 points (average and peak). |
+
 ## 🗺️ Roadmap & Future Evolutions
 
 The project is continuously evolving (such as the recent addition of MOTD previews with full support for Minecraft colors and styles). Here is a non-exhaustive list of upcoming optimizations:

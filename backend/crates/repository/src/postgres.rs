@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use crate::error::RepositoryError;
 use crate::models::alert::{Alert, AlertRow, DraftAlert};
 use crate::models::mojang::MojangApiDowntime;
-use crate::models::record::{Record, RecordData};
+use crate::models::record::{AggregatedRecord, Record, RecordData};
 use crate::models::server::{
     DraftServer, Server, ServerCategory, ServerLanguage, ServerRow, ServerStatusUpdate,
 };
@@ -256,6 +256,33 @@ impl Repository for PostgresRepository {
         }
 
         Ok(RecordData(dates, values))
+    }
+
+    async fn get_aggregated_pings(
+        &self,
+        server_id: u32,
+        from: OffsetDateTime,
+        to: OffsetDateTime,
+        interval: Duration,
+    ) -> Result<Vec<AggregatedRecord>, RepositoryError> {
+        let records = sqlx::query_as::<_, AggregatedRecord>(
+            "SELECT
+                time_bucket($1, date) AS interval_start,
+                AVG(value)::integer AS average_players,
+                MAX(value) AS peak_players
+            FROM ping_records
+            WHERE server_id = $2 AND date >= $3 AND date <= $4
+            GROUP BY interval_start
+            ORDER BY interval_start ASC",
+        )
+        .bind(interval)
+        .bind(server_id as i32)
+        .bind(from)
+        .bind(to)
+        .fetch_all(&self.pool)
+        .await?;
+
+        Ok(records)
     }
 
     async fn get_last_pings_for_servers(
