@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use crate::models::alert::{Alert, DraftAlert};
 use crate::models::mojang::MojangApiDowntime;
-use crate::models::record::{Record, RecordData};
+use crate::models::record::{AggregatedRecord, Record, RecordData};
 use crate::models::server::{
     DraftServer, Server, ServerCategory, ServerLanguage, ServerStatusUpdate,
 };
@@ -10,7 +10,7 @@ use crate::models::web_push::{DraftWebPushSubscription, WebPushSubscription};
 use async_trait::async_trait;
 
 use crate::error::RepositoryError;
-use time::OffsetDateTime;
+use time::{Duration, OffsetDateTime};
 
 #[async_trait]
 pub trait Repository: Send + Sync {
@@ -22,6 +22,13 @@ pub trait Repository: Send + Sync {
         from: OffsetDateTime,
         to: Option<OffsetDateTime>,
     ) -> Result<RecordData, RepositoryError>;
+    async fn get_aggregated_pings(
+        &self,
+        server_id: u32,
+        from: OffsetDateTime,
+        to: OffsetDateTime,
+        interval: Duration,
+    ) -> Result<Vec<AggregatedRecord>, RepositoryError>;
     async fn get_last_pings_for_servers(
         &self,
         server_ids: &[u32],

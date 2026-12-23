@@ -3,6 +3,7 @@ import { useParams } from "react-router"
 import { useAuth } from "@clerk/react"
 import { fetchRecords, fetchServer } from "@/core/lib/api"
 import type { Server, ServerRecord } from "@/core/lib/api"
+import { averageByInterval } from "@/core/lib/chartUtils"
 import { DEFAULT_INTERVAL_MS, DEFAULT_RANGE_MS } from "@/core/lib/time"
 
 
@@ -225,32 +226,7 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
 
             const filtered = rawRecords.filter((r) => r.date >= from && r.date <= now)
 
-            if (selectedInterval && selectedInterval > 0) {
-                const intervalSec = selectedInterval / 1000
-                const buckets: { [bucketTime: number]: { sum: number; count: number } } = {}
-
-                for (let i = 0; i < filtered.length; i++) {
-                    const r = filtered[i]
-                    const bucketTime = Math.floor(r.date / intervalSec) * intervalSec
-                    if (!buckets[bucketTime]) {
-                        buckets[bucketTime] = { sum: 0, count: 0 }
-                    }
-                    buckets[bucketTime].sum += r.value
-                    buckets[bucketTime].count += 1
-                }
-
-                const newRecords = Object.keys(buckets)
-                    .map((k) => {
-                        const bucketTime = Number(k)
-                        const b = buckets[bucketTime]
-                        return { date: bucketTime, value: Math.round(b.sum / b.count) }
-                    })
-                    .sort((a, b) => a.date - b.date)
-
-                setRecords(newRecords)
-            } else {
-                setRecords(filtered)
-            }
+            setRecords(selectedInterval > 0 ? averageByInterval(filtered, selectedInterval) : filtered)
 
             setAppliedRange(selectedRange)
             setAppliedInterval(selectedInterval)

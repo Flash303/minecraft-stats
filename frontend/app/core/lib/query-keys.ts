@@ -23,6 +23,13 @@ export const SERVERS_STATS_QUERY_KEY = [...SERVERS_QUERY_KEY, "stats"] as const
 export const SERVERS_STATS_FETCH_QUERY_KEY = ["servers-stats-fetch"] as const
 
 /**
+ * Raw records of a comparison period on the server page.
+ * The full key is `[..., serverId, from, to]` with whole-day bounds, so
+ * changing the interval or the live window reuses the cache.
+ */
+export const COMPARISON_RECORDS_QUERY_KEY = ["comparison-records"] as const
+
+/**
  * Ctrl+K search cache prefix.
  * The full key is `[..., refreshCounter]`; prefix invalidation (without
  * `exact: true`) covers every generation.

@@ -14,8 +14,9 @@ import {
     sizeChartToContainer,
     useEnsureOneSeriesVisiblePlugin,
 } from "@/core/hooks/charts"
-import { cn, escapeHtml, formatNumber } from "@/core/lib/utils"
+import { escapeHtml, formatNumber } from "@/core/lib/utils"
 import { chartPalette } from "@/core/lib/theme-colors"
+import { ChartFrame } from "@/ui/components/ChartFrame"
 import { ClientOnly } from "@/ui/components/ClientOnly"
 import { buildMultiServerChartOptions } from "@/pages/compare/multiServerChartOptions"
 
@@ -106,16 +107,6 @@ export function MultiServerChart({ data, serverNames, timeRange, zoomResetId, on
                     <span className="truncate">{t("serverDetail.playerHistory")}</span>
                 </h2>
                 <div className="flex flex-col xl:flex-row items-start xl:items-center gap-4 w-full lg:w-auto justify-between lg:justify-end">
-                    {isZoomed && (
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={handleResetZoom}
-                            className="bg-background/95 backdrop-blur-sm"
-                        >
-                            {t("comparison.resetZoom")}
-                        </Button>
-                    )}
                     {timeSelector && (
                         <div className="w-full sm:w-auto">
                             {timeSelector}
@@ -124,53 +115,52 @@ export function MultiServerChart({ data, serverNames, timeRange, zoomResetId, on
                 </div>
             </div>
 
-            <div ref={containerRef} className="relative w-full bg-card p-4 rounded-xl border shadow-sm">
-                {overlay}
-                <div
-                    className={cn(
-                        "w-full transition-opacity duration-200",
-                        isLoading ? "pointer-events-none opacity-30" : "opacity-100"
-                    )}
-                >
-                    {hasData ? (
-                        <ClientOnly fallback={<div style={{ height: options.height }} className="w-full" />}>
-                            <UplotReact
-                                options={options}
-                                data={data}
-                                onCreate={(chart) => {
-                                    chartRef.current = chart
-                                    sizeChartToContainer(chart, containerRef.current)
-                                }}
-                            />
-                        </ClientOnly>
-                    ) : (
-                        <div className="flex min-h-[332px] w-full items-center justify-center sm:min-h-[482px]">
-                            {!isLoading && (
-                                isRateLimited ? (
-                                    <div className="flex flex-col items-center gap-3 py-4 text-center">
-                                        <p className="text-muted-foreground font-medium">
-                                            {t("common.rateLimited")}
-                                        </p>
-                                        {onRetry && (
-                                            <Button
-                                                variant="outline"
-                                                size="sm"
-                                                onClick={onRetry}
-                                            >
-                                                {t("common.retry")}
-                                            </Button>
-                                        )}
-                                    </div>
-                                ) : (
-                                    <p className="text-center py-4 text-muted-foreground font-medium">
-                                        {t("common.noDataForRange")}
+            <ChartFrame
+                chartContainerRef={containerRef}
+                overlay={overlay}
+                isLoading={isLoading}
+                hasChart={hasData}
+                isZoomed={isZoomed}
+                onResetZoom={handleResetZoom}
+            >
+                {hasData ? (
+                    <ClientOnly fallback={<div style={{ height: options.height }} className="w-full" />}>
+                        <UplotReact
+                            options={options}
+                            data={data}
+                            onCreate={(chart) => {
+                                chartRef.current = chart
+                                sizeChartToContainer(chart, containerRef.current)
+                            }}
+                        />
+                    </ClientOnly>
+                ) : (
+                    <div className="flex min-h-[420px] w-full items-center justify-center sm:min-h-[482px]">
+                        {!isLoading && (
+                            isRateLimited ? (
+                                <div className="flex flex-col items-center gap-3 py-4 text-center">
+                                    <p className="text-muted-foreground font-medium">
+                                        {t("common.rateLimited")}
                                     </p>
-                                )
-                            )}
-                        </div>
-                    )}
-                </div>
-            </div>
+                                    {onRetry && (
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            onClick={onRetry}
+                                        >
+                                            {t("common.retry")}
+                                        </Button>
+                                    )}
+                                </div>
+                            ) : (
+                                <p className="text-center py-4 text-muted-foreground font-medium">
+                                    {t("common.noDataForRange")}
+                                </p>
+                            )
+                        )}
+                    </div>
+                )}
+            </ChartFrame>
         </div>
     )
 }

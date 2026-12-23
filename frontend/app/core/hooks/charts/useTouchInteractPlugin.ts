@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import uPlot from 'uplot';
+import { isChartRotated, toChartPoint, toChartRect } from './chartRotation';
 
 /** Creates the uPlot plugin for one-finger touch cursor, two-finger pinch zoom, and touch dismissal. */
 export function createTouchInteractPlugin(): uPlot.Plugin {
@@ -12,7 +13,9 @@ export function createTouchInteractPlugin(): uPlot.Plugin {
                 const over = u.over;
                 over.style.touchAction = "pan-y";
 
-                let rect: DOMRect | null = null;
+                let rect: ReturnType<typeof toChartRect> | null = null;
+                let rotated = false;
+                let isTap = false;
                 let initialDist = 0;
                 let initialXCenter = 0;
                 let initialXMin = 0;
@@ -28,19 +31,32 @@ export function createTouchInteractPlugin(): uPlot.Plugin {
                     }
                 };
 
+                const measureOver = () => toChartRect(over.getBoundingClientRect(), rotated, window.innerWidth);
+                const toPoint = (touch: Touch) => toChartPoint(touch, rotated, window.innerWidth);
+
+                const moveCursorTo = (touch: Touch) => {
+                    rect = measureOver();
+                    const { x, y } = toPoint(touch);
+                    u.setCursor({
+                        left: Math.max(0, Math.min(rect.width, x - rect.left)),
+                        top: Math.max(0, Math.min(rect.height, y - rect.top)),
+                    });
+                };
+
                 const handleTouchStart = (e: TouchEvent) => {
+                    rotated = isChartRotated(over);
+                    isTap = e.touches.length === 1;
                     if (e.touches.length === 1) {
-                        touchStartX = e.touches[0].clientX;
-                        touchStartY = e.touches[0].clientY;
+                        const start = toPoint(e.touches[0]);
+                        touchStartX = start.x;
+                        touchStartY = start.y;
                         gesture = "undecided";
                     } else if (e.touches.length === 2) {
                         gesture = "undecided";
                         if (e.cancelable) e.preventDefault();
-                        rect = over.getBoundingClientRect();
-                        const t0 = e.touches[0];
-                        const t1 = e.touches[1];
-                        const t0x = t0.clientX - rect.left;
-                        const t1x = t1.clientX - rect.left;
+                        rect = measureOver();
+                        const t0x = toPoint(e.touches[0]).x - rect.left;
+                        const t1x = toPoint(e.touches[1]).x - rect.left;
 
                         initialDist = Math.abs(t1x - t0x);
                         initialXCenter = (t0x + t1x) / 2;
@@ -57,8 +73,9 @@ export function createTouchInteractPlugin(): uPlot.Plugin {
                         if (gesture === "scroll") return;
 
                         if (gesture === "undecided") {
-                            const dx = Math.abs(e.touches[0].clientX - touchStartX);
-                            const dy = Math.abs(e.touches[0].clientY - touchStartY);
+                            const { x, y } = toPoint(e.touches[0]);
+                            const dx = Math.abs(x - touchStartX);
+                            const dy = Math.abs(y - touchStartY);
                             if (dy > 10 && dy > dx * 1.5) {
                                 gesture = "scroll";
                                 clearCursor();
@@ -72,18 +89,13 @@ export function createTouchInteractPlugin(): uPlot.Plugin {
                         }
 
                         if (e.cancelable) e.preventDefault();
-                        rect = over.getBoundingClientRect();
-                        const left = Math.max(0, Math.min(rect.width, e.touches[0].clientX - rect.left));
-                        const top = Math.max(0, Math.min(rect.height, e.touches[0].clientY - rect.top));
-                        u.setCursor({ left, top });
+                        moveCursorTo(e.touches[0]);
                     } else if (e.touches.length === 2) {
                         if (e.cancelable) e.preventDefault();
-                        if (!rect) rect = over.getBoundingClientRect();
+                        if (!rect) rect = measureOver();
 
-                        const t0 = e.touches[0];
-                        const t1 = e.touches[1];
-                        const t0x = t0.clientX - rect.left;
-                        const t1x = t1.clientX - rect.left;
+                        const t0x = toPoint(e.touches[0]).x - rect.left;
+                        const t1x = toPoint(e.touches[1]).x - rect.left;
 
                         const currentDist = Math.abs(t1x - t0x);
                         const currentXCenter = (t0x + t1x) / 2;
@@ -115,6 +127,14 @@ export function createTouchInteractPlugin(): uPlot.Plugin {
                             u.setScale("x", { min: newXMin, max: newXMax });
                         }
                     }
+                };
+
+                // uPlot handles taps through emulated mouse events, which ignore the
+                // CSS rotation: place the cursor here and skip them.
+                const handleTouchEnd = (e: TouchEvent) => {
+                    if (!rotated || !isTap || gesture !== "undecided") return;
+                    if (e.cancelable) e.preventDefault();
+                    moveCursorTo(e.changedTouches[0]);
                 };
 
                 const handleTouchCancel = () => {
@@ -167,6 +187,7 @@ export function createTouchInteractPlugin(): uPlot.Plugin {
 
                 over.addEventListener("touchstart", handleTouchStart, { passive: false });
                 over.addEventListener("touchmove", handleTouchMove, { passive: false });
+                over.addEventListener("touchend", handleTouchEnd, { passive: false });
                 over.addEventListener("touchcancel", handleTouchCancel, { passive: true });
                 document.addEventListener("touchstart", handleDocumentTouchStart, { passive: true });
                 document.addEventListener("touchmove", handleDocumentTouchMove, { passive: true });
@@ -177,6 +198,7 @@ export function createTouchInteractPlugin(): uPlot.Plugin {
                 cleanup = () => {
                     over.removeEventListener("touchstart", handleTouchStart);
                     over.removeEventListener("touchmove", handleTouchMove);
+                    over.removeEventListener("touchend", handleTouchEnd);
                     over.removeEventListener("touchcancel", handleTouchCancel);
                     document.removeEventListener("touchstart", handleDocumentTouchStart);
                     document.removeEventListener("touchmove", handleDocumentTouchMove);

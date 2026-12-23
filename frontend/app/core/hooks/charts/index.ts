@@ -1,4 +1,6 @@
 export { sizeChartToContainer, useChartResize } from './useChartResize';
+export { getChartHeight, getChartSpacing } from './chartLayout';
+export { useChartFullscreen } from './useChartFullscreen';
 export { makeXScaleRange } from './makeXScaleRange';
 export type { XScaleRangeOptions } from './makeXScaleRange';
 export { useChartZoomControls } from './useChartZoomControls';

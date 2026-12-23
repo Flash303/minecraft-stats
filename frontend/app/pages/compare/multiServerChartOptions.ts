@@ -2,7 +2,7 @@ import uPlot from "uplot"
 import { formatAxisTick, formatTooltipDateTime } from "@/core/lib/chartUtils"
 import { formatNumber } from "@/core/lib/utils"
 import { resolveToken, withAlpha } from "@/core/lib/theme-colors"
-import { makeXScaleRange } from "@/core/hooks/charts"
+import { getChartHeight, getChartSpacing, makeXScaleRange } from "@/core/hooks/charts"
 
 export interface MultiServerChartPlugins {
     tooltip: uPlot.Plugin
@@ -58,13 +58,14 @@ export function buildMultiServerChartOptions({
         })
     }
 
+    const spacing = getChartSpacing()
     const isDesktop = typeof window !== "undefined" ? window.innerWidth >= 640 : true
 
     return {
         width: 800,
-        height: typeof window !== "undefined" && window.innerWidth < 640 ? 300 : 450,
+        height: getChartHeight(),
         plugins: [plugins.tooltip, plugins.touchInteract, plugins.legendGuard, plugins.zoom],
-        padding: [20, 15, 10, 10],
+        padding: spacing.padding,
         cursor: {
             y: false,
             drag: {
@@ -93,6 +94,7 @@ export function buildMultiServerChartOptions({
                 values: (_u: uPlot, vals: number[]) => vals.map(v => formatAxisTick(v, language, locale))
             },
             {
+                ...spacing.yAxis,
                 stroke: textColor,
                 grid: { stroke: gridColor },
             }

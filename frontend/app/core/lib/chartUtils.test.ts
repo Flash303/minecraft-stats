@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest"
 import {
+    averageByInterval,
+    computePlayerStats,
     prepareSingleChartData,
     prepareMultiChartData,
     formatAxisTick,
@@ -23,6 +25,38 @@ import {
 
 const server = (id: number): Server => ({ id }) as unknown as Server
 const key = (k: string) => k
+
+describe("averageByInterval", () => {
+    it("averages each bucket and sorts by date", () => {
+        const data = [
+            { date: 125, value: 7 },
+            { date: 0, value: 10 },
+            { date: 59, value: 21 },
+        ]
+        expect(averageByInterval(data, 60_000)).toEqual([
+            { date: 0, value: 16 },
+            { date: 120, value: 7 },
+        ])
+    })
+})
+
+describe("computePlayerStats", () => {
+    const data = [
+        { date: 0, value: 10 },
+        { date: 60, value: 30 },
+        { date: 120, value: 50 },
+    ]
+
+    it("summarizes all records or only the visible ones", () => {
+        expect(computePlayerStats(data)).toEqual({ max: 50, min: 10, avg: 30 })
+        expect(computePlayerStats(data, { min: 60, max: 120 })).toEqual({ max: 50, min: 30, avg: 40 })
+    })
+
+    it("returns null without records in range", () => {
+        expect(computePlayerStats([])).toBeNull()
+        expect(computePlayerStats(data, { min: 200, max: 300 })).toBeNull()
+    })
+})
 
 describe("prepareSingleChartData", () => {
     it("returns empty aligned data for empty input", () => {
