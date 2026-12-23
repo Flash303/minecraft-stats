@@ -22,7 +22,7 @@ pub trait Repository: Send + Sync {
         from: OffsetDateTime,
         to: Option<OffsetDateTime>,
     ) -> Result<RecordData, RepositoryError>;
-    
+
     async fn get_aggregated_pings(
         &self,
         server_id: u32,
@@ -30,12 +30,12 @@ pub trait Repository: Send + Sync {
         to: OffsetDateTime,
         interval: Duration,
     ) -> Result<Vec<AggregatedRecord>, RepositoryError>;
-    
+
     async fn get_last_pings_for_servers(
         &self,
         server_ids: &[u32],
     ) -> Result<HashMap<u32, RecordData>, RepositoryError>;
-    
+
     async fn get_hourly_averages(
         &self,
         server_id: u32,
@@ -57,7 +57,7 @@ pub trait Repository: Send + Sync {
         categories: Option<Vec<ServerCategory>>,
         languages: Option<Vec<ServerLanguage>>,
     ) -> Result<Server, RepositoryError>;
-    
+
     async fn set_server_hidden(&self, server_id: u32, hidden: bool) -> Result<(), RepositoryError>;
     async fn set_server_favicon(
         &self,
@@ -94,19 +94,19 @@ pub trait Repository: Send + Sync {
         &self,
         ids: Option<&[u32]>,
     ) -> Result<Vec<Server>, RepositoryError>;
-    
+
     async fn get_servers_of_user_without_favicon(
         &self,
         user_id: String,
     ) -> Result<Vec<Server>, RepositoryError>;
-    
+
     async fn find_servers(
         &self,
         favicon_hash: Option<&str>,
         resolved_endpoint: Option<&str>,
         motd_hash: Option<&str>,
     ) -> Result<Vec<Server>, RepositoryError>;
-    
+
     async fn count_resolved_endpoints(
         &self,
         resolved_endpoint: &str,
@@ -153,7 +153,7 @@ pub trait Repository: Send + Sync {
         &self,
         end_time: OffsetDateTime,
     ) -> Result<(), RepositoryError>;
-    
+
     async fn get_mojang_api_downtimes(
         &self,
         limit: u32,
