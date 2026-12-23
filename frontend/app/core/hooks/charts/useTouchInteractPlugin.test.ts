@@ -25,13 +25,15 @@ class FakeNode {}
 describe("createTouchInteractPlugin", () => {
     const origDocument = globalThis.document;
     const origNode = globalThis.Node;
+    const origWindow = globalThis.window;
 
     afterEach(() => {
         globalThis.document = origDocument;
         globalThis.Node = origNode;
+        globalThis.window = origWindow;
     });
 
-    function setup() {
+    function setup({ rotated = false } = {}) {
         const docTarget = createEventTarget();
         const overTarget = createEventTarget();
         const insideNode = new FakeNode();
@@ -39,6 +41,7 @@ describe("createTouchInteractPlugin", () => {
 
         globalThis.Node = FakeNode as unknown as typeof Node;
         globalThis.document = docTarget as unknown as Document;
+        globalThis.window = { innerWidth: 375, innerHeight: 812 } as unknown as Window & typeof globalThis;
 
         const setCursor = vi.fn((opts: { left: number; top: number }) => {
             u.cursor.left = opts.left;
@@ -50,6 +53,7 @@ describe("createTouchInteractPlugin", () => {
             ...overTarget,
             style: { touchAction: "" },
             contains: (node: unknown) => node === insideNode,
+            closest: () => (rotated ? {} : null),
             getBoundingClientRect: () => ({ left: 40, top: 100, width: 300, height: 200 }),
         };
 
@@ -145,10 +149,36 @@ describe("createTouchInteractPlugin", () => {
         expect(setCursor).not.toHaveBeenCalled();
     });
 
+    it("maps gestures to the chart axes when the chart is rotated 90° clockwise", () => {
+        const { u, overTarget, setCursor } = setup({ rotated: true });
+        const preventDefault = vi.fn();
+
+        // over covers x 40-340, y 100-300 on screen: its time axis runs top to bottom.
+        overTarget.dispatch("touchstart", { touches: [{ clientX: 300, clientY: 150 }] });
+        overTarget.dispatch("touchmove", { touches: [{ clientX: 300, clientY: 180 }] });
+        expect(setCursor).toHaveBeenLastCalledWith({ left: 80, top: 40 });
+
+        // A tap places the cursor and suppresses the emulated mouse events.
+        overTarget.dispatch("touchstart", { touches: [{ clientX: 240, clientY: 200 }] });
+        overTarget.dispatch("touchend", {
+            cancelable: true,
+            preventDefault,
+            changedTouches: [{ clientX: 240, clientY: 200 }],
+        });
+        expect(setCursor).toHaveBeenLastCalledWith({ left: 100, top: 100 });
+        expect(preventDefault).toHaveBeenCalled();
+
+        // Spreading two fingers vertically zooms the time axis around its center.
+        overTarget.dispatch("touchstart", { touches: [{ clientX: 200, clientY: 175 }, { clientX: 200, clientY: 225 }] });
+        overTarget.dispatch("touchmove", { touches: [{ clientX: 200, clientY: 150 }, { clientX: 200, clientY: 250 }] });
+        expect(u.setScale).toHaveBeenCalledWith("x", { min: 25, max: 75 });
+    });
+
     it("removes all listeners on destroy", () => {
         const { u, overTarget, docTarget, destroyHook } = setup();
         expect(overTarget.listeners.touchstart).toHaveLength(1);
         expect(overTarget.listeners.touchmove).toHaveLength(1);
+        expect(overTarget.listeners.touchend).toHaveLength(1);
         expect(overTarget.listeners.touchcancel).toHaveLength(1);
         expect(docTarget.listeners.touchstart).toHaveLength(1);
         expect(docTarget.listeners.touchmove).toHaveLength(1);
@@ -159,6 +189,7 @@ describe("createTouchInteractPlugin", () => {
         destroyHook(u);
         expect(overTarget.listeners.touchstart).toHaveLength(0);
         expect(overTarget.listeners.touchmove).toHaveLength(0);
+        expect(overTarget.listeners.touchend).toHaveLength(0);
         expect(overTarget.listeners.touchcancel).toHaveLength(0);
         expect(docTarget.listeners.touchstart).toHaveLength(0);
         expect(docTarget.listeners.touchmove).toHaveLength(0);

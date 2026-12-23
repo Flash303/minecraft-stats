@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react';
 import uPlot from 'uplot';
 import { formatTooltipDateTime } from '@/core/lib/chartUtils';
+import { isChartRotated, toChartRect } from './chartRotation';
 
 /** Lucide `Calendar` icon as static markup (the tooltip is raw HTML injected into uPlot's overlay). */
 const CALENDAR_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar shrink-0" aria-hidden="true"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>`;
@@ -88,13 +89,14 @@ export function useTooltipPlugin({ language, t, renderRowsHtml, tooltipWidth = 1
 
             overlay.style.display = "block";
 
-            const rect = u.over.getBoundingClientRect();
+            const rotated = isChartRotated(u.over);
+            const rect = toChartRect(u.over.getBoundingClientRect(), rotated, window.innerWidth);
             const pos = computeTooltipPosition({
                 cursorLeft: u.cursor.left ?? 0,
                 cursorTop: u.cursor.top ?? 0,
                 overRectLeft: rect.left,
                 tooltipWidth: overlay.offsetWidth || tooltipWidth,
-                viewportWidth: window.innerWidth,
+                viewportWidth: rotated ? window.innerHeight : window.innerWidth,
             });
 
             overlay.style.left = `${pos.left}px`;

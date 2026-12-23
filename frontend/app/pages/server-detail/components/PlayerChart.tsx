@@ -17,10 +17,12 @@ import {
     useChartZoomControls,
     makeXScaleRange,
     sizeChartToContainer,
+    getChartHeight,
+    getChartSpacing,
     useEnsureOneSeriesVisiblePlugin,
 } from "@/core/hooks/charts"
-import { cn } from "@/core/lib/utils"
 import { resolveToken, withAlpha } from "@/core/lib/theme-colors"
+import { ChartFrame } from "@/ui/components/ChartFrame"
 import { ClientOnly } from "@/ui/components/ClientOnly"
 
 export interface ChartComparison {
@@ -125,12 +127,12 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
         const gridColor = resolveToken("--chart-grid")
         const textColor = resolveToken("--chart-axis-text")
         const locale = language === "fr" ? "fr-FR" : "en-US"
+        const spacing = getChartSpacing()
 
         return {
             width: 800,
-            height: (typeof window !== "undefined" && window.innerWidth < 640) ? 300 : 450,
-            title: `${t("common.players_on")} ${serverName}`,
-            padding: [20, 15, 10, 10],
+            height: getChartHeight(),
+            padding: spacing.padding,
             plugins: [tooltipPlugin, scaleHookPlugin, ensureOneSeriesVisiblePlugin, touchInteractPlugin],
             cursor: {
                 y: false,
@@ -160,6 +162,7 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                     values: (_u: uPlot, vals: number[]) => vals.map(v => formatAxisTick(v, language, locale))
                 },
                 {
+                    ...spacing.yAxis,
                     stroke: textColor,
                     grid: { stroke: gridColor },
                     values: (_u: uPlot, vals: number[]) => vals.map(v => Math.round(v).toString())
@@ -196,7 +199,7 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                 }])
             ]
         } as uPlot.Options
-    }, [serverName, theme, tooltipPlugin, touchInteractPlugin, language, t, hasData, mainLabel, comparisonLabel])
+    }, [theme, tooltipPlugin, touchInteractPlugin, language, t, hasData, mainLabel, comparisonLabel])
 
     if (!hasData) {
         return (
@@ -212,33 +215,34 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                     </div>
                 </div>
                 {notice}
-                <div className="relative w-full bg-card p-4 rounded-xl border shadow-sm min-h-[332px] sm:min-h-[482px] flex items-center justify-center">
-                    {overlay}
-                    {!isLoading && (
-                        <div className="w-full flex items-center justify-center">
-                            {isRateLimited ? (
-                                <div className="flex flex-col items-center gap-3 py-4 text-center">
-                                    <p className="text-muted-foreground font-medium">
-                                        {t("common.rateLimited")}
+                <ChartFrame overlay={overlay} hasChart={false}>
+                    <div className="flex min-h-[420px] items-center justify-center sm:min-h-[482px]">
+                        {!isLoading && (
+                            <div className="w-full flex items-center justify-center">
+                                {isRateLimited ? (
+                                    <div className="flex flex-col items-center gap-3 py-4 text-center">
+                                        <p className="text-muted-foreground font-medium">
+                                            {t("common.rateLimited")}
+                                        </p>
+                                        {onRetry && (
+                                            <Button
+                                                variant="outline"
+                                                size="sm"
+                                                onClick={onRetry}
+                                            >
+                                                {t("common.retry")}
+                                            </Button>
+                                        )}
+                                    </div>
+                                ) : (
+                                    <p className="text-center py-4 text-muted-foreground font-medium">
+                                        {t("common.noDataForRange")}
                                     </p>
-                                    {onRetry && (
-                                        <Button
-                                            variant="outline"
-                                            size="sm"
-                                            onClick={onRetry}
-                                        >
-                                            {t("common.retry")}
-                                        </Button>
-                                    )}
-                                </div>
-                            ) : (
-                                <p className="text-center py-4 text-muted-foreground font-medium">
-                                    {t("common.noDataForRange")}
-                                </p>
-                            )}
-                        </div>
-                    )}
-                </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                </ChartFrame>
             </div>
         )
     }
@@ -248,21 +252,9 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
             <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4 items-start">
                 <div className="w-full lg:w-auto overflow-hidden">{header}</div>
                 <div className="flex flex-col xl:flex-row items-start xl:items-center gap-4 w-full lg:w-auto justify-between lg:justify-end">
-                    <div className="flex items-center gap-4">
-                        <span className="text-xs text-muted-foreground italic whitespace-nowrap">
-                            {t("common.pointsCount", { count: String(data.length) })}
-                        </span>
-                        {isZoomed && (
-                            <Button 
-                                variant="outline" 
-                                size="sm" 
-                                onClick={handleResetZoom}
-                                className="bg-background/95 backdrop-blur-sm"
-                            >
-                                {t("comparison.resetZoom")}
-                            </Button>
-                        )}
-                    </div>
+                    <span className="text-xs text-muted-foreground italic whitespace-nowrap">
+                        {t("common.pointsCount", { count: String(data.length) })}
+                    </span>
                     {timeSelector && (
                         <div className="w-full sm:w-auto">
                             {timeSelector}
@@ -273,28 +265,25 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
 
             {notice}
 
-            <div ref={containerRef} className="relative w-full bg-card p-4 rounded-xl border shadow-sm">
-                {overlay}
-                <div
-                    className={cn(
-                        "w-full transition-opacity duration-200",
-                        isLoading
-                            ? "pointer-events-none opacity-30 [&_.hide-on-load]:opacity-0"
-                            : "opacity-100"
-                    )}
-                >
-                    <ClientOnly fallback={<div style={{ height: options.height }} className="w-full" />}>
-                        <UplotReact
-                            options={options}
-                            data={chartData}
-                            onCreate={(chart) => {
-                                chartRef.current = chart
-                                sizeChartToContainer(chart, containerRef.current)
-                            }}
-                        />
-                    </ClientOnly>
-                </div>
-            </div>
+            <ChartFrame
+                chartContainerRef={containerRef}
+                title={`${t("common.players_on")} ${serverName}`}
+                overlay={overlay}
+                isLoading={isLoading}
+                isZoomed={isZoomed}
+                onResetZoom={handleResetZoom}
+            >
+                <ClientOnly fallback={<div style={{ height: options.height }} className="w-full" />}>
+                    <UplotReact
+                        options={options}
+                        data={chartData}
+                        onCreate={(chart) => {
+                            chartRef.current = chart
+                            sizeChartToContainer(chart, containerRef.current)
+                        }}
+                    />
+                </ClientOnly>
+            </ChartFrame>
         </div>
     )
 }

@@ -274,36 +274,39 @@ export default function ServerDetail() {
                 </div>
 
                 <div className="flex w-full flex-col gap-8">
-                    <div className="mt-[-1rem] hidden w-full flex-col items-center gap-2 md:flex">
+                    <div className="mt-[-1rem] flex w-full flex-col items-center gap-2">
                         {server.last_status === "offline" && (
                             <div className="flex items-center gap-1.5 rounded-md border border-destructive/20 bg-destructive/10 px-3 py-1.5 text-xs italic text-muted-foreground">
                                 <WifiOff className="h-3.5 w-3.5 shrink-0 text-destructive" />
                                 <span>{t("serverDetail.offlineMotdNotice")}</span>
                             </div>
                         )}
-                        <div className="w-fit overflow-hidden rounded-md shadow-xl">
-                            <MinecraftMotd
-                                motd={server.last_motd}
-                                serverName={server.name}
-                                currentPlayers={
-                                    server.last_protocol_version != null &&
-                                    server.last_protocol_version <= 0
-                                        // Sentinel protocol (maintenance...): the Minecraft client
-                                        // shows the server's raw text in the player column.
-                                        // Reproduce that behavior faithfully here (no badge).
-                                        ? (server.last_version?.trim() || "Version")
-                                        : (server.last_connected ?? 0)
-                                }
-                                maxPlayers={
-                                    server.max_players ??
-                                    server.last_max_players ??
-                                    20
-                                }
-                                favicon={getServerIconUrl(server.id)}
-                                pingTime={server.last_ping_time}
-                                lastSample={server.last_sample}
-                                backgroundUrl={backgroundUrl}
-                            />
+                        {/* Native Minecraft proportions at every size: narrow screens scroll it. */}
+                        <div className="max-w-full overflow-x-auto rounded-md shadow-xl">
+                            <div className="w-max">
+                                <MinecraftMotd
+                                    motd={server.last_motd}
+                                    serverName={server.name}
+                                    currentPlayers={
+                                        server.last_protocol_version != null &&
+                                        server.last_protocol_version <= 0
+                                            // Sentinel protocol (maintenance...): the Minecraft client
+                                            // shows the server's raw text in the player column.
+                                            // Reproduce that behavior faithfully here (no badge).
+                                            ? (server.last_version?.trim() || "Version")
+                                            : (server.last_connected ?? 0)
+                                    }
+                                    maxPlayers={
+                                        server.max_players ??
+                                        server.last_max_players ??
+                                        20
+                                    }
+                                    favicon={getServerIconUrl(server.id)}
+                                    pingTime={server.last_ping_time}
+                                    lastSample={server.last_sample}
+                                    backgroundUrl={backgroundUrl}
+                                />
+                            </div>
                         </div>
                     </div>
 

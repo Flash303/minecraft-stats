@@ -7,6 +7,8 @@
     "myServers": "Máy chủ của tôi",
     "mySpace": "Không gian của tôi",
     "closeDialog": "Đóng",
+    "enterFullscreen": "Toàn màn hình",
+    "exitFullscreen": "Thoát toàn màn hình",
     "toggleTheme": "Đổi giao diện",
     "viewServer": "Xem {{name}}",
     "remove": "Gỡ",

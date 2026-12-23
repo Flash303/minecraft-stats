@@ -7,6 +7,8 @@
     "myServers": "マイサーバー",
     "mySpace": "マイスペース",
     "closeDialog": "閉じる",
+    "enterFullscreen": "全画面表示",
+    "exitFullscreen": "全画面表示を終了",
     "toggleTheme": "テーマの切り替え",
     "viewServer": "{{name}}を見る",
     "remove": "削除",

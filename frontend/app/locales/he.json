@@ -7,6 +7,8 @@
     "myServers": "השרתים שלי",
     "mySpace": "האזור שלי",
     "closeDialog": "סגור",
+    "enterFullscreen": "מסך מלא",
+    "exitFullscreen": "יציאה ממסך מלא",
     "toggleTheme": "החלף ערכת נושא",
     "viewServer": "הצג את {{name}}",
     "remove": "הסר",

@@ -7,6 +7,8 @@
     "myServers": "Palvelimeni",
     "mySpace": "Oma tila",
     "closeDialog": "Sulje",
+    "enterFullscreen": "Koko näyttö",
+    "exitFullscreen": "Poistu koko näytöstä",
     "toggleTheme": "Vaihda teemaa",
     "viewServer": "Näytä {{name}}",
     "remove": "Poista",

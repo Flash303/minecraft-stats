@@ -7,6 +7,8 @@
     "myServers": "내 서버",
     "mySpace": "내 공간",
     "closeDialog": "닫기",
+    "enterFullscreen": "전체 화면",
+    "exitFullscreen": "전체 화면 종료",
     "toggleTheme": "테마 전환",
     "viewServer": "{{name}} 보기",
     "remove": "삭제",

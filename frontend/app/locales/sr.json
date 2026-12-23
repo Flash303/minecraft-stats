@@ -7,6 +7,8 @@
     "myServers": "Moji serveri",
     "mySpace": "Moj prostor",
     "closeDialog": "Zatvori",
+    "enterFullscreen": "Ceo ekran",
+    "exitFullscreen": "Izađi iz celog ekrana",
     "toggleTheme": "Promeni temu",
     "viewServer": "Pogledaj {{name}}",
     "remove": "Ukloni",

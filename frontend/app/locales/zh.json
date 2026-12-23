@@ -7,6 +7,8 @@
     "myServers": "我的服务器",
     "mySpace": "我的空间",
     "closeDialog": "关闭",
+    "enterFullscreen": "全屏",
+    "exitFullscreen": "退出全屏",
     "toggleTheme": "切换主题",
     "viewServer": "查看 {{name}}",
     "remove": "移除",

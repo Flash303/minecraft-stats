@@ -1,17 +1,21 @@
 import { useEffect } from 'react';
 import uPlot from 'uplot';
+import { getChartHeight } from './chartLayout';
 
-const HEIGHT_MOBILE = 300;
-const HEIGHT_DESKTOP = 450;
-const CONTAINER_PADDING = 32;
-
-/** Fits a chart to its container width (responsive height on mobile). */
+/** Fits a chart to its container width (and to its height in fullscreen). */
 export function sizeChartToContainer(chart: uPlot, container: HTMLElement | null) {
     if (!container) return;
-    chart.setSize({
-        width: container.clientWidth - CONTAINER_PADDING,
-        height: window.innerWidth < 640 ? HEIGHT_MOBILE : HEIGHT_DESKTOP,
-    });
+    const width = container.clientWidth;
+    // The tooltip was placed for the previous width and could overflow the page.
+    if (width !== chart.width) chart.setCursor({ left: -10, top: -10 });
+    if (!container.closest('[data-chart-fullscreen]')) {
+        chart.setSize({ width, height: getChartHeight() });
+        return;
+    }
+    // Apply the width synchronously first: it drives how many lines the legend takes.
+    chart.batch(() => chart.setSize({ width, height: chart.height }));
+    const legendHeight = chart.root.querySelector<HTMLElement>('.u-legend')?.offsetHeight ?? 0;
+    chart.setSize({ width, height: container.clientHeight - legendHeight });
 }
 
 export function useChartResize(

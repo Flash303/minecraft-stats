@@ -7,6 +7,8 @@
     "myServers": "Mine servere",
     "mySpace": "Mit område",
     "closeDialog": "Luk",
+    "enterFullscreen": "Fuld skærm",
+    "exitFullscreen": "Afslut fuld skærm",
     "toggleTheme": "Skift tema",
     "viewServer": "Se {{name}}",
     "remove": "Fjern",

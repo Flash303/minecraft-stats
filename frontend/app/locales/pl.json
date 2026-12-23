@@ -7,6 +7,8 @@
     "myServers": "Moje serwery",
     "mySpace": "Moja przestrzeń",
     "closeDialog": "Zamknij",
+    "enterFullscreen": "Pełny ekran",
+    "exitFullscreen": "Zamknij pełny ekran",
     "toggleTheme": "Przełącz motyw",
     "viewServer": "Wyświetl {{name}}",
     "remove": "Usuń",

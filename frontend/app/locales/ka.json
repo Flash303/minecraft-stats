@@ -7,6 +7,8 @@
     "myServers": "ჩემი სერვერები",
     "mySpace": "ჩემი სივრცე",
     "closeDialog": "დახურვა",
+    "enterFullscreen": "სრული ეკრანი",
+    "exitFullscreen": "სრული ეკრანიდან გასვლა",
     "toggleTheme": "თემის შეცვლა",
     "viewServer": "{{name}}-ის ნახვა",
     "remove": "წაშლა",

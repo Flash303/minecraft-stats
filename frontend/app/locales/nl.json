@@ -7,6 +7,8 @@
     "myServers": "Mijn servers",
     "mySpace": "Mijn ruimte",
     "closeDialog": "Sluiten",
+    "enterFullscreen": "Volledig scherm",
+    "exitFullscreen": "Volledig scherm sluiten",
     "toggleTheme": "Thema wisselen",
     "viewServer": "Bekijk {{name}}",
     "remove": "Verwijderen",
