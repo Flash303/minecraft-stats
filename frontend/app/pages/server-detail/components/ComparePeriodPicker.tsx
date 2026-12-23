@@ -26,7 +26,7 @@ export function ComparePeriodPicker({ period, comparedWindow, isLoading, onSelec
 
     return (
         <Popover open={open} onOpenChange={setOpen}>
-            <div className="flex w-full items-center gap-1 md:w-auto">
+            <div className="flex min-w-0 grow items-center gap-1">
                 <PopoverTrigger asChild>
                     <Button
                         variant="outline"

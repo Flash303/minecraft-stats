@@ -2,25 +2,18 @@ import { useState, useEffect, useRef, useCallback } from "react"
 import { useParams } from "react-router"
 import { useAuth } from "@clerk/react"
 import { fetchRecords, fetchServer } from "@/core/lib/api"
-import type { Server, ServerRecord } from "@/core/lib/api"
+import type { Server } from "@/core/lib/api"
 import { averageByInterval } from "@/core/lib/chartUtils"
+import { CUSTOM_RANGE, resolveWindow, type DateRange } from "@/core/lib/period"
 import { DEFAULT_INTERVAL_MS, DEFAULT_RANGE_MS } from "@/core/lib/time"
 
-
-export type DateRange = {
-    from: Date | undefined
-    to?: Date | undefined
-}
-
-export function useServerData(initialServer: Server | null, initialRecords: ServerRecord[], initialFrom: number) {
+export function useServerData(initialServer: Server | null) {
     const { id } = useParams<{ id: string }>()
     const { getToken, isSignedIn, isLoaded } = useAuth()
 
-    const [server, setServer] = useState<Server | null>(initialServer || null)
+    const [server, setServer] = useState<Server | null>(initialServer)
     const [loading, setLoading] = useState(!initialServer)
-    const [loadingRecords, setLoadingRecords] = useState(
-        !(initialRecords && initialRecords.length > 0)
-    )
+    const [loadingRecords, setLoadingRecords] = useState(true)
     const [isRateLimited, setIsRateLimited] = useState(false)
     const [refreshCount, setRefreshCount] = useState(0)
     const lastFetchParams = useRef<{
@@ -43,8 +36,8 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
     
     const [timeLimits, setTimeLimits] = useState<{ from: number; to: number }>({ from: 0, to: 0 })
     const [visibleRange, setVisibleRange] = useState<{ min: number; max: number } | null>(null)
-    const [rawRecords, setRawRecords] = useState<{ date: number; value: number }[]>(initialRecords || [])
-    const [loadedFrom, setLoadedFrom] = useState<number>(initialFrom || Infinity)
+    const [rawRecords, setRawRecords] = useState<{ date: number; value: number }[]>([])
+    const [loadedFrom, setLoadedFrom] = useState(Infinity)
     const [records, setRecords] = useState<{ date: number; value: number }[]>([])
     
     const labyBackground = server?.client_infos?.laby?.background
@@ -69,14 +62,14 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setServer(initialServer)
-        setRawRecords(initialRecords || [])
-        setLoadedFrom(initialFrom || Infinity)
+        setRawRecords([])
+        setLoadedFrom(Infinity)
         setRecords([])
         setLoading(!initialServer)
         setIsRateLimited(false)
         pendingRecordsReadyRef.current = false
-        updateLoadingRecords(!(initialRecords && initialRecords.length > 0))
-    }, [id, initialServer, initialRecords, initialFrom, updateLoadingRecords])
+        updateLoadingRecords(true)
+    }, [id, initialServer, updateLoadingRecords])
 
     useEffect(() => {
         if (!id) return
@@ -121,17 +114,9 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
 
         lastFetchParams.current = currentParams
 
-        let now = 0
-        let from = 0
-
-        if (selectedRange === -1) {
-            if (!customRange?.from || !customRange?.to) return
-            from = Math.floor(customRange.from.getTime() / 1000)
-            now = Math.floor(customRange.to.getTime() / 1000) + 86399
-        } else {
-            now = Math.floor(Date.now() / 1000)
-            from = now - Math.floor(selectedRange / 1000)
-        }
+        const window = resolveWindow(selectedRange, customRange, Date.now())
+        if (!window) return
+        const { from, to } = window
 
         const isRefresh = prevParams.refreshCount !== currentParams.refreshCount
         // Background refreshes must not take over the initial foreground load.
@@ -175,7 +160,7 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
                     setIsRateLimited(false)
                     setRawRecords(data)
                     setLoadedFrom(from)
-                    setTimeLimits((prev) => prev.from === from && prev.to === now ? prev : { from, to: now })
+                    setTimeLimits((prev) => prev.from === from && prev.to === to ? prev : window)
                     if (!isBackground) pendingRecordsReadyRef.current = true
                     succeeded = true
                 } catch (error: unknown) {
@@ -193,7 +178,7 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
             }
             fetchRec()
         } else {
-            setTimeLimits((prev) => prev.from === from && prev.to === now ? prev : { from, to: now })
+            setTimeLimits((prev) => prev.from === from && prev.to === to ? prev : window)
         }
     }, [id, selectedRange, selectedInterval, customRange, isLoaded, isSignedIn, getToken, server, loadedFrom, rawRecords.length, refreshCount, loadingRecords, updateLoadingRecords])
 
@@ -208,23 +193,11 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
             return
         }
 
-        if (selectedRange === -1 && (!customRange?.from || !customRange?.to)) {
-            return
-        }
-
         const timer = setTimeout(() => {
-            let now = 0
-            let from = 0
+            const window = resolveWindow(selectedRange, customRange, Date.now())
+            if (!window) return
 
-            if (selectedRange === -1 && customRange?.from && customRange?.to) {
-                from = Math.floor(customRange.from.getTime() / 1000)
-                now = Math.floor(customRange.to.getTime() / 1000) + 86399
-            } else {
-                now = Math.floor(Date.now() / 1000)
-                from = now - Math.floor(selectedRange / 1000)
-            }
-
-            const filtered = rawRecords.filter((r) => r.date >= from && r.date <= now)
+            const filtered = rawRecords.filter((r) => r.date >= window.from && r.date <= window.to)
 
             setRecords(selectedInterval > 0 ? averageByInterval(filtered, selectedInterval) : filtered)
 
@@ -259,14 +232,26 @@ export function useServerData(initialServer: Server | null, initialRecords: Serv
 
     const retry = useCallback(() => setRefreshCount((c) => c + 1), [])
 
+    const setChartZoomed = useCallback((zoomed: boolean) => {
+        isChartZoomed.current = zoomed
+    }, [])
+
+    const isSelectionPending =
+        selectedRange !== appliedRange ||
+        selectedInterval !== appliedInterval ||
+        (selectedRange === CUSTOM_RANGE &&
+            (customRange?.from?.getTime() !== appliedCustomRange?.from?.getTime() ||
+                customRange?.to?.getTime() !== appliedCustomRange?.to?.getTime()))
+
     return {
-        server, loading, loadingRecords, records, rawRecords,
+        server, loading, records,
+        isChartLoading: loadingRecords || isSelectionPending,
         selectedRange, setSelectedRange,
         selectedInterval, setSelectedInterval,
         customRange, setCustomRange,
-        appliedRange, appliedInterval, appliedCustomRange,
+        appliedInterval,
         timeLimits, visibleRange, setVisibleRange,
-        isChartZoomed,
+        setChartZoomed,
         backgroundUrl, labyBackground,
         isRateLimited,
         retry

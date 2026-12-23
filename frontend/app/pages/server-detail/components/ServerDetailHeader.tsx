@@ -1,4 +1,3 @@
-import type { ReactNode } from "react"
 import { useNavigate } from "react-router"
 import type { Server } from "@/core/lib/api"
 import { ArrowLeft, Copy, Check } from "lucide-react"
@@ -8,17 +7,17 @@ import { ServerIcon } from "@/ui/components/ServerIcon"
 import { labyLogoClass, lunarLogoClass } from "@/core/lib/theme-colors"
 import { LunarLogo } from "@/ui/components/LunarLogo"
 import { LabyLogo } from "@/ui/components/LabyLogo"
+import { ServerMotd } from "@/pages/server-detail/components/ServerMotd"
 import { ServerInfoGrid } from "@/pages/server-detail/components/ServerInfoGrid"
 
 interface ServerDetailHeaderProps {
     server: Server
     t: (key: string, replacements?: Record<string, string>) => string
     language?: string | null
-    /** Server list preview, next to the name on wide screens. */
-    children: ReactNode
+    backgroundUrl?: string
 }
 
-export function ServerDetailHeader({ server, t, language, children }: ServerDetailHeaderProps) {
+export function ServerDetailHeader({ server, t, language, backgroundUrl }: ServerDetailHeaderProps) {
     const { copied, copy } = useCopyServerIp(server.ip, server.port, server.type)
     const navigate = useNavigate()
 
@@ -48,7 +47,7 @@ export function ServerDetailHeader({ server, t, language, children }: ServerDeta
                 {t("common.backToHome")}
             </a>
 
-            <div className="flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-6">
                 <div className="flex min-w-0 items-center gap-4 sm:gap-5">
                     <ServerIcon
                         serverId={server.id}
@@ -95,7 +94,7 @@ export function ServerDetailHeader({ server, t, language, children }: ServerDeta
                         </div>
                     </div>
                 </div>
-                {children}
+                <ServerMotd server={server} backgroundUrl={backgroundUrl} t={t} />
             </div>
 
             <ServerInfoGrid server={server} t={t} language={language} />
