@@ -18,8 +18,9 @@ tokio = { version = "1.54.*", features = ["full"] }
 
 serde = { version = "1.0.*", features = ["derive"] }
 serde_json = "1.0.*"
+schemars = "1.2.*"
 
-time = { version = "0.3.*", features = ["serde", "formatting"] }
+time = { version = "0.3.*", features = ["serde", "formatting", "parsing"] }
 sha2 = "0.11.*"
 
 openssl = { version = "0.10.*", features = ["vendored"] }
@@ -50,3 +51,8 @@ axum = { version = "0.8.*", features = ["tokio"] }
 base64 = "0.23.*"
 rsa = { version = "0.10.0", features = ["pkcs1v15"] }
 tower_governor = "0.8.*"
+rmcp = { version = "3.17.*", default-features = false, features = [
+    "macros",
+    "server",
+    "transport-streamable-http-server",
+] }

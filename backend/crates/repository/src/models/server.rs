@@ -1,3 +1,4 @@
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sqlx::FromRow;
@@ -118,7 +119,7 @@ impl From<ServerRow> for Server {
     }
 }
 
-#[derive(Serialize, Deserialize, Eq, PartialEq, Debug, Clone, sqlx::Type)]
+#[derive(Serialize, Deserialize, JsonSchema, Eq, PartialEq, Debug, Clone, sqlx::Type)]
 #[sqlx(type_name = "text")]
 #[sqlx(rename_all = "lowercase")]
 #[serde(rename_all = "lowercase")]
@@ -127,7 +128,7 @@ pub enum ServerStatus {
     Offline,
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone, sqlx::Type)]
+#[derive(Serialize, Deserialize, JsonSchema, Debug, Clone, sqlx::Type)]
 #[sqlx(type_name = "varchar")]
 #[sqlx(rename_all = "lowercase")]
 #[serde(rename_all = "lowercase")]
@@ -136,7 +137,7 @@ pub enum ServerType {
     Bedrock,
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq, Hash, sqlx::Type)]
+#[derive(Serialize, Deserialize, JsonSchema, Debug, Clone, PartialEq, Eq, Hash, sqlx::Type)]
 #[sqlx(type_name = "server_category")]
 #[sqlx(rename_all = "lowercase")]
 #[serde(rename_all = "lowercase")]
@@ -163,7 +164,7 @@ pub enum ServerCategory {
     Gens,
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq, Hash, sqlx::Type)]
+#[derive(Serialize, Deserialize, JsonSchema, Debug, Clone, PartialEq, Eq, Hash, sqlx::Type)]
 #[sqlx(type_name = "server_language")]
 #[sqlx(rename_all = "lowercase")]
 #[serde(rename_all = "lowercase")]
