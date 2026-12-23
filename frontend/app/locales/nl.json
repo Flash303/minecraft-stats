@@ -26,6 +26,8 @@
     "date": "Datum",
     "time": "om",
     "currentPlayers": "huidige spelers",
+    "growth30d": "Gemiddeld aantal spelers van de afgelopen 30 dagen vergeleken met de 30 dagen ervoor",
+    "days30": "30 d",
     "version": "Versie {{version}}",
     "unknownVersion": "Onbekende versie",
     "pointsCount": "{{count}} datapunten weergegeven",
@@ -186,6 +188,21 @@
     "interval30m": "30 min",
     "interval1h": "1 uur",
     "offlineMotdNotice": "Deze server is momenteel offline, de laatst opgeslagen status wordt weergegeven",
+    "info": {
+      "version": "Versie",
+      "reportedVersion": "Door de server opgegeven versie",
+      "trackedSince": "Gevolgd sinds"
+    },
+    "growth": {
+      "title": "Spelersontwikkeling",
+      "comparedTo": "vergeleken met de {{days}} dagen ervoor",
+      "notEnoughData": "Onvoldoende gegevens"
+    },
+    "peakHours": {
+      "title": "Piekuren",
+      "summary": "Gebruikelijke piek: {{hours}}, ongeveer {{players}} spelers",
+      "hint": "Gemiddelde per uur over de afgelopen 28 dagen, in jouw tijdzone"
+    },
     "sidebar": {
       "socials": "Sociale netwerken",
       "labyEmpty": "Deze server is geregistreerd op LabyClient maar heeft zijn informatie nog niet ingevuld.",

@@ -3,6 +3,7 @@ use crate::routes::server::create_alert::create_alert;
 use crate::routes::server::create_server::create_server;
 use crate::routes::server::delete_server::delete_alert;
 use crate::routes::server::get_icon::get_server_icon;
+use crate::routes::server::get_peak_hours::get_peak_hours;
 use crate::routes::server::get_server::{get_mine_server, get_server};
 use crate::routes::server::list_alert::list_alerts;
 use crate::routes::server::list_server::list_all_servers;
@@ -65,6 +66,13 @@ pub fn router() -> Router<AppState> {
         .finish()
         .unwrap();
 
+    let get_peak_hours_limit = GovernorConfigBuilder::default()
+        .per_second(5)
+        .burst_size(40)
+        .key_extractor(ClientIpKeyExtractor)
+        .finish()
+        .unwrap();
+
     let layer = GovernorLayer::new(get_server_limit);
 
     Router::new()
@@ -74,6 +82,10 @@ pub fn router() -> Router<AppState> {
         .route(
             "/{id}/icon",
             get(get_server_icon).route_layer(GovernorLayer::new(get_icon_limit)),
+        )
+        .route(
+            "/{id}/peak-hours",
+            get(get_peak_hours).route_layer(GovernorLayer::new(get_peak_hours_limit)),
         )
         .route(
             "/{id}/alerts",

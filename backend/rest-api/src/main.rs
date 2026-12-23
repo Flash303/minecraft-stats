@@ -139,6 +139,8 @@ async fn main() {
         admin_api_key: Arc::new(admin_api_key),
         user_cache: TtlCache::new(),
 
+        peak_hours_cache: TtlCache::new(),
+
         laby_partner_cache: Arc::new(DashMap::new()),
         laby_servers_cache: Arc::new(RwLock::new(Vec::new())),
         laby_manifest_cache: TtlCache::new(),

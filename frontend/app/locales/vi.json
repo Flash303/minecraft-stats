@@ -26,6 +26,8 @@
     "date": "Ngày",
     "time": "lúc",
     "currentPlayers": "người chơi hiện tại",
+    "growth30d": "Số người chơi trung bình 30 ngày qua so với 30 ngày trước đó",
+    "days30": "30 ngày",
     "version": "Phiên bản {{version}}",
     "unknownVersion": "Không rõ phiên bản",
     "pointsCount": "Hiển thị {{count}} điểm dữ liệu",
@@ -186,6 +188,21 @@
     "interval30m": "30 phút",
     "interval1h": "1 giờ",
     "offlineMotdNotice": "Máy chủ hiện đang ngoại tuyến, hiển thị trạng thái đã lưu gần nhất",
+    "info": {
+      "version": "Phiên bản",
+      "reportedVersion": "Phiên bản do máy chủ công bố",
+      "trackedSince": "Theo dõi từ"
+    },
+    "growth": {
+      "title": "Biến động người chơi",
+      "comparedTo": "so với {{days}} ngày trước đó",
+      "notEnoughData": "Chưa đủ dữ liệu"
+    },
+    "peakHours": {
+      "title": "Giờ cao điểm",
+      "summary": "Cao điểm thường lệ: {{hours}}, khoảng {{players}} người chơi",
+      "hint": "Trung bình theo giờ trong 28 ngày qua, theo múi giờ của bạn"
+    },
     "sidebar": {
       "socials": "Mạng xã hội",
       "labyEmpty": "Máy chủ này đã đăng ký trên LabyClient nhưng chưa điền thông tin.",

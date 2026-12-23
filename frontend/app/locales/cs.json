@@ -26,6 +26,8 @@
     "date": "Datum",
     "time": "v",
     "currentPlayers": "aktuálních hráčů",
+    "growth30d": "Průměrný počet hráčů za posledních 30 dní oproti předchozím 30",
+    "days30": "30 dní",
     "version": "Verze {{version}}",
     "unknownVersion": "Neznámá verze",
     "pointsCount": "Zobrazeno {{count}} datových bodů",
@@ -186,6 +188,21 @@
     "interval30m": "30 min",
     "interval1h": "1 hod",
     "offlineMotdNotice": "Server je momentálně offline, zobrazuje se poslední uložený stav",
+    "info": {
+      "version": "Verze",
+      "reportedVersion": "Verze uváděná serverem",
+      "trackedSince": "Sledováno od"
+    },
+    "growth": {
+      "title": "Vývoj počtu hráčů",
+      "comparedTo": "oproti předchozím {{days}} dnům",
+      "notEnoughData": "Nedostatek dat"
+    },
+    "peakHours": {
+      "title": "Hodiny ve špičce",
+      "summary": "Obvyklá špička: {{hours}}, přibližně {{players}} hráčů",
+      "hint": "Hodinový průměr za posledních 28 dní ve vašem časovém pásmu"
+    },
     "sidebar": {
       "socials": "Sociální sítě",
       "labyEmpty": "Tento server je registrovaný na LabyClientu, ale zatím nevyplnil své údaje.",

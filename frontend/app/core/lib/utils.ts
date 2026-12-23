@@ -56,6 +56,10 @@ export function formatNumber(language: string | undefined | null, value: number)
     return negative ? `-${grouped}` : grouped
 }
 
+export function formatGrowth(language: string | undefined | null, growth: number): string {
+    return `${growth > 0 ? "+" : ""}${formatNumber(language, growth)}%`
+}
+
 /**
  * Deterministic date formatting (SERVER + CLIENT produce identical output),
  * unlike `Date#toLocaleDateString(locale)` whose ICU data differs between Node

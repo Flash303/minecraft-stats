@@ -26,6 +26,8 @@
     "date": "日期",
     "time": "在",
     "currentPlayers": "当前玩家",
+    "growth30d": "最近 30 天的平均玩家数与之前 30 天相比",
+    "days30": "30 天",
     "version": "版本 {{version}}",
     "unknownVersion": "未知版本",
     "pointsCount": "显示了 {{count}} 个数据点",
@@ -186,6 +188,21 @@
     "interval30m": "30 分钟",
     "interval1h": "1 小时",
     "offlineMotdNotice": "该服务器当前离线，显示的是最后保存的状态",
+    "info": {
+      "version": "版本",
+      "reportedVersion": "服务器报告的版本",
+      "trackedSince": "开始追踪"
+    },
+    "growth": {
+      "title": "玩家数变化",
+      "comparedTo": "与之前 {{days}} 天相比",
+      "notEnoughData": "数据不足"
+    },
+    "peakHours": {
+      "title": "高峰时段",
+      "summary": "通常高峰：{{hours}}，约 {{players}} 名玩家",
+      "hint": "最近 28 天的每小时平均值，按您的时区显示"
+    },
     "sidebar": {
       "socials": "社交网络",
       "labyEmpty": "该服务器已在 LabyClient 上注册，但尚未填写信息。",

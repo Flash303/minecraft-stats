@@ -2,6 +2,7 @@ mod create_alert;
 mod create_server;
 mod delete_server;
 pub mod get_icon;
+pub mod get_peak_hours;
 pub mod get_server;
 mod list_alert;
 pub mod list_server;

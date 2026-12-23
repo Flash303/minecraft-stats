@@ -1,10 +1,31 @@
 import { describe, it, expect } from "vitest"
-import { canCompareFromDay, formatPeriod, orderDays, shiftWindowToDay } from "./period"
+import { canCompareFromDay, formatPeriod, orderDays, resolveWindow, shiftWindowToDay, CUSTOM_RANGE } from "./period"
 
 const sec = (...args: [number, number, number, number?, number?, number?]) =>
     Math.floor(new Date(...args).getTime() / 1000)
 
 const january = { from: sec(2026, 0, 1), to: sec(2026, 0, 4, 23, 59, 59) }
+
+describe("resolveWindow", () => {
+    const now = new Date(2026, 0, 10, 12).getTime()
+
+    it("ends a preset range now", () => {
+        expect(resolveWindow(3_600_000, undefined, now)).toEqual({
+            from: sec(2026, 0, 10, 11),
+            to: sec(2026, 0, 10, 12)
+        })
+    })
+
+    it("covers the last day of a custom range entirely", () => {
+        const range = { from: new Date(2026, 0, 1), to: new Date(2026, 0, 4) }
+        expect(resolveWindow(CUSTOM_RANGE, range, now)).toEqual(january)
+    })
+
+    it("waits for both ends of a custom range", () => {
+        expect(resolveWindow(CUSTOM_RANGE, undefined, now)).toBeNull()
+        expect(resolveWindow(CUSTOM_RANGE, { from: new Date(2026, 0, 1) }, now)).toBeNull()
+    })
+})
 
 describe("shiftWindowToDay", () => {
     it("moves a multi-day window to another month", () => {

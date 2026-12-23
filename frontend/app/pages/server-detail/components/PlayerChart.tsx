@@ -201,19 +201,23 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
         } as uPlot.Options
     }, [theme, tooltipPlugin, touchInteractPlugin, language, t, hasData, mainLabel, comparisonLabel])
 
+    const toolbar = (
+        // The header outgrows the controls on a shared line; once wrapped, the controls fill their own line.
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+            <div className="min-w-0 grow-[999]">{header}</div>
+            {hasData && (
+                <span className="text-xs text-muted-foreground italic whitespace-nowrap">
+                    {t("common.pointsCount", { count: String(data.length) })}
+                </span>
+            )}
+            {timeSelector && <div className="max-w-full grow">{timeSelector}</div>}
+        </div>
+    )
+
     if (!hasData) {
         return (
             <div className="w-full space-y-4">
-                <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4 items-start">
-                    <div className="w-full lg:w-auto overflow-hidden">{header}</div>
-                    <div className="flex flex-col xl:flex-row items-start xl:items-center gap-4 w-full lg:w-auto justify-between lg:justify-end">
-                        {timeSelector && (
-                            <div className="w-full sm:w-auto">
-                                {timeSelector}
-                            </div>
-                        )}
-                    </div>
-                </div>
+                {toolbar}
                 {notice}
                 <ChartFrame overlay={overlay} hasChart={false}>
                     <div className="flex min-h-[420px] items-center justify-center sm:min-h-[482px]">
@@ -249,20 +253,7 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
 
     return (
         <div className="w-full space-y-4">
-            <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4 items-start">
-                <div className="w-full lg:w-auto overflow-hidden">{header}</div>
-                <div className="flex flex-col xl:flex-row items-start xl:items-center gap-4 w-full lg:w-auto justify-between lg:justify-end">
-                    <span className="text-xs text-muted-foreground italic whitespace-nowrap">
-                        {t("common.pointsCount", { count: String(data.length) })}
-                    </span>
-                    {timeSelector && (
-                        <div className="w-full sm:w-auto">
-                            {timeSelector}
-                        </div>
-                    )}
-                </div>
-            </div>
-
+            {toolbar}
             {notice}
 
             <ChartFrame

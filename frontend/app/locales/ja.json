@@ -26,6 +26,8 @@
     "date": "日付",
     "time": "時間",
     "currentPlayers": "現在のプレイヤー",
+    "growth30d": "過去30日間の平均プレイヤー数(その前の30日間との比較)",
+    "days30": "30日",
     "version": "バージョン {{version}}",
     "unknownVersion": "不明なバージョン",
     "pointsCount": "{{count}}件のデータを表示",
@@ -186,6 +188,21 @@
     "interval30m": "30分",
     "interval1h": "1時間",
     "offlineMotdNotice": "このサーバーは現在オフラインのため、最後に保存されたステータスを表示しています",
+    "info": {
+      "version": "バージョン",
+      "reportedVersion": "サーバーが通知したバージョン",
+      "trackedSince": "追跡開始日"
+    },
+    "growth": {
+      "title": "プレイヤー数の推移",
+      "comparedTo": "その前の{{days}}日間との比較",
+      "notEnoughData": "データ不足"
+    },
+    "peakHours": {
+      "title": "ピーク時間帯",
+      "summary": "通常のピーク：{{hours}}、約{{players}}人",
+      "hint": "過去28日間の時間別平均(お使いのタイムゾーン)"
+    },
     "sidebar": {
       "socials": "ソーシャルネットワーク",
       "labyEmpty": "このサーバーはLabyClientに登録されていますが、情報はまだ入力されていません。",

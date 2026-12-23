@@ -101,18 +101,12 @@ export function MultiServerChart({ data, serverNames, timeRange, zoomResetId, on
 
     return (
         <div className="w-full space-y-4">
-            <div className="flex flex-col lg:flex-row justify-between lg:items-center gap-4 items-start">
-                <h2 className="flex items-center gap-2 text-lg font-semibold truncate w-full lg:w-auto">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+                <h2 className="flex grow-[999] items-center gap-2 text-lg font-semibold">
                     <BarChart3 className="text-primary h-5 w-5 shrink-0" />
-                    <span className="truncate">{t("serverDetail.playerHistory")}</span>
+                    {t("serverDetail.playerHistory")}
                 </h2>
-                <div className="flex flex-col xl:flex-row items-start xl:items-center gap-4 w-full lg:w-auto justify-between lg:justify-end">
-                    {timeSelector && (
-                        <div className="w-full sm:w-auto">
-                            {timeSelector}
-                        </div>
-                    )}
-                </div>
+                {timeSelector && <div className="max-w-full grow">{timeSelector}</div>}
             </div>
 
             <ChartFrame

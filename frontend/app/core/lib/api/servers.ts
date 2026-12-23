@@ -2,7 +2,7 @@ import { z } from "zod";
 import { PUBLIC_API_URL } from "@/core/lib/config";
 import { averageByInterval } from "@/core/lib/chartUtils";
 import { API_BASE, getHeaders } from "./client";
-import { ServerSchema, type Server, type ServerRecord } from "./schemas";
+import { HourlyAverageSchema, ServerSchema, type HourlyAverage, type Server, type ServerRecord } from "./schemas";
 import { decodeStatsBase64, parseRecordBinary } from "./records-binary";
 
 export function getServerIconUrl(serverId: number | string): string {
@@ -154,6 +154,15 @@ export async function fetchRecords(
         console.error(`Failed to fetch records for server ${serverId}:`, error)
         return []
     }
+}
+export async function fetchPeakHours(serverId: number, token?: string): Promise<HourlyAverage[]> {
+    const res = await fetch(`${API_BASE}/servers/${serverId}/peak-hours`, {
+        headers: getHeaders(token)
+    })
+    if (res.status === 429) throw new Error('RATE_LIMIT')
+    if (!res.ok) throw new Error(`Failed to fetch peak hours: ${res.status}`)
+    const json = await res.json()
+    return z.array(HourlyAverageSchema).parse(json.data)
 }
 export async function createServer(
     server: { name: string; ip: string; port: number; type: "java" | "bedrock"; categories: string[]; languages: string[] },

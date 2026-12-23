@@ -6,6 +6,29 @@ export interface TimeWindow {
     to: number
 }
 
+export interface DateRange {
+    from: Date | undefined
+    to?: Date | undefined
+}
+
+/** Selected range value meaning "use the custom range". */
+export const CUSTOM_RANGE = -1
+
+const LAST_SECOND_OF_DAY = 86_399
+
+/** Window covered by the selected range, or null while the custom range is incomplete. */
+export function resolveWindow(rangeMs: number, customRange: DateRange | undefined, nowMs: number): TimeWindow | null {
+    if (rangeMs === CUSTOM_RANGE) {
+        if (!customRange?.from || !customRange.to) return null
+        return {
+            from: Math.floor(customRange.from.getTime() / 1000),
+            to: Math.floor(customRange.to.getTime() / 1000) + LAST_SECOND_OF_DAY
+        }
+    }
+    const to = Math.floor(nowMs / 1000)
+    return { from: to - Math.floor(rangeMs / 1000), to }
+}
+
 /**
  * Moves a window so that it starts on `day`, keeping its local times of day.
  * Both bounds move by whole calendar days, so a DST change inside the target

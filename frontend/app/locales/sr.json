@@ -26,6 +26,8 @@
     "date": "Datum",
     "time": "u",
     "currentPlayers": "trenutnih igrača",
+    "growth30d": "Prosečan broj igrača u poslednjih 30 dana u odnosu na prethodnih 30",
+    "days30": "30 d",
     "version": "Verzija {{version}}",
     "unknownVersion": "Nepoznata verzija",
     "pointsCount": "Prikazano {{count}} tačaka podataka",
@@ -186,6 +188,21 @@
     "interval30m": "30 min",
     "interval1h": "1 sat",
     "offlineMotdNotice": "Server je trenutno offline, prikazan je poslednji sačuvani status",
+    "info": {
+      "version": "Verzija",
+      "reportedVersion": "Verzija koju prijavljuje server",
+      "trackedSince": "Praćen od"
+    },
+    "growth": {
+      "title": "Kretanje broja igrača",
+      "comparedTo": "u odnosu na prethodnih {{days}} dana",
+      "notEnoughData": "Nema dovoljno podataka"
+    },
+    "peakHours": {
+      "title": "Udarni sati",
+      "summary": "Uobičajen vrhunac: {{hours}}, oko {{players}} igrača",
+      "hint": "Prosek po satu za poslednjih 28 dana, u vašoj vremenskoj zoni"
+    },
     "sidebar": {
       "socials": "Društvene mreže",
       "labyEmpty": "Ovaj server je registrovan na LabyClientu, ali još nije popunio svoje podatke.",

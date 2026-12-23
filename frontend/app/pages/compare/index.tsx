@@ -110,7 +110,6 @@ export default function ServerComparison() {
                                         setCustomRange={setCustomRange}
                                         timeRanges={timeRanges}
                                         intervals={intervals}
-                                        containerClassName="w-full lg:w-auto"
                                         t={t}
                                     />
                                 }

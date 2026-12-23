@@ -29,6 +29,9 @@ export const SERVERS_STATS_FETCH_QUERY_KEY = ["servers-stats-fetch"] as const
  */
 export const COMPARISON_RECORDS_QUERY_KEY = ["comparison-records"] as const
 
+/** Average players per hour of the day. The full key is `[..., serverId]`. */
+export const PEAK_HOURS_QUERY_KEY = ["peak-hours"] as const
+
 /**
  * Ctrl+K search cache prefix.
  * The full key is `[..., refreshCounter]`; prefix invalidation (without

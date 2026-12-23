@@ -26,6 +26,8 @@
     "date": "Data",
     "time": "la",
     "currentPlayers": "jucători actuali",
+    "growth30d": "Media jucătorilor din ultimele 30 de zile față de cele 30 anterioare",
+    "days30": "30 z",
     "version": "Versiunea {{version}}",
     "unknownVersion": "Versiune necunoscută",
     "pointsCount": "{{count}} puncte de date afișate",
@@ -186,6 +188,21 @@
     "interval30m": "30 min",
     "interval1h": "1 oră",
     "offlineMotdNotice": "Serverul este momentan offline, se afișează ultima stare salvată",
+    "info": {
+      "version": "Versiune",
+      "reportedVersion": "Versiunea anunțată de server",
+      "trackedSince": "Urmărit din"
+    },
+    "growth": {
+      "title": "Evoluția jucătorilor",
+      "comparedTo": "față de perioada anterioară",
+      "notEnoughData": "Date insuficiente"
+    },
+    "peakHours": {
+      "title": "Ore de vârf",
+      "summary": "Vârf obișnuit: {{hours}}, aproximativ {{players}} jucători",
+      "hint": "Media pe oră din ultimele 28 de zile, în fusul tău orar"
+    },
     "sidebar": {
       "socials": "Rețele sociale",
       "labyEmpty": "Acest server este înregistrat pe LabyClient, dar nu și-a completat încă informațiile.",

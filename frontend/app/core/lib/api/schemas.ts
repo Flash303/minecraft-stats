@@ -16,6 +16,13 @@ export const ServerRecordSchema = z.object({
 });
 export type ServerRecord = z.infer<typeof ServerRecordSchema>;
 
+/** `hour` is in UTC, from 0 to 23. */
+export const HourlyAverageSchema = z.object({
+    hour: z.number(),
+    average_players: z.number(),
+});
+export type HourlyAverage = z.infer<typeof HourlyAverageSchema>;
+
 export const ServerCategorySchema = z.enum(SERVER_CATEGORIES);
 export type ServerCategory = z.infer<typeof ServerCategorySchema>;
 
@@ -37,6 +44,8 @@ export const ServerSchema = z.object({
     last_ping_time: z.number().nullish().catch(null),
     last_sample: z.string().nullish().catch(null),
     last_protocol_version: z.number().nullish().catch(null),
+    growth_7d: z.number().nullish().catch(null),
+    growth_30d: z.number().nullish().catch(null),
     user_id: z.string(),
     user: UserSchema.nullish().catch(null),
     type: z.enum(["java", "bedrock"]).nullish().catch(undefined),

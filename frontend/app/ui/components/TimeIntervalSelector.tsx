@@ -13,16 +13,8 @@ import { Calendar } from "@/ui/components/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/ui/components/popover"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { useMediaQuery } from "@/core/hooks/useMediaQuery"
-import { formatPeriod, orderDays } from "@/core/lib/period"
+import { CUSTOM_RANGE, formatPeriod, orderDays, type DateRange } from "@/core/lib/period"
 import { cn } from "@/core/lib/utils"
-
-export type DateRange = {
-    from: Date | undefined
-    to?: Date | undefined
-}
-
-/** `selectedRange` value meaning "use `customRange`". */
-const CUSTOM_RANGE = -1
 
 interface TimeIntervalSelectorProps {
     selectedRange: number
@@ -52,7 +44,7 @@ export function TimeIntervalSelector({
     t
 }: TimeIntervalSelectorProps) {
     return (
-        <div className={cn("flex flex-col md:flex-row items-stretch md:items-center gap-2", containerClassName)}>
+        <div className={cn("flex flex-wrap gap-2", containerClassName)}>
             <PeriodPicker
                 selectedRange={selectedRange}
                 setSelectedRange={setSelectedRange}
@@ -66,7 +58,7 @@ export function TimeIntervalSelector({
                 value={String(selectedInterval)}
                 onValueChange={(v: string) => setSelectedInterval(Number(v))}
             >
-                <SelectTrigger className={cn("h-9 w-full md:w-[100px] text-xs bg-background/95 backdrop-blur-sm", triggerClassName)}>
+                <SelectTrigger className={cn("h-9 w-auto min-w-[100px] grow text-xs bg-background/95 backdrop-blur-sm", triggerClassName)}>
                     <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -123,7 +115,7 @@ function PeriodPicker({
                 <Button
                     variant="outline"
                     className={cn(
-                        "h-9 w-full md:w-auto md:min-w-[160px] justify-between gap-2 px-3 text-xs font-normal bg-background/95 backdrop-blur-sm",
+                        "h-9 min-w-[160px] grow justify-between gap-2 px-3 text-xs font-normal bg-background/95 backdrop-blur-sm",
                         triggerClassName
                     )}
                 >
