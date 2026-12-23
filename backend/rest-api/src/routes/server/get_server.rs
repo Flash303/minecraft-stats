@@ -1,5 +1,6 @@
 use crate::error::AppError;
 use crate::response::ResponseFormat;
+use crate::routes::docs::responses::{RateLimited, ServerErrors};
 use crate::routes::server::router::{BiggerServerResponse, ServerListQueryParams, include_stats};
 use crate::services::clerk::clerk_service;
 use crate::services::clerk::model::ClerkClaims;
@@ -36,7 +37,19 @@ pub(super) async fn get_mine_server(
     Ok(ResponseFormat::success(servers, StatusCode::OK))
 }
 
-pub(super) async fn get_server(
+/// Get a server
+#[utoipa::path(
+    get,
+    path = "/servers/{id}",
+    tag = "Servers",
+    params(("id" = u32, Path, description = "Server id", example = 2)),
+    responses(
+        (status = 200, description = "Server found", body = ResponseFormat<BiggerServerResponse>),
+        ServerErrors,
+        RateLimited,
+    ),
+)]
+pub async fn get_server(
     State(state): State<AppState>,
     Extension(account): Extension<Option<ClerkClaims>>,
     id: Result<Path<u32>, PathRejection>,

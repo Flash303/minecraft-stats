@@ -627,5 +627,24 @@
     },
     "searchPlaceholder": "Search...",
     "noResults": "No results"
+  },
+  "mcp": {
+    "title": "Verbinden Sie Ihren KI-Assistenten",
+    "description": "Lassen Sie Claude, ChatGPT oder einen anderen MCP-kompatiblen Assistenten die Spielerzahlen von Minecraft-Servern für Sie abrufen. Kostenlos, nur lesend und ohne Konto.",
+    "serverUrl": "URL des MCP-Servers",
+    "clientsTitle": "Wählen Sie Ihren Assistenten",
+    "addTo": "Zu {{client}} hinzufügen",
+    "copyAndOpen": "URL kopieren und {{client}} öffnen",
+    "installHint": "Der Server ist bereits eingetragen, Sie müssen nur noch bestätigen.",
+    "chatgptHint": "Klicken Sie auf +, dann auf „Add custom MCP server“ und fügen Sie die URL ein. Nicht in jedem Tarif verfügbar.",
+    "geminiHint": "Wählen Sie bei den verbundenen Apps „Add a custom app“ und fügen Sie die URL ein. Nicht in jedem Land verfügbar.",
+    "terminalTitle": "Über das Terminal",
+    "examplesTitle": "Was Sie fragen können",
+    "example1": "Wie viele Spieler sind gerade auf Hypixel?",
+    "example2": "Vergleiche die Spielerspitzen von zwei Servern in den letzten 7 Tagen.",
+    "example3": "Welche französischsprachigen Skyblock-Server sind am beliebtesten?",
+    "apiTitle": "Entwickeln Sie eine Anwendung?",
+    "apiDescription": "Dieselben Daten sind über eine öffentliche REST-API verfügbar.",
+    "apiButton": "API-Dokumentation lesen"
   }
 }

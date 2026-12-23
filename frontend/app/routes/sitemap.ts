@@ -40,7 +40,7 @@ export async function loader({ request }: Route.LoaderArgs) {
   </url>`).join('');
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${localizedEntries("/", "hourly", "1.0")}${localizedEntries("/compare", "daily", "0.9")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${localizedEntries("/", "hourly", "1.0")}${localizedEntries("/compare", "daily", "0.9")}${localizedEntries("/mcp", "monthly", "0.6")}
   <url>
     <loc>${APP_URL}/terms</loc>
     <changefreq>yearly</changefreq>

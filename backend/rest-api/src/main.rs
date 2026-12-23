@@ -155,6 +155,7 @@ async fn main() {
         .nest("/notifications", routes::notification::router())
         .nest("/mojang", routes::mojang::router::router())
         .nest("/mcp", routes::mcp::router::router(state.clone()))
+        .merge(routes::docs::router::router())
         .nest("/admin", admin::routes::router(state.clone()))
         .layer(from_fn(stats_middleware))
         .route_layer(from_fn_with_state(state.clone(), auth_middleware))

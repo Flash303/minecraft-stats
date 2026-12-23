@@ -627,5 +627,24 @@
     },
     "searchPlaceholder": "Search...",
     "noResults": "No results"
+  },
+  "mcp": {
+    "title": "Koppel je AI-assistent",
+    "description": "Laat Claude, ChatGPT of een andere MCP-compatibele assistent de spelersaantallen van Minecraft-servers voor je opzoeken. Gratis, alleen-lezen en zonder account.",
+    "serverUrl": "URL van de MCP-server",
+    "clientsTitle": "Kies je assistent",
+    "addTo": "Toevoegen aan {{client}}",
+    "copyAndOpen": "URL kopiëren en {{client}} openen",
+    "installHint": "De server is al ingevuld, je hoeft alleen nog te bevestigen.",
+    "chatgptHint": "Klik op +, kies “Add custom MCP server” en plak de URL. Niet beschikbaar bij elk abonnement.",
+    "geminiHint": "Kies bij de verbonden apps “Add a custom app” en plak de URL. Niet beschikbaar in elk land.",
+    "terminalTitle": "Vanuit de terminal",
+    "examplesTitle": "Wat je kunt vragen",
+    "example1": "Hoeveel spelers zijn er nu op Hypixel?",
+    "example2": "Vergelijk de spelerspieken van twee servers in de afgelopen 7 dagen.",
+    "example3": "Welke Franstalige Skyblock-servers zijn het populairst?",
+    "apiTitle": "Bouw je een app?",
+    "apiDescription": "Dezelfde gegevens zijn beschikbaar via een openbare REST API.",
+    "apiButton": "Lees de API-documentatie"
   }
 }

@@ -627,5 +627,24 @@
     },
     "searchPlaceholder": "Search...",
     "noResults": "No results"
+  },
+  "mcp": {
+    "title": "Connect your AI assistant",
+    "description": "Let Claude, ChatGPT or any MCP-compatible assistant look up Minecraft server player counts for you. Free, read-only and without an account.",
+    "serverUrl": "MCP server URL",
+    "clientsTitle": "Choose your assistant",
+    "addTo": "Add to {{client}}",
+    "copyAndOpen": "Copy URL and open {{client}}",
+    "installHint": "The server is already filled in, you only have to confirm.",
+    "chatgptHint": "Click +, then “Add custom MCP server” and paste the URL. Not available on every plan.",
+    "geminiHint": "In the connected apps, choose “Add a custom app” and paste the URL. Not available in every country.",
+    "terminalTitle": "From the terminal",
+    "examplesTitle": "What you can ask",
+    "example1": "How many players are on Hypixel right now?",
+    "example2": "Compare the player peaks of two servers over the last 7 days.",
+    "example3": "Which French-speaking Skyblock servers are the most popular?",
+    "apiTitle": "Building an app?",
+    "apiDescription": "The same data is available through a public REST API.",
+    "apiButton": "Read the API docs"
   }
 }

@@ -627,5 +627,24 @@
     },
     "searchPlaceholder": "Etsi...",
     "noResults": "Ei tuloksia"
+  },
+  "mcp": {
+    "title": "Yhdistä tekoälyavustajasi",
+    "description": "Anna Clauden, ChatGPT:n tai minkä tahansa MCP-yhteensopivan avustajan tarkistaa Minecraft-palvelinten pelaajamäärät puolestasi. Ilmainen, vain luku -tilassa ja ilman tiliä.",
+    "serverUrl": "MCP-palvelimen URL",
+    "clientsTitle": "Valitse avustajasi",
+    "addTo": "Lisää: {{client}}",
+    "copyAndOpen": "Kopioi URL ja avaa {{client}}",
+    "installHint": "Palvelimen tiedot on jo täytetty, sinun tarvitsee vain vahvistaa.",
+    "chatgptHint": "Napsauta +, valitse ”Add custom MCP server” ja liitä URL. Ei saatavilla kaikissa tilauksissa.",
+    "geminiHint": "Valitse yhdistetyissä sovelluksissa ”Add a custom app” ja liitä URL. Ei saatavilla kaikissa maissa.",
+    "terminalTitle": "Päätteestä",
+    "examplesTitle": "Mitä voit kysyä",
+    "example1": "Kuinka monta pelaajaa Hypixelissä on juuri nyt?",
+    "example2": "Vertaa kahden palvelimen pelaajahuippuja viimeisten 7 päivän ajalta.",
+    "example3": "Mitkä ranskankieliset Skyblock-palvelimet ovat suosituimpia?",
+    "apiTitle": "Kehitätkö sovellusta?",
+    "apiDescription": "Samat tiedot ovat saatavilla julkisen REST-rajapinnan kautta.",
+    "apiButton": "Lue API-dokumentaatio"
   }
 }

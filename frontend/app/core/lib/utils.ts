@@ -39,11 +39,6 @@ export function getServerIp(ip: string, port: number, type?: string | null) {
     return { displayIp, fullIp };
 }
 
-export function copyServerIp(ip: string, port: number, type?: string | null): Promise<void> {
-    const { displayIp } = getServerIp(ip, port, type);
-    return navigator.clipboard.writeText(displayIp);
-}
-
 /**
  * Formats a number (player counters, stats) DETERMINISTICALLY.
  *
