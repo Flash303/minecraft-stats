@@ -627,5 +627,24 @@
     },
     "searchPlaceholder": "Caută...",
     "noResults": "Niciun rezultat"
+  },
+  "mcp": {
+    "title": "Conectează-ți asistentul AI",
+    "description": "Lasă Claude, ChatGPT sau orice asistent compatibil MCP să verifice pentru tine numărul de jucători de pe serverele Minecraft. Gratuit, doar pentru citire și fără cont.",
+    "serverUrl": "URL-ul serverului MCP",
+    "clientsTitle": "Alege asistentul",
+    "addTo": "Adaugă în {{client}}",
+    "copyAndOpen": "Copiază URL-ul și deschide {{client}}",
+    "installHint": "Serverul este deja completat, trebuie doar să confirmi.",
+    "chatgptHint": "Apasă pe +, apoi pe „Add custom MCP server” și lipește URL-ul. Nu este disponibil în toate abonamentele.",
+    "geminiHint": "În aplicațiile conectate, alege „Add a custom app” și lipește URL-ul. Nu este disponibil în toate țările.",
+    "terminalTitle": "Din terminal",
+    "examplesTitle": "Ce poți întreba",
+    "example1": "Câți jucători sunt acum pe Hypixel?",
+    "example2": "Compară vârfurile de jucători ale două servere din ultimele 7 zile.",
+    "example3": "Care sunt cele mai populare servere Skyblock în franceză?",
+    "apiTitle": "Dezvolți o aplicație?",
+    "apiDescription": "Aceleași date sunt disponibile printr-un API REST public.",
+    "apiButton": "Citește documentația API"
   }
 }

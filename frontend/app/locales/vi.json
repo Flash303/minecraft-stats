@@ -627,5 +627,24 @@
     },
     "searchPlaceholder": "Tìm...",
     "noResults": "Không có kết quả"
+  },
+  "mcp": {
+    "title": "Kết nối trợ lý AI của bạn",
+    "description": "Để Claude, ChatGPT hoặc bất kỳ trợ lý nào tương thích MCP tra cứu số người chơi trên các máy chủ Minecraft giúp bạn. Miễn phí, chỉ đọc và không cần tài khoản.",
+    "serverUrl": "URL máy chủ MCP",
+    "clientsTitle": "Chọn trợ lý của bạn",
+    "addTo": "Thêm vào {{client}}",
+    "copyAndOpen": "Sao chép URL và mở {{client}}",
+    "installHint": "Thông tin máy chủ đã được điền sẵn, bạn chỉ cần xác nhận.",
+    "chatgptHint": "Nhấp vào +, chọn “Add custom MCP server” rồi dán URL. Không khả dụng với mọi gói.",
+    "geminiHint": "Trong mục ứng dụng đã kết nối, chọn “Add a custom app” rồi dán URL. Không khả dụng ở mọi quốc gia.",
+    "terminalTitle": "Từ terminal",
+    "examplesTitle": "Bạn có thể hỏi gì",
+    "example1": "Hiện có bao nhiêu người chơi trên Hypixel?",
+    "example2": "So sánh số người chơi cao điểm của hai máy chủ trong 7 ngày qua.",
+    "example3": "Những máy chủ Skyblock tiếng Pháp nào phổ biến nhất?",
+    "apiTitle": "Bạn đang xây dựng ứng dụng?",
+    "apiDescription": "Dữ liệu tương tự có sẵn qua REST API công khai.",
+    "apiButton": "Đọc tài liệu API"
   }
 }

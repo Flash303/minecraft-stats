@@ -627,5 +627,24 @@
     },
     "searchPlaceholder": "...חפש",
     "noResults": "אין תוצאות"
+  },
+  "mcp": {
+    "title": "חברו את עוזר ה-AI שלכם",
+    "description": "תנו ל-Claude, ל-ChatGPT או לכל עוזר תואם MCP לבדוק עבורכם את מספר השחקנים בשרתי מיינקראפט. בחינם, לקריאה בלבד וללא חשבון.",
+    "serverUrl": "כתובת שרת ה-MCP",
+    "clientsTitle": "בחרו את העוזר שלכם",
+    "addTo": "הוספה ל-{{client}}",
+    "copyAndOpen": "העתקת הכתובת ופתיחת {{client}}",
+    "installHint": "פרטי השרת כבר מולאו, נותר רק לאשר.",
+    "chatgptHint": "לחצו על +, בחרו \"Add custom MCP server\" והדביקו את הכתובת. לא זמין בכל המנויים.",
+    "geminiHint": "באפליקציות המקושרות, בחרו \"Add a custom app\" והדביקו את הכתובת. לא זמין בכל המדינות.",
+    "terminalTitle": "מהטרמינל",
+    "examplesTitle": "מה אפשר לשאול",
+    "example1": "כמה שחקנים יש עכשיו ב-Hypixel?",
+    "example2": "השווה את שיאי השחקנים של שני שרתים ב-7 הימים האחרונים.",
+    "example3": "מהם שרתי ה-Skyblock הפופולריים ביותר בצרפתית?",
+    "apiTitle": "מפתחים אפליקציה?",
+    "apiDescription": "אותם נתונים זמינים דרך REST API ציבורי.",
+    "apiButton": "לתיעוד ה-API"
   }
 }
