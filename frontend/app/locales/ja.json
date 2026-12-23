@@ -26,7 +26,8 @@
     "date": "日付",
     "time": "時間",
     "currentPlayers": "現在のプレイヤー",
-    "growth7d": "過去7日間の平均プレイヤー数(その前の7日間との比較)",
+    "growth30d": "過去30日間の平均プレイヤー数(その前の30日間との比較)",
+    "days30": "30日",
     "version": "バージョン {{version}}",
     "unknownVersion": "不明なバージョン",
     "pointsCount": "{{count}}件のデータを表示",
@@ -187,6 +188,11 @@
     "interval30m": "30分",
     "interval1h": "1時間",
     "offlineMotdNotice": "このサーバーは現在オフラインのため、最後に保存されたステータスを表示しています",
+    "growth": {
+      "title": "プレイヤー数の推移",
+      "comparedTo": "その前の{{days}}日間との比較",
+      "notEnoughData": "データ不足"
+    },
     "peakHours": {
       "title": "ピーク時間帯",
       "summary": "通常のピーク：{{hours}}、約{{players}}人",

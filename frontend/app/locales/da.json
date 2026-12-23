@@ -26,7 +26,8 @@
     "date": "Dato",
     "time": "kl.",
     "currentPlayers": "spillere lige nu",
-    "growth7d": "Gennemsnitligt antal spillere de seneste 7 dage sammenlignet med de 7 foregående",
+    "growth30d": "Gennemsnitligt antal spillere de seneste 30 dage sammenlignet med de 30 foregående",
+    "days30": "30 d",
     "version": "Version {{version}}",
     "unknownVersion": "Ukendt version",
     "pointsCount": "{{count}} datapunkter vist",
@@ -187,6 +188,11 @@
     "interval30m": "30 min",
     "interval1h": "1 time",
     "offlineMotdNotice": "Serveren er i øjeblikket offline, viser den sidst gemte status",
+    "growth": {
+      "title": "Spillerudvikling",
+      "comparedTo": "sammenlignet med de foregående {{days}} dage",
+      "notEnoughData": "Ikke nok data"
+    },
     "peakHours": {
       "title": "Spidsbelastning",
       "summary": "Typisk højdepunkt: {{hours}}, omkring {{players}} spillere",

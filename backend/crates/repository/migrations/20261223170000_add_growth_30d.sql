@@ -1,0 +1,1 @@
+ALTER TABLE servers ADD COLUMN growth_30d INTEGER;

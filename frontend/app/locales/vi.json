@@ -26,7 +26,8 @@
     "date": "Ngày",
     "time": "lúc",
     "currentPlayers": "người chơi hiện tại",
-    "growth7d": "Số người chơi trung bình 7 ngày qua so với 7 ngày trước đó",
+    "growth30d": "Số người chơi trung bình 30 ngày qua so với 30 ngày trước đó",
+    "days30": "30 ngày",
     "version": "Phiên bản {{version}}",
     "unknownVersion": "Không rõ phiên bản",
     "pointsCount": "Hiển thị {{count}} điểm dữ liệu",
@@ -187,6 +188,11 @@
     "interval30m": "30 phút",
     "interval1h": "1 giờ",
     "offlineMotdNotice": "Máy chủ hiện đang ngoại tuyến, hiển thị trạng thái đã lưu gần nhất",
+    "growth": {
+      "title": "Biến động người chơi",
+      "comparedTo": "so với {{days}} ngày trước đó",
+      "notEnoughData": "Chưa đủ dữ liệu"
+    },
     "peakHours": {
       "title": "Giờ cao điểm",
       "summary": "Cao điểm thường lệ: {{hours}}, khoảng {{players}} người chơi",

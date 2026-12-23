@@ -26,7 +26,8 @@
     "date": "Date",
     "time": "at",
     "currentPlayers": "current players",
-    "growth7d": "Average players over the last 7 days compared to the previous 7",
+    "growth30d": "Average players over the last 30 days compared to the previous 30",
+    "days30": "30d",
     "version": "Version {{version}}",
     "unknownVersion": "Unknown version",
     "pointsCount": "{{count}} data points displayed",
@@ -187,6 +188,11 @@
     "interval30m": "30 min",
     "interval1h": "1 hour",
     "offlineMotdNotice": "This server is currently offline, showing the last saved status",
+    "growth": {
+      "title": "Player growth",
+      "comparedTo": "compared to the previous {{days}} days",
+      "notEnoughData": "Not enough data"
+    },
     "peakHours": {
       "title": "Peak hours",
       "summary": "Usual peak: {{hours}}, around {{players}} players",

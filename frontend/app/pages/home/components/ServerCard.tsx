@@ -168,7 +168,7 @@ export function ServerCard({ server, to }: ServerCardProps) {
                             {t("common.players")}
                         </span>
                     )}
-                    <GrowthBadge growth={server.growth_7d} className="mt-1" />
+                    <GrowthBadge growth={server.growth_30d} className="mt-1" />
                 </div>
             </div>
 

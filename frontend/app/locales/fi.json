@@ -26,7 +26,8 @@
     "date": "Päivämäärä",
     "time": "klo",
     "currentPlayers": "pelaajaa juuri nyt",
-    "growth7d": "Viimeisten 7 päivän pelaajakeskiarvo verrattuna edellisiin 7 päivään",
+    "growth30d": "Viimeisten 30 päivän pelaajakeskiarvo verrattuna edellisiin 30 päivään",
+    "days30": "30 pv",
     "version": "Versio {{version}}",
     "unknownVersion": "Tuntematon versio",
     "pointsCount": "{{count}} datapistettä näytetään",
@@ -187,6 +188,11 @@
     "interval30m": "30 min",
     "interval1h": "1 tunti",
     "offlineMotdNotice": "Palvelin on parhaillaan offline, näytetään viimeisin tallennettu tila",
+    "growth": {
+      "title": "Pelaajamäärän kehitys",
+      "comparedTo": "verrattuna edellisiin {{days}} päivään",
+      "notEnoughData": "Ei tarpeeksi tietoja"
+    },
     "peakHours": {
       "title": "Ruuhka-ajat",
       "summary": "Tavallinen huippu: {{hours}}, noin {{players}} pelaajaa",

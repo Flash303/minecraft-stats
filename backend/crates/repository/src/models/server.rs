@@ -37,6 +37,7 @@ pub struct Server {
     pub last_protocol_version: Option<i64>,
 
     pub growth_7d: Option<i32>,
+    pub growth_30d: Option<i32>,
 
     #[serde(skip_serializing)]
     pub favicon_hash: Option<String>,
@@ -79,6 +80,7 @@ pub struct ServerRow {
     last_protocol_version: Option<i64>,
 
     growth_7d: Option<i32>,
+    growth_30d: Option<i32>,
 
     favicon_hash: Option<String>,
     motd_hash: Option<String>,
@@ -116,6 +118,7 @@ impl From<ServerRow> for Server {
             last_protocol_version: row.last_protocol_version,
 
             growth_7d: row.growth_7d,
+            growth_30d: row.growth_30d,
 
             favicon_hash: row.favicon_hash,
             motd_hash: row.motd_hash,

@@ -26,7 +26,8 @@
     "date": "Datum",
     "time": "u",
     "currentPlayers": "trenutnih igrača",
-    "growth7d": "Prosečan broj igrača u poslednjih 7 dana u odnosu na prethodnih 7",
+    "growth30d": "Prosečan broj igrača u poslednjih 30 dana u odnosu na prethodnih 30",
+    "days30": "30 d",
     "version": "Verzija {{version}}",
     "unknownVersion": "Nepoznata verzija",
     "pointsCount": "Prikazano {{count}} tačaka podataka",
@@ -187,6 +188,11 @@
     "interval30m": "30 min",
     "interval1h": "1 sat",
     "offlineMotdNotice": "Server je trenutno offline, prikazan je poslednji sačuvani status",
+    "growth": {
+      "title": "Kretanje broja igrača",
+      "comparedTo": "u odnosu na prethodnih {{days}} dana",
+      "notEnoughData": "Nema dovoljno podataka"
+    },
     "peakHours": {
       "title": "Udarni sati",
       "summary": "Uobičajen vrhunac: {{hours}}, oko {{players}} igrača",
