@@ -627,5 +627,24 @@
     },
     "searchPlaceholder": "Hledat...",
     "noResults": "Žádné výsledky"
+  },
+  "mcp": {
+    "title": "Připojte svého AI asistenta",
+    "description": "Nechte Claude, ChatGPT nebo jiného asistenta kompatibilního s MCP zjišťovat počty hráčů na Minecraft serverech za vás. Zdarma, pouze pro čtení a bez účtu.",
+    "serverUrl": "URL MCP serveru",
+    "clientsTitle": "Vyberte svého asistenta",
+    "addTo": "Přidat do {{client}}",
+    "copyAndOpen": "Zkopírovat URL a otevřít {{client}}",
+    "installHint": "Server je již vyplněný, stačí jen potvrdit.",
+    "chatgptHint": "Klikněte na +, poté na „Add custom MCP server“ a vložte URL. Není dostupné ve všech tarifech.",
+    "geminiHint": "V propojených aplikacích zvolte „Add a custom app“ a vložte URL. Není dostupné ve všech zemích.",
+    "terminalTitle": "Z terminálu",
+    "examplesTitle": "Na co se můžete zeptat",
+    "example1": "Kolik hráčů je právě teď na Hypixelu?",
+    "example2": "Porovnej špičky hráčů dvou serverů za posledních 7 dní.",
+    "example3": "Které francouzsky mluvící Skyblock servery jsou nejoblíbenější?",
+    "apiTitle": "Vyvíjíte aplikaci?",
+    "apiDescription": "Stejná data jsou dostupná přes veřejné REST API.",
+    "apiButton": "Přečíst dokumentaci API"
   }
 }

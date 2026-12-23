@@ -627,5 +627,24 @@
     },
     "searchPlaceholder": "Search...",
     "noResults": "No results"
+  },
+  "mcp": {
+    "title": "AIアシスタントを接続",
+    "description": "Claude、ChatGPT、またはMCP対応のアシスタントが、Minecraftサーバーのプレイヤー数を代わりに調べます。無料、読み取り専用、アカウント不要です。",
+    "serverUrl": "MCPサーバーのURL",
+    "clientsTitle": "アシスタントを選択",
+    "addTo": "{{client}}に追加",
+    "copyAndOpen": "URLをコピーして{{client}}を開く",
+    "installHint": "サーバー情報は入力済みです。確認するだけで完了します。",
+    "chatgptHint": "「+」をクリックし、「Add custom MCP server」を選んでURLを貼り付けます。一部のプランでは利用できません。",
+    "geminiHint": "接続済みアプリで「Add a custom app」を選び、URLを貼り付けます。一部の国では利用できません。",
+    "terminalTitle": "ターミナルから",
+    "examplesTitle": "質問できること",
+    "example1": "今、Hypixelには何人のプレイヤーがいますか？",
+    "example2": "過去7日間の2つのサーバーのピークプレイヤー数を比較してください。",
+    "example3": "最も人気のあるフランス語のSkyblockサーバーはどれですか？",
+    "apiTitle": "アプリを開発していますか？",
+    "apiDescription": "同じデータを公開REST APIから利用できます。",
+    "apiButton": "APIドキュメントを読む"
   }
 }

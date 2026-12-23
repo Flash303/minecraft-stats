@@ -5,6 +5,7 @@ export default [
     index("pages/home/index.tsx"),
     route("server/:id", "pages/server-detail/index.tsx"),
     route("compare", "pages/compare/index.tsx"),
+    route("mcp", "pages/mcp/index.tsx"),
     route("account/*", "pages/account/index.tsx"),
     route("terms", "pages/Terms.tsx"),
     route("privacy", "pages/Privacy.tsx"),

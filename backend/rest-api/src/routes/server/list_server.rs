@@ -1,5 +1,6 @@
 use crate::error::AppError;
 use crate::response::ResponseFormat;
+use crate::routes::docs::responses::RateLimited;
 use crate::routes::server::router::{BiggerServerResponse, ServerListQueryParams, include_stats};
 use crate::services::clerk::clerk_service::get_clerk_user_with_cache;
 use crate::services::clerk::model::{ClerkClaims, ClerkUser};
@@ -10,7 +11,19 @@ use axum::http::StatusCode;
 use futures::{StreamExt, stream};
 use std::sync::Arc;
 
-pub(super) async fn list_all_servers(
+/// List the tracked servers
+#[utoipa::path(
+    get,
+    path = "/servers",
+    tag = "Servers",
+    params(ServerListQueryParams),
+    responses(
+        (status = 200, description = "Tracked servers", body = ResponseFormat<Vec<BiggerServerResponse>>),
+        (status = 400, description = "Invalid parameter"),
+        RateLimited,
+    ),
+)]
+pub async fn list_all_servers(
     State(state): State<AppState>,
     Query(query): Query<ServerListQueryParams>,
     Extension(user): Extension<Option<ClerkClaims>>,

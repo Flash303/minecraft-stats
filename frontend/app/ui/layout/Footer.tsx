@@ -3,6 +3,7 @@ import { useLanguage } from "@/core/contexts/LanguageContext"
 import { Heart } from "lucide-react"
 import logo from "@/assets/logo.webp"
 import { useAuth } from "@clerk/react"
+import { API_DOCS_URL } from "@/core/lib/mcp"
 import { PageContainer } from "./PageContainer"
 
 export function Footer() {
@@ -42,6 +43,17 @@ export function Footer() {
                             {t("common.myServers")}
                         </Link>
                     )}
+                    <Link to="/mcp" className="transition-colors hover:text-primary">
+                        MCP
+                    </Link>
+                    <a
+                        href={API_DOCS_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-colors hover:text-primary"
+                    >
+                        API
+                    </a>
                     <Link to="/terms" className="transition-colors hover:text-primary">
                         {t("footer.terms")}
                     </Link>

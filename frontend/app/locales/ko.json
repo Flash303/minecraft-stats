@@ -627,5 +627,24 @@
     },
     "searchPlaceholder": "Search...",
     "noResults": "No results"
+  },
+  "mcp": {
+    "title": "AI 어시스턴트 연결",
+    "description": "Claude, ChatGPT 또는 MCP 호환 어시스턴트가 마인크래프트 서버의 플레이어 수를 대신 조회해 줍니다. 무료이며 읽기 전용이고 계정이 필요 없습니다.",
+    "serverUrl": "MCP 서버 URL",
+    "clientsTitle": "어시스턴트 선택",
+    "addTo": "{{client}}에 추가",
+    "copyAndOpen": "URL 복사 후 {{client}} 열기",
+    "installHint": "서버 정보가 이미 입력되어 있어 확인만 하면 됩니다.",
+    "chatgptHint": "+를 클릭하고 “Add custom MCP server”를 선택한 다음 URL을 붙여넣으세요. 일부 요금제에서는 사용할 수 없습니다.",
+    "geminiHint": "연결된 앱에서 “Add a custom app”을 선택하고 URL을 붙여넣으세요. 일부 국가에서는 사용할 수 없습니다.",
+    "terminalTitle": "터미널에서",
+    "examplesTitle": "질문 예시",
+    "example1": "지금 Hypixel에 플레이어가 몇 명 있나요?",
+    "example2": "최근 7일간 두 서버의 최고 플레이어 수를 비교해 줘.",
+    "example3": "가장 인기 있는 프랑스어 Skyblock 서버는 무엇인가요?",
+    "apiTitle": "앱을 개발 중이신가요?",
+    "apiDescription": "같은 데이터를 공개 REST API로 이용할 수 있습니다.",
+    "apiButton": "API 문서 읽기"
   }
 }

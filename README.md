@@ -54,11 +54,15 @@ To keep the codebase maintainable and clear, the project is split into multiple 
 
 > ⚡ **Network Optimization:** To deliver extensive historical data to the frontend while minimizing bandwidth impact, the API does not use standard text formats (like JSON) for stats. Instead, all statistical data is **encoded and transmitted in binary**, ensuring ultra-fast and lightweight transfers for the client.
 
+### API documentation
+
+The public endpoints are documented on [`/docs`](https://api.mc-stats.fr/docs), from the [OpenAPI](https://www.openapis.org/) document served on `/openapi.json`. It is generated from the code with [utoipa](https://github.com/juhaku/utoipa): annotate a handler with `#[utoipa::path]` and list it in `routes/docs/openapi.rs` to document it.
+
 ### MCP server
 
 The `rest-api` also exposes a read-only [MCP](https://modelcontextprotocol.io/) server on `/mcp`, so that AI assistants can query the player statistics. It is public and requires no authentication.
 
-🔗 **MCP URL:** `https://api.mc-stats.fr/mcp`
+🔗 **MCP URL:** `https://api.mc-stats.fr/mcp` (setup guide: [mc-stats.fr/mcp](https://mc-stats.fr/mcp))
 
 | Tool | Description |
 | :--- | :--- |

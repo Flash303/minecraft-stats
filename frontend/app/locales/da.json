@@ -627,5 +627,24 @@
     },
     "searchPlaceholder": "Søg...",
     "noResults": "Ingen resultater"
+  },
+  "mcp": {
+    "title": "Forbind din AI-assistent",
+    "description": "Lad Claude, ChatGPT eller en anden MCP-kompatibel assistent slå spillertal på Minecraft-servere op for dig. Gratis, skrivebeskyttet og uden konto.",
+    "serverUrl": "URL til MCP-serveren",
+    "clientsTitle": "Vælg din assistent",
+    "addTo": "Føj til {{client}}",
+    "copyAndOpen": "Kopiér URL, og åbn {{client}}",
+    "installHint": "Serveren er allerede udfyldt, du skal blot bekræfte.",
+    "chatgptHint": "Klik på +, vælg “Add custom MCP server”, og indsæt URL'en. Ikke tilgængeligt i alle abonnementer.",
+    "geminiHint": "Vælg “Add a custom app” under forbundne apps, og indsæt URL'en. Ikke tilgængeligt i alle lande.",
+    "terminalTitle": "Fra terminalen",
+    "examplesTitle": "Hvad du kan spørge om",
+    "example1": "Hvor mange spillere er der på Hypixel lige nu?",
+    "example2": "Sammenlign spillertoppene på to servere over de seneste 7 dage.",
+    "example3": "Hvilke fransksprogede Skyblock-servere er mest populære?",
+    "apiTitle": "Bygger du en app?",
+    "apiDescription": "De samme data er tilgængelige via et offentligt REST API.",
+    "apiButton": "Læs API-dokumentationen"
   }
 }

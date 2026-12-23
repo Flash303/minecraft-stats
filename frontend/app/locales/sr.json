@@ -627,5 +627,24 @@
     },
     "searchPlaceholder": "Pretraži...",
     "noResults": "Nema rezultata"
+  },
+  "mcp": {
+    "title": "Poveži svog AI asistenta",
+    "description": "Neka Claude, ChatGPT ili bilo koji asistent kompatibilan sa MCP-om proverava broj igrača na Minecraft serverima umesto tebe. Besplatno, samo za čitanje i bez naloga.",
+    "serverUrl": "URL MCP servera",
+    "clientsTitle": "Izaberi svog asistenta",
+    "addTo": "Dodaj u {{client}}",
+    "copyAndOpen": "Kopiraj URL i otvori {{client}}",
+    "installHint": "Server je već popunjen, potrebno je samo da potvrdiš.",
+    "chatgptHint": "Klikni na +, zatim na „Add custom MCP server“ i nalepi URL. Nije dostupno u svim paketima.",
+    "geminiHint": "U povezanim aplikacijama izaberi „Add a custom app“ i nalepi URL. Nije dostupno u svim zemljama.",
+    "terminalTitle": "Iz terminala",
+    "examplesTitle": "Šta možeš da pitaš",
+    "example1": "Koliko igrača je trenutno na Hypixelu?",
+    "example2": "Uporedi najveći broj igrača na dva servera u poslednjih 7 dana.",
+    "example3": "Koji su najpopularniji Skyblock serveri na francuskom?",
+    "apiTitle": "Praviš aplikaciju?",
+    "apiDescription": "Isti podaci su dostupni preko javnog REST API-ja.",
+    "apiButton": "Pročitaj API dokumentaciju"
   }
 }

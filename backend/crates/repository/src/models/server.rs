@@ -3,8 +3,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sqlx::FromRow;
 use time::OffsetDateTime;
+use utoipa::ToSchema;
 
-#[derive(Serialize, Deserialize, Debug)]
+#[derive(Serialize, Deserialize, ToSchema, Debug)]
 pub struct Server {
     pub id: u32,
     pub name: String,
@@ -19,6 +20,7 @@ pub struct Server {
     pub hidden: bool,
 
     #[serde(with = "time::serde::timestamp")]
+    #[schema(value_type = i64)]
     pub registered_date: OffsetDateTime,
 
     pub forced_favicon: bool,
@@ -119,7 +121,7 @@ impl From<ServerRow> for Server {
     }
 }
 
-#[derive(Serialize, Deserialize, JsonSchema, Eq, PartialEq, Debug, Clone, sqlx::Type)]
+#[derive(Serialize, Deserialize, JsonSchema, ToSchema, Eq, PartialEq, Debug, Clone, sqlx::Type)]
 #[sqlx(type_name = "text")]
 #[sqlx(rename_all = "lowercase")]
 #[serde(rename_all = "lowercase")]
@@ -128,7 +130,7 @@ pub enum ServerStatus {
     Offline,
 }
 
-#[derive(Serialize, Deserialize, JsonSchema, Debug, Clone, sqlx::Type)]
+#[derive(Serialize, Deserialize, JsonSchema, ToSchema, Debug, Clone, sqlx::Type)]
 #[sqlx(type_name = "varchar")]
 #[sqlx(rename_all = "lowercase")]
 #[serde(rename_all = "lowercase")]
@@ -137,7 +139,9 @@ pub enum ServerType {
     Bedrock,
 }
 
-#[derive(Serialize, Deserialize, JsonSchema, Debug, Clone, PartialEq, Eq, Hash, sqlx::Type)]
+#[derive(
+    Serialize, Deserialize, JsonSchema, ToSchema, Debug, Clone, PartialEq, Eq, Hash, sqlx::Type,
+)]
 #[sqlx(type_name = "server_category")]
 #[sqlx(rename_all = "lowercase")]
 #[serde(rename_all = "lowercase")]
@@ -164,7 +168,9 @@ pub enum ServerCategory {
     Gens,
 }
 
-#[derive(Serialize, Deserialize, JsonSchema, Debug, Clone, PartialEq, Eq, Hash, sqlx::Type)]
+#[derive(
+    Serialize, Deserialize, JsonSchema, ToSchema, Debug, Clone, PartialEq, Eq, Hash, sqlx::Type,
+)]
 #[sqlx(type_name = "server_language")]
 #[sqlx(rename_all = "lowercase")]
 #[serde(rename_all = "lowercase")]
