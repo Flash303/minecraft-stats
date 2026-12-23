@@ -1,4 +1,5 @@
 use crate::error::AppError;
+use crate::routes::docs::responses::{ErrorBody, RateLimited};
 use crate::state::AppState;
 use axum::extract::{Path, State};
 use axum::http::header::{CACHE_CONTROL, CONTENT_TYPE};
@@ -9,7 +10,25 @@ use base64::prelude::BASE64_STANDARD;
 const DEFAULT_ICON: &[u8] = include_bytes!("../../../assets/default_favicon.webp");
 const DEFAULT_ICON_CACHE: &str = "public, max-age=86400";
 
-pub(super) async fn get_server_icon(
+/// Get the icon of a server
+///
+/// Returns a default WebP icon when the server has none.
+#[utoipa::path(
+    get,
+    path = "/servers/{id}/icon",
+    tag = "Servers",
+    params(("id" = u32, Path, description = "Server id", example = 2)),
+    responses(
+        (status = 200, description = "Icon of the server", content(
+            (Vec<u8> = "image/png"),
+            (Vec<u8> = "image/webp"),
+        )),
+        (status = 400, description = "Invalid parameter"),
+        (status = 404, description = "Server not found", body = ErrorBody),
+        RateLimited,
+    ),
+)]
+pub async fn get_server_icon(
     State(state): State<AppState>,
     Path(id): Path<u32>,
 ) -> Result<impl IntoResponse, AppError> {

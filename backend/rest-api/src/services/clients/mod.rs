@@ -3,15 +3,18 @@ use crate::services::clients::lunar::{LunarClientInfo, get_lunar_infos};
 use crate::state::AppState;
 use repository::models::server::Server;
 use serde::Serialize;
+use utoipa::ToSchema;
 
 pub mod laby;
 pub mod lunar;
 
-#[derive(Serialize)]
+#[derive(Serialize, ToSchema)]
 pub struct ClientInfos {
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[schema(value_type = Option<Object>)]
     pub lunar: Option<LunarClientInfo>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[schema(value_type = Option<Object>)]
     pub laby: Option<LabyClientInfo>,
 }
 

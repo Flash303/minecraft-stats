@@ -1,14 +1,25 @@
-use crate::{error::AppError, state::AppState};
+use crate::{error::AppError, routes::docs::responses::RateLimited, state::AppState};
 use axum::{Json, extract::State};
 use repository::models::mojang::MojangApiDowntime;
 use serde::Serialize;
+use utoipa::ToSchema;
 
-#[derive(Serialize)]
+#[derive(Serialize, ToSchema)]
 pub struct MojangStatusResponse {
     pub is_down: bool,
     pub downtimes: Vec<MojangApiDowntime>,
 }
 
+/// Get the Mojang API status and its last 50 downtimes
+#[utoipa::path(
+    get,
+    path = "/mojang/status",
+    tag = "Mojang",
+    responses(
+        (status = 200, description = "Mojang API status", body = MojangStatusResponse),
+        RateLimited,
+    ),
+)]
 pub async fn get_status(
     State(state): State<AppState>,
 ) -> Result<Json<MojangStatusResponse>, AppError> {

@@ -20,6 +20,7 @@ use std::sync::Arc;
 use std::time::Duration;
 use tower_governor::GovernorLayer;
 use tower_governor::governor::GovernorConfigBuilder;
+use utoipa::{IntoParams, ToSchema};
 
 pub fn router() -> Router<AppState> {
     let get_server_limit = GovernorConfigBuilder::default()
@@ -120,17 +121,21 @@ pub(super) async fn include_stats(
     Ok(())
 }
 
-#[derive(Deserialize)]
-pub(super) struct ServerListQueryParams {
+#[derive(Deserialize, IntoParams)]
+#[into_params(parameter_in = Query)]
+pub struct ServerListQueryParams {
+    /// Add `stats_data`, the player counts of the last 24 hours.
     pub include_stats: Option<bool>,
+    /// Add `user`, the owner of each server.
     pub include_owners: Option<bool>,
     /// Only return these servers, e.g. `?ids=1,2,3`.
     #[serde(default, deserialize_with = "deserialize_opt_comma_separated")]
+    #[param(value_type = Option<String>, example = "1,2,3")]
     pub ids: Option<Vec<u32>>,
 }
 
-#[derive(Serialize)]
-pub(super) struct BiggerServerResponse {
+#[derive(Serialize, ToSchema)]
+pub struct BiggerServerResponse {
     #[serde(flatten)]
     pub server: Server,
 
@@ -138,6 +143,8 @@ pub(super) struct BiggerServerResponse {
         skip_serializing_if = "Option::is_none",
         serialize_with = "serialize_opt_base64"
     )]
+    /// Base64 of the binary format described in `/records/{id}`.
+    #[schema(value_type = Option<String>)]
     pub stats_data: Option<Vec<u8>>,
 
     #[serde(skip_serializing_if = "Option::is_none")]
