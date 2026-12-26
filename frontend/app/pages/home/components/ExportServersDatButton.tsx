@@ -95,7 +95,7 @@ export function ExportServersDatButton({ servers }: { servers: Server[] }) {
                     )}
                 >
                     <Download aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
-                    <span className="hidden xs:inline text-xs font-semibold">
+                    <span className="hidden xl:inline text-xs font-semibold">
                         {t("serverList.exportServersDat")}
                     </span>
                 </button>
