@@ -68,6 +68,7 @@ function toServerCardSummary(server: Server): Server {
         hidden: server.hidden,
         last_status: server.last_status,
         last_connected: server.last_connected,
+        growth_30d: server.growth_30d,
         last_version: server.last_version,
         last_sample: server.last_sample,
         last_motd: undefined,

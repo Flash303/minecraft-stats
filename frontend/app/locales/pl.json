@@ -149,7 +149,9 @@
       "showResults": "Pokaż wyniki ({{count}})",
       "sortOldest": "Najstarsze najpierw",
       "sortNameDesc": "Nazwa (Z–A)",
-      "sortRelevance": "Trafność"
+      "sortRelevance": "Trafność",
+      "sortGrowth": "Największy wzrost (30 dni)",
+      "sortDecline": "Największy spadek (30 dni)"
     }
   },
   "hero": {
@@ -227,6 +229,43 @@
       "categories": "Categories",
       "languages": "Languages",
       "declaredHint": "Declared by the owner"
+    }
+  },
+  "rankings": {
+    "nav": "Rankingi",
+    "server": "Serwer",
+    "empty": "Na razie brak serwerów w tym rankingu.",
+    "over7Days": "w 7 dni",
+    "over30Days": "w 30 dni",
+    "rising": {
+      "tab": "Trendy",
+      "title": "Popularne serwery Minecraft",
+      "description": "Serwery Minecraft, które w tym tygodniu zyskują najwięcej graczy.",
+      "method": "Serwery online są uporządkowane według zmiany średniej liczby graczy z ostatnich 7 dni w porównaniu z poprzednimi 7 dniami. Pominięto te, które miały średnio mniej niż 5 graczy. Aktualizacja co godzinę."
+    },
+    "players": {
+      "tab": "Najwięcej graczy",
+      "title": "Najlepsze serwery Minecraft według graczy online",
+      "description": "Najliczniejsze serwery Minecraft w tej chwili, Java i Bedrock razem.",
+      "method": "Serwery są uporządkowane według liczby graczy podczas ostatniego pinga, wykonywanego mniej więcej co 8 sekund. Serwery offline są pominięte."
+    },
+    "gems": {
+      "tab": "Perełki",
+      "title": "Małe serwery Minecraft do odkrycia",
+      "description": "Mniejsze serwery z rosnącą społecznością.",
+      "method": "Uwzględniono tylko serwery, na których jest od 1 do 50 graczy online. Są uporządkowane według zmiany średniej liczby graczy z ostatnich 30 dni w porównaniu z poprzednimi 30 dniami."
+    },
+    "records": {
+      "tab": "Rekordy",
+      "title": "Rekordy graczy na serwerach Minecraft",
+      "description": "Najwyższe liczby graczy zanotowane na śledzonych serwerach.",
+      "method": "Rekord to największa liczba graczy zanotowana podczas pinga, odkąd serwer jest tu śledzony. Serwer offline zachowuje swój rekord."
+    },
+    "latest": {
+      "tab": "Nowe",
+      "title": "Nowe serwery Minecraft",
+      "description": "Ostatnie serwery dodane do Minecraft-Stats.",
+      "method": "Serwery online są uporządkowane według daty dodania do Minecraft-Stats, od najnowszych."
     }
   },
   "comparison": {

@@ -149,7 +149,9 @@
       "showResults": "Ver resultados ({{count}})",
       "sortOldest": "Más antiguos primero",
       "sortNameDesc": "Nombre (Z-A)",
-      "sortRelevance": "Relevancia"
+      "sortRelevance": "Relevancia",
+      "sortGrowth": "Mayor subida (30 d)",
+      "sortDecline": "Mayor bajada (30 d)"
     }
   },
   "hero": {
@@ -227,6 +229,43 @@
       "categories": "Categories",
       "languages": "Languages",
       "declaredHint": "Declared by the owner"
+    }
+  },
+  "rankings": {
+    "nav": "Clasificaciones",
+    "server": "Servidor",
+    "empty": "No hay servidores en esta clasificación por ahora.",
+    "over7Days": "en 7 días",
+    "over30Days": "en 30 días",
+    "rising": {
+      "tab": "Tendencias",
+      "title": "Servidores de Minecraft en tendencia",
+      "description": "Los servidores de Minecraft que más jugadores ganan esta semana.",
+      "method": "Los servidores en línea se ordenan según la evolución de su media de jugadores en los últimos 7 días respecto a los 7 anteriores. Se excluyen los que tenían menos de 5 jugadores de media. Se actualiza cada hora."
+    },
+    "players": {
+      "tab": "Más jugadores",
+      "title": "Mejores servidores de Minecraft por jugadores en línea",
+      "description": "Los servidores de Minecraft con más jugadores ahora mismo, tanto Java como Bedrock.",
+      "method": "Los servidores se ordenan por el número de jugadores conectados en el último ping, que se hace cada 8 segundos aproximadamente. Se excluyen los servidores fuera de línea."
+    },
+    "gems": {
+      "tab": "Joyas ocultas",
+      "title": "Pequeños servidores de Minecraft por descubrir",
+      "description": "Servidores pequeños cuya comunidad está creciendo.",
+      "method": "Solo se incluyen los servidores con entre 1 y 50 jugadores en línea. Se ordenan según la evolución de su media de jugadores en los últimos 30 días respecto a los 30 anteriores."
+    },
+    "records": {
+      "tab": "Récords",
+      "title": "Récords de jugadores de los servidores de Minecraft",
+      "description": "Los mayores picos de jugadores registrados en los servidores seguidos.",
+      "method": "El récord es el mayor número de jugadores visto en un ping desde que se sigue el servidor aquí. Un servidor fuera de línea conserva su récord."
+    },
+    "latest": {
+      "tab": "Nuevos",
+      "title": "Nuevos servidores de Minecraft",
+      "description": "Los últimos servidores añadidos a Minecraft-Stats.",
+      "method": "Los servidores en línea se ordenan por la fecha en que se añadieron a Minecraft-Stats, del más reciente al más antiguo."
     }
   },
   "comparison": {

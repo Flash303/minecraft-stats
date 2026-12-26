@@ -4,6 +4,7 @@ import { Heart } from "lucide-react"
 import logo from "@/assets/logo.webp"
 import { useAuth } from "@clerk/react"
 import { API_DOCS_URL } from "@/core/lib/mcp"
+import { DEFAULT_RANKING, rankingPath } from "@/core/lib/rankings"
 import { PageContainer } from "./PageContainer"
 
 export function Footer() {
@@ -34,6 +35,9 @@ export function Footer() {
                 >
                     <Link to="/" className="transition-colors hover:text-primary">
                         {t("footer.home")}
+                    </Link>
+                    <Link to={rankingPath(DEFAULT_RANKING)} className="transition-colors hover:text-primary">
+                        {t("rankings.nav")}
                     </Link>
                     <Link to="/compare" className="transition-colors hover:text-primary">
                         {t("common.compare")}

@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react"
 import { VisuallyHidden } from "radix-ui"
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/ui/components/sheet"
 import { LanguageSelect } from "./LanguageSelect"
+import { isNavItemActive } from "./navigation"
 import { ThemeToggle } from "./ThemeToggle"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { cn } from "@/core/lib/utils"
@@ -20,12 +21,6 @@ interface MobileMenuProps {
     onOpenChange: (open: boolean) => void
     items: MobileNavItem[]
     activeRoute: string
-}
-
-function isItemActive(item: MobileNavItem, activeRoute: string) {
-    return item.to.startsWith("/account")
-        ? activeRoute.startsWith("/account")
-        : activeRoute === item.to
 }
 
 /**
@@ -55,7 +50,7 @@ export function MobileMenu({ id, open, onOpenChange, items, activeRoute }: Mobil
 
                 <nav aria-label={t("header.navigation")} className="flex flex-col gap-1">
                     {items.map((item) => {
-                        const active = isItemActive(item, activeRoute)
+                        const active = isNavItemActive(item.to, activeRoute)
                         const ItemIcon = item.icon
                         return (
                             <Link

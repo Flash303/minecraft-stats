@@ -149,7 +149,9 @@
       "showResults": "Prikaži rezultate ({{count}})",
       "sortOldest": "Najstariji prvo",
       "sortNameDesc": "Naziv (Š → A)",
-      "sortRelevance": "Relevantnost"
+      "sortRelevance": "Relevantnost",
+      "sortGrowth": "Najveći rast (30 d)",
+      "sortDecline": "Najveći pad (30 d)"
     }
   },
   "hero": {
@@ -227,6 +229,43 @@
       "categories": "Kategorije",
       "languages": "Jezici",
       "declaredHint": "Naveo vlasnik"
+    }
+  },
+  "rankings": {
+    "nav": "Rang-liste",
+    "server": "Server",
+    "empty": "Trenutno nema servera na ovoj rang-listi.",
+    "over7Days": "za 7 dana",
+    "over30Days": "za 30 dana",
+    "rising": {
+      "tab": "U trendu",
+      "title": "Minecraft serveri u trendu",
+      "description": "Minecraft serveri koji ove nedelje dobijaju najviše igrača.",
+      "method": "Serveri na mreži rangirani su po promeni prosečnog broja igrača u poslednjih 7 dana u odnosu na prethodnih 7 dana. Izostavljeni su oni koji su imali u proseku manje od 5 igrača. Ažurira se svakog sata."
+    },
+    "players": {
+      "tab": "Najviše igrača",
+      "title": "Najbolji Minecraft serveri po broju igrača na mreži",
+      "description": "Trenutno najposećeniji Minecraft serveri, Java i Bedrock zajedno.",
+      "method": "Serveri su rangirani po broju igrača pri poslednjem pingu, koji se šalje otprilike svakih 8 sekundi. Serveri van mreže su izostavljeni."
+    },
+    "gems": {
+      "tab": "Skriveni biseri",
+      "title": "Mali Minecraft serveri koje vredi otkriti",
+      "description": "Manji serveri čija zajednica raste.",
+      "method": "Uključeni su samo serveri koji imaju od 1 do 50 igrača na mreži. Rangirani su po promeni prosečnog broja igrača u poslednjih 30 dana u odnosu na prethodnih 30 dana."
+    },
+    "records": {
+      "tab": "Rekordi",
+      "title": "Rekordi igrača na Minecraft serverima",
+      "description": "Najveći broj igrača zabeležen na praćenim serverima.",
+      "method": "Rekord je najveći broj igrača zabeležen pri pingu otkad se server ovde prati. Server van mreže zadržava svoj rekord."
+    },
+    "latest": {
+      "tab": "Novi",
+      "title": "Novi Minecraft serveri",
+      "description": "Poslednji serveri dodati na Minecraft-Stats.",
+      "method": "Serveri na mreži poređani su po datumu dodavanja na Minecraft-Stats, od najnovijeg."
     }
   },
   "comparison": {

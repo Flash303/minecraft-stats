@@ -149,7 +149,9 @@
       "showResults": "Ergebnisse anzeigen ({{count}})",
       "sortOldest": "Älteste zuerst",
       "sortNameDesc": "Name (Z–A)",
-      "sortRelevance": "Relevanz"
+      "sortRelevance": "Relevanz",
+      "sortGrowth": "Stärkster Zuwachs (30 T)",
+      "sortDecline": "Stärkster Rückgang (30 T)"
     }
   },
   "hero": {
@@ -227,6 +229,43 @@
       "categories": "Categories",
       "languages": "Languages",
       "declaredHint": "Declared by the owner"
+    }
+  },
+  "rankings": {
+    "nav": "Ranglisten",
+    "server": "Server",
+    "empty": "Derzeit kein Server in dieser Rangliste.",
+    "over7Days": "in 7 Tagen",
+    "over30Days": "in 30 Tagen",
+    "rising": {
+      "tab": "Trends",
+      "title": "Minecraft-Server im Trend",
+      "description": "Die Minecraft-Server, die diese Woche am meisten Spieler gewinnen.",
+      "method": "Online-Server werden danach sortiert, wie sich ihre durchschnittliche Spielerzahl in den letzten 7 Tagen gegenüber den 7 Tagen davor verändert hat. Server mit zuvor durchschnittlich weniger als 5 Spielern sind ausgeschlossen. Stündlich aktualisiert."
+    },
+    "players": {
+      "tab": "Meiste Spieler",
+      "title": "Top-Minecraft-Server nach Spielern online",
+      "description": "Die aktuell vollsten Minecraft-Server, Java und Bedrock zusammen.",
+      "method": "Die Server werden nach der Spielerzahl beim letzten Ping sortiert, der etwa alle 8 Sekunden erfolgt. Offline-Server sind ausgeschlossen."
+    },
+    "gems": {
+      "tab": "Geheimtipps",
+      "title": "Kleine Minecraft-Server zum Entdecken",
+      "description": "Kleinere Server mit wachsender Community.",
+      "method": "Berücksichtigt werden nur Server mit 1 bis 50 Spielern online. Sie werden danach sortiert, wie sich ihre durchschnittliche Spielerzahl in den letzten 30 Tagen gegenüber den 30 Tagen davor verändert hat."
+    },
+    "records": {
+      "tab": "Rekorde",
+      "title": "Spielerrekorde der Minecraft-Server",
+      "description": "Die höchsten Spielerzahlen, die auf den beobachteten Servern gemessen wurden.",
+      "method": "Der Rekord ist die höchste Spielerzahl, die bei einem Ping gemessen wurde, seit der Server hier beobachtet wird. Ein Offline-Server behält seinen Rekord."
+    },
+    "latest": {
+      "tab": "Neu",
+      "title": "Neue Minecraft-Server",
+      "description": "Die zuletzt zu Minecraft-Stats hinzugefügten Server.",
+      "method": "Online-Server werden nach dem Datum sortiert, an dem sie zu Minecraft-Stats hinzugefügt wurden, die neuesten zuerst."
     }
   },
   "comparison": {

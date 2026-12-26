@@ -499,6 +499,8 @@ impl Repository for PostgresRepository {
             SET
                 last_status = u.last_status,
                 last_connected = u.last_connected,
+                peak_players = GREATEST(s.peak_players, u.last_connected),
+                peak_date = CASE WHEN u.last_connected > COALESCE(s.peak_players, -1) THEN NOW() ELSE s.peak_date END,
                 last_version = u.last_version,
                 last_max_players = u.last_max_players,
                 last_motd = u.last_motd,
@@ -636,6 +638,7 @@ impl Repository for PostgresRepository {
                     NULL::text AS last_favicon,
                     last_status, last_connected, last_version, last_max_players, last_motd,
                     last_ping_time, last_sample, last_protocol_version, growth_7d, growth_30d,
+                    peak_players, peak_date,
                     favicon_hash, motd_hash, resolved_endpoint,
                     categories, languages
              FROM servers WHERE id = $1",
@@ -658,6 +661,7 @@ impl Repository for PostgresRepository {
                     NULL::text AS last_favicon,
                     last_status, last_connected, last_version, last_max_players, last_motd,
                     last_ping_time, last_sample, last_protocol_version, growth_7d, growth_30d,
+                    peak_players, peak_date,
                     favicon_hash, motd_hash, resolved_endpoint,
                     categories, languages
              FROM servers
@@ -684,6 +688,7 @@ impl Repository for PostgresRepository {
                     NULL::text AS last_favicon,
                     last_status, last_connected, last_version, last_max_players, last_motd,
                     last_ping_time, last_sample, last_protocol_version, growth_7d, growth_30d,
+                    peak_players, peak_date,
                     favicon_hash, motd_hash, resolved_endpoint,
                     categories, languages
              FROM servers WHERE user_id = $1",

@@ -39,6 +39,12 @@ pub struct Server {
     pub growth_7d: Option<i32>,
     pub growth_30d: Option<i32>,
 
+    /// Highest number of players ever recorded.
+    pub peak_players: Option<i32>,
+    #[serde(with = "time::serde::timestamp::option")]
+    #[schema(value_type = Option<i64>)]
+    pub peak_date: Option<OffsetDateTime>,
+
     #[serde(skip_serializing)]
     pub favicon_hash: Option<String>,
     #[serde(skip_serializing)]
@@ -82,6 +88,9 @@ pub struct ServerRow {
     growth_7d: Option<i32>,
     growth_30d: Option<i32>,
 
+    peak_players: Option<i32>,
+    peak_date: Option<OffsetDateTime>,
+
     favicon_hash: Option<String>,
     motd_hash: Option<String>,
     resolved_endpoint: Option<String>,
@@ -119,6 +128,9 @@ impl From<ServerRow> for Server {
 
             growth_7d: row.growth_7d,
             growth_30d: row.growth_30d,
+
+            peak_players: row.peak_players,
+            peak_date: row.peak_date,
 
             favicon_hash: row.favicon_hash,
             motd_hash: row.motd_hash,

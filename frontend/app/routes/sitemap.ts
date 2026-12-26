@@ -1,6 +1,7 @@
 import type { Route } from "./+types/sitemap";
 import { fetchServers } from "@/core/lib/api";
 import { APP_URL } from "@/core/lib/config";
+import { RANKINGS, rankingPath } from "@/core/lib/rankings";
 import { LANGUAGES, LANGUAGE_PARAM } from "@/core/lib/accept-language";
 
 // hreflang alternates of a localized page: one URL per language (`?lang=xx`)
@@ -40,7 +41,7 @@ export async function loader({ request }: Route.LoaderArgs) {
   </url>`).join('');
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${localizedEntries("/", "hourly", "1.0")}${localizedEntries("/compare", "daily", "0.9")}${localizedEntries("/mcp", "monthly", "0.6")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${localizedEntries("/", "hourly", "1.0")}${RANKINGS.map((ranking) => localizedEntries(rankingPath(ranking), "hourly", "0.9")).join("")}${localizedEntries("/compare", "daily", "0.9")}${localizedEntries("/mcp", "monthly", "0.6")}
   <url>
     <loc>${APP_URL}/terms</loc>
     <changefreq>yearly</changefreq>

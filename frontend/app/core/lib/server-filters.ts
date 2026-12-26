@@ -16,7 +16,8 @@ export interface ServerFilters {
 }
 
 export type StatusTab = "all" | "online" | "offline" | "hidden"
-export type SortField = "popularity" | "name" | "recent"
+export const SORT_FIELDS = ["popularity", "growth", "recent", "name"] as const
+export type SortField = (typeof SORT_FIELDS)[number]
 export type SortDirection = "asc" | "desc"
 
 const GROUPS_MODE_PARAM = "match"
@@ -130,12 +131,26 @@ export function filterByTab(servers: readonly Server[], tab: StatusTab): Server[
     return servers.filter((server) => server.hidden !== true && (tab === "all" || server.last_status === tab))
 }
 
-/** `desc` is the natural order of each field: most players, A to Z, newest. */
+/**
+ * `desc` is the natural order of each field: most players, strongest growth,
+ * newest, A to Z. Servers without a known growth always come last.
+ */
 export function sortServers(servers: readonly Server[], field: SortField, direction: SortDirection): Server[] {
     const players = (server: Server) => (server.last_status === "online" ? (server.last_connected ?? 0) : -1)
+    const byPlayers = (a: Server, b: Server) => players(b) - players(a) || b.id - a.id
+
+    if (field === "growth") {
+        const unknown = (server: Server) => Number(server.growth_30d == null)
+        const byGrowth = (a: Server, b: Server) => (b.growth_30d ?? 0) - (a.growth_30d ?? 0)
+        return [...servers].sort(
+            (a, b) =>
+                unknown(a) - unknown(b) || (direction === "desc" ? byGrowth(a, b) : byGrowth(b, a)) || byPlayers(a, b)
+        )
+    }
+
     const compare = (a: Server, b: Server) => {
         if (field === "name") return a.name.localeCompare(b.name)
-        if (field === "popularity") return players(b) - players(a) || b.id - a.id
+        if (field === "popularity") return byPlayers(a, b)
         return b.id - a.id
     }
     return [...servers].sort((a, b) => (direction === "desc" ? compare(a, b) : compare(b, a)))

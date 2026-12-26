@@ -149,7 +149,9 @@
       "showResults": "查看结果 ({{count}})",
       "sortOldest": "最早添加优先",
       "sortNameDesc": "按名称 (Z-A)",
-      "sortRelevance": "相关性"
+      "sortRelevance": "相关性",
+      "sortGrowth": "增长最多 (30 天)",
+      "sortDecline": "下降最多 (30 天)"
     }
   },
   "hero": {
@@ -227,6 +229,43 @@
       "categories": "Categories",
       "languages": "Languages",
       "declaredHint": "Declared by the owner"
+    }
+  },
+  "rankings": {
+    "nav": "排行榜",
+    "server": "服务器",
+    "empty": "此排行榜暂无服务器。",
+    "over7Days": "近 7 天",
+    "over30Days": "近 30 天",
+    "rising": {
+      "tab": "趋势",
+      "title": "热门上升的 Minecraft 服务器",
+      "description": "本周玩家增长最快的 Minecraft 服务器。",
+      "method": "在线服务器按最近 7 天平均玩家数相对前 7 天的变化排名。此前平均玩家数不足 5 人的服务器不计入。每小时更新。"
+    },
+    "players": {
+      "tab": "玩家最多",
+      "title": "在线玩家最多的 Minecraft 服务器",
+      "description": "当前人气最高的 Minecraft 服务器，包含 Java 版和基岩版。",
+      "method": "服务器按最近一次 ping 时的在线玩家数排名，约每 8 秒 ping 一次。离线服务器不计入。"
+    },
+    "gems": {
+      "tab": "宝藏",
+      "title": "值得发现的小型 Minecraft 服务器",
+      "description": "社区正在成长的小型服务器。",
+      "method": "仅包含当前有 1 至 50 名在线玩家的服务器，按最近 30 天平均玩家数相对前 30 天的变化排名。"
+    },
+    "records": {
+      "tab": "纪录",
+      "title": "Minecraft 服务器玩家数纪录",
+      "description": "所跟踪服务器中录得的最高玩家峰值。",
+      "method": "纪录是自本站开始跟踪该服务器以来，单次 ping 测得的最高玩家数。离线服务器保留其纪录。"
+    },
+    "latest": {
+      "tab": "最新",
+      "title": "最新 Minecraft 服务器",
+      "description": "最近添加到 Minecraft-Stats 的服务器。",
+      "method": "在线服务器按添加到 Minecraft-Stats 的日期排序，最新的在前。"
     }
   },
   "comparison": {
