@@ -10,13 +10,14 @@ export const SECURITY_HEADERS: Record<string, string> = {
         "default-src 'self'",
         // Clerk loads clerk-js from its FAPI (*.clerk.accounts.dev in test,
         // *.clerk.com / clerk.mc-stats.fr in production)
-        "script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.mc-stats.fr https://cloud.umami.is",
+        // challenges.cloudflare.com: Turnstile CAPTCHA used by Clerk on sign-up (script + iframe)
+        "script-src 'self' 'unsafe-inline' https://*.clerk.accounts.dev https://*.clerk.com https://clerk.mc-stats.fr https://challenges.cloudflare.com https://cloud.umami.is",
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "font-src 'self' https://fonts.gstatic.com data:",
         "img-src 'self' data: blob: https:",
         "media-src 'self' https:",
         "connect-src 'self' https: wss:",
-        "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://*.clerk.accounts.dev https://*.clerk.com",
+        "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://*.clerk.accounts.dev https://*.clerk.com https://challenges.cloudflare.com",
         "worker-src 'self' blob: https://*.clerk.accounts.dev https://*.clerk.com",
         "manifest-src 'self'",
         "object-src 'none'",
