@@ -1,7 +1,8 @@
 use std::sync::Arc;
 
 use crate::{
-    DELAY_BETWEEN_EACH_PING, MAX_CONCURRENT_PING, MAX_PING_RESPONSE_TIME, PING_TRY_COUNT,
+    DELAY_BETWEEN_EACH_PING, MAX_CONCURRENT_PING, MAX_PING_RESPONSE_TIME, MAX_PLAUSIBLE_PLAYERS,
+    PING_TRY_COUNT,
     tasks::communication::{ServerStateChange, WorkerToVerifier},
 };
 use futures::{StreamExt, stream};
@@ -113,24 +114,35 @@ impl PingerTask {
     ) -> (Server, Option<Record>) {
         let mut state = ServerStateChange::from(&server);
 
+        let previous_players = server.last_connected;
         let mut last_error = String::new();
+        let mut answered = false;
         let mut record = None;
 
         for _ in 0..PING_TRY_COUNT {
             match self.ping_once(&mut server).await {
                 Ok(online_players) => {
-                    record = Some(Record {
-                        server_id: server.id,
-                        date: OffsetDateTime::now_utc(),
-                        value: online_players,
-                    });
+                    answered = true;
+                    if online_players > MAX_PLAUSIBLE_PLAYERS {
+                        warn!(
+                            "Server {} (id {}) sent a fake player count: {online_players}",
+                            server.name, server.id
+                        );
+                        server.last_connected = previous_players;
+                    } else {
+                        record = Some(Record {
+                            server_id: server.id,
+                            date: OffsetDateTime::now_utc(),
+                            value: online_players,
+                        });
+                    }
                     break;
                 }
                 Err(e) => last_error = e,
             }
         }
 
-        if record.is_none() {
+        if !answered {
             warn!(
                 "Server {} (id {}) did not answer after {PING_TRY_COUNT} attempts: {last_error}",
                 server.name, server.id

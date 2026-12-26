@@ -25,6 +25,12 @@ const GROWTH_MIN_POINTS_PER_DAY: i32 = 24 * 12 / 2;
 const GROWTH_MIN_PLAYERS: i32 = 5;
 const GROWTH_MAX_PERCENT: i32 = 9999;
 
+/// A new player record can be 25% (+ 10 players, for the small servers) above
+/// the median of the last 5 minutes, which must contain enough pings.
+const PEAK_MARGIN_RATIO: f64 = 1.25;
+const PEAK_MARGIN_PLAYERS: i32 = 10;
+const PEAK_MIN_POINTS: i32 = 10;
+
 /// Configurable PostgreSQL connection pool options.
 ///
 /// Two presets cover the repo's use cases:
@@ -499,8 +505,22 @@ impl Repository for PostgresRepository {
             SET
                 last_status = u.last_status,
                 last_connected = u.last_connected,
-                peak_players = GREATEST(s.peak_players, u.last_connected),
-                peak_date = CASE WHEN u.last_connected > COALESCE(s.peak_players, -1) THEN NOW() ELSE s.peak_date END,
+                -- Some servers send a fake player count for a few pings: a new record must
+                -- be close to the median of the last 5 minutes. The history is only read
+                -- when the record is beaten.
+                (peak_players, peak_date) = (
+                    SELECT
+                        CASE WHEN is_new_peak THEN u.last_connected ELSE s.peak_players END,
+                        CASE WHEN is_new_peak THEN NOW() ELSE s.peak_date END
+                    FROM (
+                        SELECT CASE WHEN u.last_connected > COALESCE(s.peak_players, -1) THEN (
+                            SELECT COUNT(*) >= $14
+                                AND u.last_connected <= $15 + $16 * PERCENTILE_DISC(0.5) WITHIN GROUP (ORDER BY value)
+                            FROM ping_records
+                            WHERE server_id = s.id AND date >= NOW() - INTERVAL '5 minutes'
+                        ) ELSE FALSE END AS is_new_peak
+                    ) AS peak
+                ),
                 last_version = u.last_version,
                 last_max_players = u.last_max_players,
                 last_motd = u.last_motd,
@@ -529,6 +549,9 @@ impl Repository for PostgresRepository {
         .bind(&favicons)
         .bind(&favicon_hashes)
         .bind(&endpoints)
+        .bind(PEAK_MIN_POINTS)
+        .bind(PEAK_MARGIN_PLAYERS)
+        .bind(PEAK_MARGIN_RATIO)
         .execute(&self.pool)
         .await?;
 
