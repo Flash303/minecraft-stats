@@ -231,6 +231,43 @@
       "declaredHint": "Do chủ sở hữu khai báo"
     }
   },
+  "rankings": {
+    "nav": "Bảng xếp hạng",
+    "server": "Máy chủ",
+    "empty": "Hiện chưa có máy chủ nào trong bảng xếp hạng này.",
+    "over7Days": "trong 7 ngày",
+    "over30Days": "trong 30 ngày",
+    "rising": {
+      "tab": "Xu hướng",
+      "title": "Máy chủ Minecraft đang thịnh hành",
+      "description": "Những máy chủ Minecraft tăng nhiều người chơi nhất tuần này.",
+      "method": "Các máy chủ trực tuyến được xếp theo mức thay đổi số người chơi trung bình trong 7 ngày qua so với 7 ngày trước đó. Máy chủ trước đó có trung bình dưới 5 người chơi không được tính. Cập nhật mỗi giờ."
+    },
+    "players": {
+      "tab": "Đông người chơi",
+      "title": "Máy chủ Minecraft hàng đầu theo người chơi trực tuyến",
+      "description": "Những máy chủ Minecraft đông nhất hiện tại, gồm cả Java và Bedrock.",
+      "method": "Các máy chủ được xếp theo số người chơi ở lần ping gần nhất, thực hiện khoảng 8 giây một lần. Máy chủ ngoại tuyến không được tính."
+    },
+    "gems": {
+      "tab": "Viên ngọc ẩn",
+      "title": "Máy chủ Minecraft nhỏ đáng khám phá",
+      "description": "Những máy chủ nhỏ có cộng đồng đang phát triển.",
+      "method": "Chỉ gồm các máy chủ có từ 1 đến 50 người chơi trực tuyến. Chúng được xếp theo mức thay đổi số người chơi trung bình trong 30 ngày qua so với 30 ngày trước đó."
+    },
+    "records": {
+      "tab": "Kỷ lục",
+      "title": "Kỷ lục người chơi của các máy chủ Minecraft",
+      "description": "Số người chơi cao nhất từng ghi nhận trên các máy chủ được theo dõi.",
+      "method": "Kỷ lục là số người chơi cao nhất thấy được trong một lần ping kể từ khi máy chủ được theo dõi tại đây. Máy chủ ngoại tuyến vẫn giữ kỷ lục của mình."
+    },
+    "latest": {
+      "tab": "Mới",
+      "title": "Máy chủ Minecraft mới",
+      "description": "Những máy chủ mới nhất được thêm vào Minecraft-Stats.",
+      "method": "Các máy chủ trực tuyến được sắp xếp theo ngày thêm vào Minecraft-Stats, mới nhất trước."
+    }
+  },
   "comparison": {
     "title": "So sánh máy chủ",
     "placeholder": "Tìm máy chủ để thêm...",

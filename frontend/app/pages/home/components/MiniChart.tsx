@@ -17,9 +17,11 @@ interface PlayerDataPoint {
 
 interface MiniChartProps {
     data?: PlayerDataPoint[] | null
+    /** Height in pixels. */
+    height?: number
 }
 
-export function MiniChart({ data }: MiniChartProps) {
+export function MiniChart({ data, height = 48 }: MiniChartProps) {
     const { theme } = useTheme()
     const { t } = useLanguage()
     const chartRef = useRef<uPlot | null>(null)
@@ -34,7 +36,7 @@ export function MiniChart({ data }: MiniChartProps) {
 
         return {
             width: 160,
-            height: 48,
+            height,
             cursor: { show: false },
             legend: { show: false },
             scales: {
@@ -56,14 +58,14 @@ export function MiniChart({ data }: MiniChartProps) {
                 }
             ]
         } as uPlot.Options
-    }, [theme])
+    }, [theme, height])
 
     useEffect(() => {
         const handleResize = () => {
             if (chartRef.current && containerRef.current) {
                 chartRef.current.setSize({
                     width: containerRef.current.clientWidth,
-                    height: 48
+                    height
                 })
             }
         }
@@ -78,7 +80,7 @@ export function MiniChart({ data }: MiniChartProps) {
         return () => {
             resizeObserver.disconnect()
         }
-    }, [chartData])
+    }, [chartData, height])
 
     if (!data) {
         // Skeleton (loading state)
@@ -90,7 +92,7 @@ export function MiniChart({ data }: MiniChartProps) {
     }
 
     return (
-        <div ref={containerRef} className="w-full h-12 overflow-hidden flex items-center justify-end">
+        <div ref={containerRef} style={{ height }} className="w-full overflow-hidden flex items-center justify-end">
             <ClientOnly fallback={<MiniChartSkeleton />}>
                 <UplotReact
                     options={options}
@@ -100,7 +102,7 @@ export function MiniChart({ data }: MiniChartProps) {
                         if (containerRef.current) {
                             chart.setSize({
                                 width: containerRef.current.clientWidth,
-                                height: 48
+                                height
                             })
                         }
                     }}

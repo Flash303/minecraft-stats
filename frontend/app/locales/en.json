@@ -231,6 +231,43 @@
       "declaredHint": "Declared by the owner"
     }
   },
+  "rankings": {
+    "nav": "Rankings",
+    "server": "Server",
+    "empty": "No server in this ranking for now.",
+    "over7Days": "over 7 days",
+    "over30Days": "over 30 days",
+    "rising": {
+      "tab": "Rising",
+      "title": "Minecraft servers on the rise",
+      "description": "Trending Minecraft servers: the ones gaining the most players this week.",
+      "method": "Online servers are ranked by how their average number of players changed over the last 7 days compared to the previous 7 days. Those that averaged fewer than 5 players before are left out. Updated every hour."
+    },
+    "players": {
+      "tab": "Most players",
+      "title": "The most populated Minecraft servers",
+      "description": "Where people are playing right now, Java and Bedrock combined.",
+      "method": "Servers are ranked by the number of players connected at the last ping, made about every 8 seconds. Offline servers are left out."
+    },
+    "gems": {
+      "tab": "Hidden gems",
+      "title": "Small Minecraft servers to discover",
+      "description": "Smaller servers with a growing community.",
+      "method": "Only servers with 1 to 50 players online are included. They are ranked by how their average number of players changed over the last 30 days compared to the previous 30 days."
+    },
+    "records": {
+      "tab": "Records",
+      "title": "Minecraft server player records",
+      "description": "The highest player peaks recorded on the tracked servers.",
+      "method": "The record is the highest number of players seen in a ping since the server has been tracked here. An offline server keeps its record."
+    },
+    "latest": {
+      "tab": "Latest",
+      "title": "Latest Minecraft servers added",
+      "description": "They just joined Minecraft-Stats, day by day.",
+      "method": "Online servers are sorted by the date they were added to Minecraft-Stats, newest first."
+    }
+  },
   "comparison": {
     "title": "Server Comparison",
     "placeholder": "Search for a server to add...",

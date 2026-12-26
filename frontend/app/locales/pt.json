@@ -231,6 +231,43 @@
       "declaredHint": "Declared by the owner"
     }
   },
+  "rankings": {
+    "nav": "Rankings",
+    "server": "Servidor",
+    "empty": "Nenhum servidor neste ranking por enquanto.",
+    "over7Days": "em 7 dias",
+    "over30Days": "em 30 dias",
+    "rising": {
+      "tab": "Tendências",
+      "title": "Servidores de Minecraft em alta",
+      "description": "Os servidores de Minecraft que mais ganham jogadores esta semana.",
+      "method": "Os servidores online são ordenados pela evolução da média de jogadores nos últimos 7 dias em comparação com os 7 anteriores. Os que tinham em média menos de 5 jogadores são excluídos. Atualizado a cada hora."
+    },
+    "players": {
+      "tab": "Mais jogadores",
+      "title": "Melhores servidores de Minecraft por jogadores online",
+      "description": "Os servidores de Minecraft mais cheios neste momento, Java e Bedrock juntos.",
+      "method": "Os servidores são ordenados pelo número de jogadores conectados no último ping, feito a cada 8 segundos aproximadamente. Servidores offline são excluídos."
+    },
+    "gems": {
+      "tab": "Joias escondidas",
+      "title": "Pequenos servidores de Minecraft para descobrir",
+      "description": "Servidores menores com uma comunidade em crescimento.",
+      "method": "Só entram servidores com 1 a 50 jogadores online. Eles são ordenados pela evolução da média de jogadores nos últimos 30 dias em comparação com os 30 anteriores."
+    },
+    "records": {
+      "tab": "Recordes",
+      "title": "Recordes de jogadores dos servidores de Minecraft",
+      "description": "Os maiores picos de jogadores registrados nos servidores acompanhados.",
+      "method": "O recorde é o maior número de jogadores visto em um ping desde que o servidor é acompanhado aqui. Um servidor offline mantém o seu recorde."
+    },
+    "latest": {
+      "tab": "Novos",
+      "title": "Novos servidores de Minecraft",
+      "description": "Os últimos servidores adicionados ao Minecraft-Stats.",
+      "method": "Os servidores online são ordenados pela data em que foram adicionados ao Minecraft-Stats, do mais recente ao mais antigo."
+    }
+  },
   "comparison": {
     "title": "Comparação de Servidores",
     "placeholder": "Buscar um servidor para adicionar...",

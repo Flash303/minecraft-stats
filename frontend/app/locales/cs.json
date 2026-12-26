@@ -231,6 +231,43 @@
       "declaredHint": "Uvedeno majitelem"
     }
   },
+  "rankings": {
+    "nav": "Žebříčky",
+    "server": "Server",
+    "empty": "V tomto žebříčku zatím není žádný server.",
+    "over7Days": "za 7 dní",
+    "over30Days": "za 30 dní",
+    "rising": {
+      "tab": "Trendy",
+      "title": "Minecraft servery na vzestupu",
+      "description": "Minecraft servery, které tento týden získávají nejvíce hráčů.",
+      "method": "Online servery jsou seřazeny podle změny průměrného počtu hráčů za posledních 7 dní oproti předchozím 7 dnům. Servery, které měly průměrně méně než 5 hráčů, jsou vynechány. Aktualizováno každou hodinu."
+    },
+    "players": {
+      "tab": "Nejvíce hráčů",
+      "title": "Nejlepší Minecraft servery podle hráčů online",
+      "description": "Právě teď nejplnější Minecraft servery, Java i Bedrock dohromady.",
+      "method": "Servery jsou seřazeny podle počtu hráčů při posledním pingu, který probíhá přibližně každých 8 sekund. Offline servery jsou vynechány."
+    },
+    "gems": {
+      "tab": "Skryté perly",
+      "title": "Malé Minecraft servery k objevení",
+      "description": "Menší servery s rostoucí komunitou.",
+      "method": "Zahrnuty jsou jen servery s 1 až 50 hráči online. Jsou seřazeny podle změny průměrného počtu hráčů za posledních 30 dní oproti předchozím 30 dnům."
+    },
+    "records": {
+      "tab": "Rekordy",
+      "title": "Rekordy v počtu hráčů na Minecraft serverech",
+      "description": "Nejvyšší počty hráčů zaznamenané na sledovaných serverech.",
+      "method": "Rekord je nejvyšší počet hráčů zjištěný při pingu od začátku sledování serveru. Offline server si svůj rekord ponechává."
+    },
+    "latest": {
+      "tab": "Nové",
+      "title": "Nové Minecraft servery",
+      "description": "Poslední servery přidané na Minecraft-Stats.",
+      "method": "Online servery jsou seřazeny podle data přidání na Minecraft-Stats, od nejnovějších."
+    }
+  },
   "comparison": {
     "title": "Porovnání serverů",
     "placeholder": "Hledat server k přidání...",

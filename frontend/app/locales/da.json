@@ -231,6 +231,43 @@
       "declaredHint": "Angivet af ejeren"
     }
   },
+  "rankings": {
+    "nav": "Ranglister",
+    "server": "Server",
+    "empty": "Ingen servere på denne rangliste lige nu.",
+    "over7Days": "på 7 dage",
+    "over30Days": "på 30 dage",
+    "rising": {
+      "tab": "Trends",
+      "title": "Populære Minecraft-servere lige nu",
+      "description": "De Minecraft-servere, der får flest nye spillere i denne uge.",
+      "method": "Servere, der er online, rangeres efter ændringen i deres gennemsnitlige antal spillere de seneste 7 dage sammenlignet med de 7 foregående dage. Servere, der før havde under 5 spillere i gennemsnit, er udeladt. Opdateres hver time."
+    },
+    "players": {
+      "tab": "Flest spillere",
+      "title": "Bedste Minecraft-servere efter spillere online",
+      "description": "De mest befolkede Minecraft-servere lige nu, Java og Bedrock samlet.",
+      "method": "Serverne rangeres efter antallet af spillere ved det seneste ping, som sker cirka hvert 8. sekund. Servere, der er offline, er udeladt."
+    },
+    "gems": {
+      "tab": "Skjulte perler",
+      "title": "Små Minecraft-servere at opdage",
+      "description": "Mindre servere med et voksende fællesskab.",
+      "method": "Kun servere med 1 til 50 spillere online er med. De rangeres efter ændringen i deres gennemsnitlige antal spillere de seneste 30 dage sammenlignet med de 30 foregående dage."
+    },
+    "records": {
+      "tab": "Rekorder",
+      "title": "Spillerrekorder på Minecraft-servere",
+      "description": "De højeste spillertal, der er målt på de fulgte servere.",
+      "method": "Rekorden er det højeste antal spillere set ved et ping, siden serveren begyndte at blive fulgt her. En server, der er offline, beholder sin rekord."
+    },
+    "latest": {
+      "tab": "Nye",
+      "title": "Nye Minecraft-servere",
+      "description": "De seneste servere tilføjet til Minecraft-Stats.",
+      "method": "Servere, der er online, er sorteret efter datoen, de blev tilføjet til Minecraft-Stats, med de nyeste først."
+    }
+  },
   "comparison": {
     "title": "Serversammenligning",
     "placeholder": "Søg efter en server at tilføje...",

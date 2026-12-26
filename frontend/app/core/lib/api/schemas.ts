@@ -46,6 +46,8 @@ export const ServerSchema = z.object({
     last_protocol_version: z.number().nullish().catch(null),
     growth_7d: z.number().nullish().catch(null),
     growth_30d: z.number().nullish().catch(null),
+    peak_players: z.number().nullish().catch(null),
+    peak_date: z.number().nullish().catch(null),
     user_id: z.string(),
     user: UserSchema.nullish().catch(null),
     type: z.enum(["java", "bedrock"]).nullish().catch(undefined),

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
-import { ArrowLeftRight, House, LayoutDashboard, Menu, Search as SearchIcon, Server, X } from "lucide-react"
+import { ArrowLeftRight, House, LayoutDashboard, Menu, Search as SearchIcon, Server, Trophy, X } from "lucide-react"
 import logo from "@/assets/logo.webp"
 import { ThemeToggle } from "./ThemeToggle"
 import { LanguageSelect } from "./LanguageSelect"
@@ -9,9 +9,11 @@ import { SignInButton, UserButton, useAuth } from "@clerk/react"
 import { AddServerModal } from "./AddServerModal"
 import { SearchBar } from "./SearchBar"
 import { MobileMenu, type MobileNavItem } from "./MobileMenu"
+import { isNavItemActive } from "./navigation"
 import { useSearch } from "@/core/hooks/useSearch"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { useAdmin } from "@/core/contexts/AdminContext"
+import { DEFAULT_RANKING, rankingPath } from "@/core/lib/rankings"
 import { cn } from "@/core/lib/utils"
 
 /** `xl` is the inline-search breakpoint: below it search opens as an overlay. */
@@ -45,12 +47,10 @@ export function Header() {
         setIsMobileMenuOpen(false)
     }
 
-    const isActive = (to: string) =>
-        to.startsWith("/account") ? activeRoute.startsWith("/account") : activeRoute === to
-
     const navItems = useMemo<MobileNavItem[]>(() => {
         const items: MobileNavItem[] = [
             { to: "/", label: t("common.home"), icon: House },
+            { to: rankingPath(DEFAULT_RANKING), label: t("rankings.nav"), icon: Trophy },
             { to: "/compare", label: t("common.compare"), icon: ArrowLeftRight },
         ]
         if (isSignedIn)
@@ -108,7 +108,7 @@ export function Header() {
                 {/* Primary navigation (desktop) */}
                 <nav aria-label={t("header.navigation")} className="hidden items-center gap-1 lg:flex">
                     {navItems.map((item) => (
-                        <Link key={item.to} to={item.to} className={navLinkClass(isActive(item.to))}>
+                        <Link key={item.to} to={item.to} className={navLinkClass(isNavItemActive(item.to, activeRoute))}>
                             {item.label}
                         </Link>
                     ))}

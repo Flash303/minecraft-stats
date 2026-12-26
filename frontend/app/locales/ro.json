@@ -231,6 +231,43 @@
       "declaredHint": "Declarate de proprietar"
     }
   },
+  "rankings": {
+    "nav": "Clasamente",
+    "server": "Server",
+    "empty": "Momentan nu există servere în acest clasament.",
+    "over7Days": "în 7 zile",
+    "over30Days": "în 30 de zile",
+    "rising": {
+      "tab": "Tendințe",
+      "title": "Servere Minecraft în tendințe",
+      "description": "Serverele Minecraft care câștigă cei mai mulți jucători săptămâna aceasta.",
+      "method": "Serverele online sunt ordonate după evoluția mediei de jucători din ultimele 7 zile față de cele 7 zile anterioare. Cele care aveau în medie sub 5 jucători sunt excluse. Actualizat în fiecare oră."
+    },
+    "players": {
+      "tab": "Cei mai mulți jucători",
+      "title": "Cele mai bune servere Minecraft după jucătorii online",
+      "description": "Cele mai populate servere Minecraft în acest moment, Java și Bedrock împreună.",
+      "method": "Serverele sunt ordonate după numărul de jucători conectați la ultimul ping, efectuat aproximativ la fiecare 8 secunde. Serverele offline sunt excluse."
+    },
+    "gems": {
+      "tab": "Comori ascunse",
+      "title": "Servere Minecraft mici de descoperit",
+      "description": "Servere mai mici, cu o comunitate în creștere.",
+      "method": "Sunt incluse doar serverele cu 1 până la 50 de jucători online. Ele sunt ordonate după evoluția mediei de jucători din ultimele 30 de zile față de cele 30 de zile anterioare."
+    },
+    "records": {
+      "tab": "Recorduri",
+      "title": "Recorduri de jucători pe serverele Minecraft",
+      "description": "Cele mai mari vârfuri de jucători înregistrate pe serverele urmărite.",
+      "method": "Recordul este cel mai mare număr de jucători văzut la un ping de când serverul este urmărit aici. Un server offline își păstrează recordul."
+    },
+    "latest": {
+      "tab": "Noi",
+      "title": "Servere Minecraft noi",
+      "description": "Ultimele servere adăugate pe Minecraft-Stats.",
+      "method": "Serverele online sunt ordonate după data adăugării pe Minecraft-Stats, de la cel mai nou la cel mai vechi."
+    }
+  },
   "comparison": {
     "title": "Comparare servere",
     "placeholder": "Caută un server de adăugat...",

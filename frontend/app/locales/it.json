@@ -231,6 +231,43 @@
       "declaredHint": "Declared by the owner"
     }
   },
+  "rankings": {
+    "nav": "Classifiche",
+    "server": "Server",
+    "empty": "Nessun server in questa classifica per ora.",
+    "over7Days": "in 7 giorni",
+    "over30Days": "in 30 giorni",
+    "rising": {
+      "tab": "Tendenze",
+      "title": "Server Minecraft di tendenza",
+      "description": "I server Minecraft che guadagnano più giocatori questa settimana.",
+      "method": "I server online sono ordinati in base alla variazione della media di giocatori negli ultimi 7 giorni rispetto ai 7 precedenti. Sono esclusi quelli che avevano in media meno di 5 giocatori. Aggiornamento ogni ora."
+    },
+    "players": {
+      "tab": "Più giocatori",
+      "title": "Migliori server Minecraft per giocatori online",
+      "description": "I server Minecraft più popolati in questo momento, Java e Bedrock insieme.",
+      "method": "I server sono ordinati per numero di giocatori connessi all'ultimo ping, eseguito circa ogni 8 secondi. I server offline sono esclusi."
+    },
+    "gems": {
+      "tab": "Gemme nascoste",
+      "title": "Piccoli server Minecraft da scoprire",
+      "description": "Server più piccoli con una community in crescita.",
+      "method": "Sono inclusi solo i server con 1-50 giocatori online. Sono ordinati in base alla variazione della media di giocatori negli ultimi 30 giorni rispetto ai 30 precedenti."
+    },
+    "records": {
+      "tab": "Record",
+      "title": "Record di giocatori dei server Minecraft",
+      "description": "I picchi di giocatori più alti registrati sui server monitorati.",
+      "method": "Il record è il numero più alto di giocatori rilevato in un ping da quando il server è monitorato qui. Un server offline mantiene il suo record."
+    },
+    "latest": {
+      "tab": "Nuovi",
+      "title": "Nuovi server Minecraft",
+      "description": "Gli ultimi server aggiunti a Minecraft-Stats.",
+      "method": "I server online sono ordinati per data di aggiunta a Minecraft-Stats, dal più recente al più vecchio."
+    }
+  },
   "comparison": {
     "title": "Confronto Server",
     "placeholder": "Cerca un server da aggiungere...",

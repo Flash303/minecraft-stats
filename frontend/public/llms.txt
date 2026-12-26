@@ -8,6 +8,7 @@ Use the links below to find content: Start lists all servers and the comparison 
 ## Start
 
 - [Server list](https://mc-stats.fr/): searchable list of tracked Minecraft servers with filters by status, platform and launcher, and per-server history charts.
+- [Rankings](https://mc-stats.fr/rankings/rising): top 25 servers by 7-day growth, also by [players online](https://mc-stats.fr/rankings/players), [small growing servers](https://mc-stats.fr/rankings/gems), [player record](https://mc-stats.fr/rankings/records) and [date added](https://mc-stats.fr/rankings/latest).
 - [Compare servers](https://mc-stats.fr/compare): side-by-side comparison of player counts and trends for multiple Java and Bedrock servers.
 - [Sitemap](https://mc-stats.fr/sitemap.xml): complete list of indexed pages including every server page at /server/{id}.
 

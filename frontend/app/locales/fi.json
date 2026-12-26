@@ -231,6 +231,43 @@
       "declaredHint": "Omistajan ilmoittamat"
     }
   },
+  "rankings": {
+    "nav": "Ranking-listat",
+    "server": "Palvelin",
+    "empty": "Listalla ei ole vielä palvelimia.",
+    "over7Days": "7 päivässä",
+    "over30Days": "30 päivässä",
+    "rising": {
+      "tab": "Nousussa",
+      "title": "Nousussa olevat Minecraft-palvelimet",
+      "description": "Minecraft-palvelimet, jotka saavat tällä viikolla eniten uusia pelaajia.",
+      "method": "Online-palvelimet järjestetään sen mukaan, miten niiden keskimääräinen pelaajamäärä on muuttunut viimeisten 7 päivän aikana edellisiin 7 päivään verrattuna. Palvelimet, joilla oli aiemmin keskimäärin alle 5 pelaajaa, jätetään pois. Päivitetään tunnin välein."
+    },
+    "players": {
+      "tab": "Eniten pelaajia",
+      "title": "Suosituimmat Minecraft-palvelimet pelaajamäärän mukaan",
+      "description": "Tämän hetken täysimmät Minecraft-palvelimet, Java ja Bedrock yhdessä.",
+      "method": "Palvelimet järjestetään viimeisimmän pingin pelaajamäärän mukaan. Ping tehdään noin 8 sekunnin välein. Offline-palvelimet jätetään pois."
+    },
+    "gems": {
+      "tab": "Piilohelmet",
+      "title": "Pieniä Minecraft-palvelimia löydettäväksi",
+      "description": "Pienempiä palvelimia, joiden yhteisö kasvaa.",
+      "method": "Mukana ovat vain palvelimet, joilla on 1–50 pelaajaa paikalla. Ne järjestetään sen mukaan, miten keskimääräinen pelaajamäärä on muuttunut viimeisten 30 päivän aikana edellisiin 30 päivään verrattuna."
+    },
+    "records": {
+      "tab": "Ennätykset",
+      "title": "Minecraft-palvelinten pelaajaennätykset",
+      "description": "Seurattujen palvelinten korkeimmat mitatut pelaajamäärät.",
+      "method": "Ennätys on suurin pingissä havaittu pelaajamäärä siitä lähtien, kun palvelinta on seurattu täällä. Offline-palvelin säilyttää ennätyksensä."
+    },
+    "latest": {
+      "tab": "Uudet",
+      "title": "Uudet Minecraft-palvelimet",
+      "description": "Viimeksi Minecraft-Statsiin lisätyt palvelimet.",
+      "method": "Online-palvelimet järjestetään Minecraft-Statsiin lisäämisen päivämäärän mukaan, uusimmat ensin."
+    }
+  },
   "comparison": {
     "title": "Palvelinten vertailu",
     "placeholder": "Etsi lisättävä palvelin...",

@@ -4,6 +4,7 @@ export default [
   layout("ui/layout/index.tsx", [
     index("pages/home/index.tsx"),
     route("server/:id", "pages/server-detail/index.tsx"),
+    route("rankings/:ranking?", "pages/rankings/index.tsx"),
     route("compare", "pages/compare/index.tsx"),
     route("mcp", "pages/mcp/index.tsx"),
     route("account/*", "pages/account/index.tsx"),

@@ -231,6 +231,43 @@
       "declaredHint": "Declared by the owner"
     }
   },
+  "rankings": {
+    "nav": "Ranglijsten",
+    "server": "Server",
+    "empty": "Momenteel geen server in deze ranglijst.",
+    "over7Days": "in 7 dagen",
+    "over30Days": "in 30 dagen",
+    "rising": {
+      "tab": "Trending",
+      "title": "Trending Minecraft-servers",
+      "description": "De Minecraft-servers die deze week de meeste spelers winnen.",
+      "method": "Online servers zijn gerangschikt op de verandering van hun gemiddelde aantal spelers in de afgelopen 7 dagen ten opzichte van de 7 dagen ervoor. Servers met eerder gemiddeld minder dan 5 spelers tellen niet mee. Elk uur bijgewerkt."
+    },
+    "players": {
+      "tab": "Meeste spelers",
+      "title": "Beste Minecraft-servers op spelers online",
+      "description": "De drukste Minecraft-servers van dit moment, Java en Bedrock samen.",
+      "method": "Servers zijn gerangschikt op het aantal spelers bij de laatste ping, die ongeveer elke 8 seconden plaatsvindt. Offline servers tellen niet mee."
+    },
+    "gems": {
+      "tab": "Verborgen parels",
+      "title": "Kleine Minecraft-servers om te ontdekken",
+      "description": "Kleinere servers met een groeiende community.",
+      "method": "Alleen servers met 1 tot 50 spelers online tellen mee. Ze zijn gerangschikt op de verandering van hun gemiddelde aantal spelers in de afgelopen 30 dagen ten opzichte van de 30 dagen ervoor."
+    },
+    "records": {
+      "tab": "Records",
+      "title": "Spelersrecords van Minecraft-servers",
+      "description": "De hoogste spelersaantallen die op de gevolgde servers zijn gemeten.",
+      "method": "Het record is het hoogste aantal spelers dat bij een ping is gezien sinds de server hier wordt gevolgd. Een offline server behoudt zijn record."
+    },
+    "latest": {
+      "tab": "Nieuw",
+      "title": "Nieuwe Minecraft-servers",
+      "description": "De laatste servers die aan Minecraft-Stats zijn toegevoegd.",
+      "method": "Online servers zijn gesorteerd op de datum waarop ze aan Minecraft-Stats zijn toegevoegd, nieuwste eerst."
+    }
+  },
   "comparison": {
     "title": "Serververgelijking",
     "placeholder": "Zoek naar een server om toe te voegen...",

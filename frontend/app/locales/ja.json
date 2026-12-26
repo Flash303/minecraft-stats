@@ -231,6 +231,43 @@
       "declaredHint": "Declared by the owner"
     }
   },
+  "rankings": {
+    "nav": "ランキング",
+    "server": "サーバー",
+    "empty": "現在、このランキングに該当するサーバーはありません。",
+    "over7Days": "7日間",
+    "over30Days": "30日間",
+    "rising": {
+      "tab": "トレンド",
+      "title": "急上昇中のMinecraftサーバー",
+      "description": "今週もっともプレイヤーが増えているMinecraftサーバー。",
+      "method": "オンラインのサーバーを、直近7日間の平均プレイヤー数のその前の7日間からの変化率で順位付けしています。以前の平均が5人未満のサーバーは除外されます。1時間ごとに更新されます。"
+    },
+    "players": {
+      "tab": "プレイヤー数",
+      "title": "オンラインプレイヤー数の多いMinecraftサーバー",
+      "description": "今もっともにぎわっているMinecraftサーバー(Java版・統合版)。",
+      "method": "約8秒ごとに行うpingの最新結果のプレイヤー数で順位付けしています。オフラインのサーバーは除外されます。"
+    },
+    "gems": {
+      "tab": "穴場",
+      "title": "見つけてほしい小規模Minecraftサーバー",
+      "description": "コミュニティが成長している小規模サーバー。",
+      "method": "現在のオンラインプレイヤーが1〜50人のサーバーのみが対象です。直近30日間の平均プレイヤー数のその前の30日間からの変化率で順位付けしています。"
+    },
+    "records": {
+      "tab": "記録",
+      "title": "Minecraftサーバーの最多プレイヤー記録",
+      "description": "追跡中のサーバーで記録された最多プレイヤー数。",
+      "method": "記録は、当サイトで追跡を始めてからのpingで確認された最多プレイヤー数です。オフラインのサーバーの記録も残ります。"
+    },
+    "latest": {
+      "tab": "新着",
+      "title": "新着Minecraftサーバー",
+      "description": "Minecraft-Statsに最近追加されたサーバー。",
+      "method": "オンラインのサーバーを、Minecraft-Statsに追加された日付の新しい順に並べています。"
+    }
+  },
   "comparison": {
     "title": "サーバー比較",
     "placeholder": "追加するサーバーを検索...",
