@@ -152,6 +152,18 @@ describe("sortServers", () => {
         expect(ids(sortServers(list, "popularity", "asc"))).toEqual([3, 1, 2])
     })
 
+    it("sorts by growth, unknown growth last and ties by players", () => {
+        const growing = [
+            server(1, { growth_30d: null, last_connected: 99 }),
+            server(2, { growth_30d: -20 }),
+            server(3, { growth_30d: 50, last_connected: 5 }),
+            server(4, { growth_30d: 0 }),
+            server(5, { growth_30d: 50, last_connected: 10 }),
+        ]
+        expect(ids(sortServers(growing, "growth", "desc"))).toEqual([5, 3, 4, 2, 1])
+        expect(ids(sortServers(growing, "growth", "asc"))).toEqual([2, 4, 5, 3, 1])
+    })
+
     it("sorts by name and by date added", () => {
         expect(ids(sortServers(list, "name", "desc"))).toEqual([2, 1, 3])
         expect(ids(sortServers(list, "recent", "desc"))).toEqual([3, 2, 1])

@@ -149,7 +149,9 @@
       "showResults": "Vezi rezultatele ({{count}})",
       "sortOldest": "Cele mai vechi primele",
       "sortNameDesc": "Nume (Z → A)",
-      "sortRelevance": "Relevanță"
+      "sortRelevance": "Relevanță",
+      "sortGrowth": "Cea mai mare creștere (30 z)",
+      "sortDecline": "Cea mai mare scădere (30 z)"
     }
   },
   "hero": {

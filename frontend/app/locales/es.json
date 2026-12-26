@@ -149,7 +149,9 @@
       "showResults": "Ver resultados ({{count}})",
       "sortOldest": "Más antiguos primero",
       "sortNameDesc": "Nombre (Z-A)",
-      "sortRelevance": "Relevancia"
+      "sortRelevance": "Relevancia",
+      "sortGrowth": "Mayor subida (30 d)",
+      "sortDecline": "Mayor bajada (30 d)"
     }
   },
   "hero": {

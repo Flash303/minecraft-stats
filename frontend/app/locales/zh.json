@@ -149,7 +149,9 @@
       "showResults": "查看结果 ({{count}})",
       "sortOldest": "最早添加优先",
       "sortNameDesc": "按名称 (Z-A)",
-      "sortRelevance": "相关性"
+      "sortRelevance": "相关性",
+      "sortGrowth": "增长最多 (30 天)",
+      "sortDecline": "下降最多 (30 天)"
     }
   },
   "hero": {

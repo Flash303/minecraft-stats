@@ -149,7 +149,9 @@
       "showResults": "Pokaż wyniki ({{count}})",
       "sortOldest": "Najstarsze najpierw",
       "sortNameDesc": "Nazwa (Z–A)",
-      "sortRelevance": "Trafność"
+      "sortRelevance": "Trafność",
+      "sortGrowth": "Największy wzrost (30 dni)",
+      "sortDecline": "Największy spadek (30 dni)"
     }
   },
   "hero": {

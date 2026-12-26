@@ -149,7 +149,9 @@
       "showResults": "결과 보기 ({{count}})",
       "sortOldest": "오래된 순",
       "sortNameDesc": "이름순 (Z-A)",
-      "sortRelevance": "관련도"
+      "sortRelevance": "관련도",
+      "sortGrowth": "증가율 높은 순 (30일)",
+      "sortDecline": "감소율 높은 순 (30일)"
     }
   },
   "hero": {

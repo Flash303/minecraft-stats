@@ -2,6 +2,7 @@ import { useCallback, useMemo } from "react"
 import { useSearchParams } from "react-router"
 import {
     parseFilters,
+    SORT_FIELDS,
     writeFilters,
     type ServerFilters,
     type SortDirection,
@@ -18,7 +19,7 @@ export function useServerListParams({ isAdmin }: { isAdmin: boolean }) {
         tabParam === "online" || tabParam === "offline" || (tabParam === "hidden" && isAdmin) ? tabParam : "all"
 
     const sortParam = searchParams.get("sort")
-    const sort: SortField = sortParam === "name" || sortParam === "recent" ? sortParam : "popularity"
+    const sort: SortField = SORT_FIELDS.find((field) => field === sortParam) ?? "popularity"
     const direction: SortDirection = searchParams.get("dir") === "asc" ? "asc" : "desc"
 
     const filters = useMemo(() => parseFilters(searchParams), [searchParams])

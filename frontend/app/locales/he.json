@@ -149,7 +149,9 @@
       "showResults": "הצגת תוצאות ({{count}})",
       "sortOldest": "הישנים תחילה",
       "sortNameDesc": "שם (ת → א)",
-      "sortRelevance": "רלוונטיות"
+      "sortRelevance": "רלוונטיות",
+      "sortGrowth": "העלייה הגדולה ביותר (30 ימים)",
+      "sortDecline": "הירידה הגדולה ביותר (30 ימים)"
     }
   },
   "hero": {

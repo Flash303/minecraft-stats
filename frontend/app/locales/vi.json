@@ -149,7 +149,9 @@
       "showResults": "Xem kết quả ({{count}})",
       "sortOldest": "Cũ nhất trước",
       "sortNameDesc": "Tên (Z → A)",
-      "sortRelevance": "Mức độ liên quan"
+      "sortRelevance": "Mức độ liên quan",
+      "sortGrowth": "Tăng mạnh nhất (30 ngày)",
+      "sortDecline": "Giảm mạnh nhất (30 ngày)"
     }
   },
   "hero": {

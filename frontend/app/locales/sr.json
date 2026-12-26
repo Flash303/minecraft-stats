@@ -149,7 +149,9 @@
       "showResults": "Prikaži rezultate ({{count}})",
       "sortOldest": "Najstariji prvo",
       "sortNameDesc": "Naziv (Š → A)",
-      "sortRelevance": "Relevantnost"
+      "sortRelevance": "Relevantnost",
+      "sortGrowth": "Najveći rast (30 d)",
+      "sortDecline": "Najveći pad (30 d)"
     }
   },
   "hero": {

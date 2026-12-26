@@ -149,7 +149,9 @@
       "showResults": "Vis resultater ({{count}})",
       "sortOldest": "Ældste først",
       "sortNameDesc": "Navn (Z → A)",
-      "sortRelevance": "Relevans"
+      "sortRelevance": "Relevans",
+      "sortGrowth": "Største stigning (30 d)",
+      "sortDecline": "Største fald (30 d)"
     }
   },
   "hero": {

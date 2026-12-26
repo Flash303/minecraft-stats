@@ -149,7 +149,9 @@
       "showResults": "Zobrazit výsledky ({{count}})",
       "sortOldest": "Nejstarší první",
       "sortNameDesc": "Název (Z → A)",
-      "sortRelevance": "Relevance"
+      "sortRelevance": "Relevance",
+      "sortGrowth": "Největší nárůst (30 dní)",
+      "sortDecline": "Největší pokles (30 dní)"
     }
   },
   "hero": {

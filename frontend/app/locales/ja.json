@@ -149,7 +149,9 @@
       "showResults": "結果を表示 ({{count}})",
       "sortOldest": "古い順",
       "sortNameDesc": "名前順 (Z-A)",
-      "sortRelevance": "関連度"
+      "sortRelevance": "関連度",
+      "sortGrowth": "増加率が高い順 (30日)",
+      "sortDecline": "減少率が高い順 (30日)"
     }
   },
   "hero": {

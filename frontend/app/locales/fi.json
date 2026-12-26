@@ -149,7 +149,9 @@
       "showResults": "Näytä tulokset ({{count}})",
       "sortOldest": "Vanhimmat ensin",
       "sortNameDesc": "Nimi (Ö → A)",
-      "sortRelevance": "Osuvuus"
+      "sortRelevance": "Osuvuus",
+      "sortGrowth": "Suurin kasvu (30 pv)",
+      "sortDecline": "Suurin lasku (30 pv)"
     }
   },
   "hero": {

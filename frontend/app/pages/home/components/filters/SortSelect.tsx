@@ -7,6 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 const SORT_OPTIONS: { field: SortField; direction: SortDirection; labelKey: string }[] = [
     { field: "popularity", direction: "desc", labelKey: "serverList.exportSortPopularity" },
     { field: "popularity", direction: "asc", labelKey: "serverList.exportSortPopularityAsc" },
+    { field: "growth", direction: "desc", labelKey: "serverList.filters.sortGrowth" },
+    { field: "growth", direction: "asc", labelKey: "serverList.filters.sortDecline" },
     { field: "recent", direction: "desc", labelKey: "serverList.exportSortRecent" },
     { field: "recent", direction: "asc", labelKey: "serverList.filters.sortOldest" },
     { field: "name", direction: "desc", labelKey: "serverList.exportSortName" },

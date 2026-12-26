@@ -149,7 +149,9 @@
       "showResults": "Показать результаты ({{count}})",
       "sortOldest": "Сначала старые",
       "sortNameDesc": "По названию (Я–А)",
-      "sortRelevance": "Релевантность"
+      "sortRelevance": "Релевантность",
+      "sortGrowth": "Наибольший рост (30 д)",
+      "sortDecline": "Наибольшее падение (30 д)"
     }
   },
   "hero": {

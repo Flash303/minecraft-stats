@@ -149,7 +149,9 @@
       "showResults": "Resultaten tonen ({{count}})",
       "sortOldest": "Oudste eerst",
       "sortNameDesc": "Naam (Z-A)",
-      "sortRelevance": "Relevantie"
+      "sortRelevance": "Relevantie",
+      "sortGrowth": "Sterkste stijging (30 d)",
+      "sortDecline": "Sterkste daling (30 d)"
     }
   },
   "hero": {

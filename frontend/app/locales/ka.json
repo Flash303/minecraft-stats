@@ -149,7 +149,9 @@
       "showResults": "შედეგების ნახვა ({{count}})",
       "sortOldest": "ჯერ ძველები",
       "sortNameDesc": "სახელი (ჰ → ა)",
-      "sortRelevance": "რელევანტურობა"
+      "sortRelevance": "რელევანტურობა",
+      "sortGrowth": "ყველაზე დიდი ზრდა (30 დღე)",
+      "sortDecline": "ყველაზე დიდი კლება (30 დღე)"
     }
   },
   "hero": {
