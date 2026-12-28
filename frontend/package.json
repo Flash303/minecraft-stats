@@ -16,14 +16,14 @@
     "update:protocols": "bun scripts/update-minecraft-protocols.mjs"
   },
   "dependencies": {
-    "@clerk/react": "^6.22.3",
+    "@clerk/react": "^6.22.4",
     "@clerk/ui": "^1.48.0",
-    "@tanstack/react-query": "^5.108.8",
+    "@tanstack/react-query": "^5.108.9",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
-    "isbot": "^5.2.6",
-    "lucide-react": "^1.94.0",
+    "isbot": "^5.2.7",
+    "lucide-react": "^1.96.0",
     "radix-ui": "^1.9.1",
     "react": "^19.3.1",
     "react-day-picker": "^10.0.3",
@@ -38,7 +38,7 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.8",
+    "@babel/core": "^8.1.9",
     "@react-router/dev": "^8.5.5",
     "@rolldown/plugin-babel": "^0.3.2",
     "@tailwindcss/vite": "^4.3.5",
@@ -46,10 +46,10 @@
     "@types/bun": "^1.5.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "babel-plugin-react-compiler": "^1.0.0",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.4.4"
+    "vite": "^8.4.6"
   },
   "overrides": {
     "body-parser": "^2.4.0",
