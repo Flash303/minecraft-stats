@@ -1,4 +1,4 @@
-use crate::services::clients::BaseClientInfo;
+use crate::services::clients::{BaseClientInfo, ClientServers};
 use crate::state::AppState;
 use futures::stream::{self, StreamExt};
 use log::{error, warn};
@@ -16,7 +16,8 @@ const PUBLIC_SERVERS_URL: &str = "https://laby.net/api/v3/publicServers";
 pub struct LabyClientInfo {
     #[serde(flatten)]
     base: BaseClientInfo,
-    raw: Arc<RawLabyServer>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    raw: Option<Arc<RawLabyServer>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     yt_trailer: Option<String>,
 }
@@ -39,9 +40,24 @@ impl RawLabyServer {
     }
 }
 
-async fn construct_laby_info(state: &AppState, server: Arc<RawLabyServer>) -> LabyClientInfo {
+async fn construct_laby_info(
+    state: &AppState,
+    server: Arc<RawLabyServer>,
+    summary: bool,
+) -> LabyClientInfo {
     let srv_part = state.laby_partner_cache.get(&server.direct_ip);
     let is_partner = srv_part.map(|t| *t.value()).unwrap_or(false);
+
+    if summary {
+        return LabyClientInfo {
+            base: BaseClientInfo {
+                partner: is_partner,
+                background: None,
+            },
+            raw: None,
+            yt_trailer: None,
+        };
+    }
 
     let base = BaseClientInfo {
         partner: is_partner,
@@ -69,20 +85,24 @@ async fn construct_laby_info(state: &AppState, server: Arc<RawLabyServer>) -> La
 
     LabyClientInfo {
         base,
-        raw: server.clone(),
+        raw: Some(server),
         yt_trailer,
     }
 }
 
-pub async fn get_laby_infos(state: &AppState, current_server: &Server) -> Option<LabyClientInfo> {
-    let guard = state.laby_servers_cache.read().await;
-    for server in guard.iter() {
-        if server.matches(current_server.ip.as_str()) {
-            return Some(construct_laby_info(state, server.clone()).await);
-        }
-    }
+pub async fn get_laby_infos(
+    state: &AppState,
+    current_server: &Server,
+    summary: bool,
+) -> Option<LabyClientInfo> {
+    let ip = current_server.ip.as_str();
+    let server = state
+        .laby_servers_cache
+        .read()
+        .await
+        .find(ip, |server| server.matches(ip))?;
 
-    None
+    Some(construct_laby_info(state, server, summary).await)
 }
 
 #[derive(Deserialize, Default)]
@@ -155,7 +175,7 @@ pub async fn refresh_laby_infos(state: &AppState) {
         return;
     }
 
-    *state.laby_servers_cache.write().await = servers;
+    *state.laby_servers_cache.write().await = ClientServers::new(servers);
 }
 
 #[derive(Debug, Serialize, Deserialize)]

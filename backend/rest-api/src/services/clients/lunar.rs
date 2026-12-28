@@ -1,4 +1,4 @@
-use crate::services::clients::BaseClientInfo;
+use crate::services::clients::{BaseClientInfo, ClientServers};
 use crate::state::AppState;
 use log::{error, warn};
 use repository::models::server::Server;
@@ -13,16 +13,32 @@ const LUNAR_PARTNER_MAPPING_URL: &str = "https://api.lunarclientprod.com/launche
 pub struct LunarClientInfo {
     #[serde(flatten)]
     base: BaseClientInfo,
-    raw: Arc<RawLunarServer>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    raw: Option<Arc<RawLunarServer>>,
     raw_partner: Option<RawLunarPartnerServer>,
 }
 
-fn construct_lunar_info(state: &AppState, server: Arc<RawLunarServer>) -> LunarClientInfo {
+fn construct_lunar_info(
+    state: &AppState,
+    server: Arc<RawLunarServer>,
+    summary: bool,
+) -> LunarClientInfo {
     let srv_part = state.lunar_partner_cache.get(&server.id);
     let is_partner = srv_part
         .as_ref()
         .and_then(|info| info.partnered)
         .unwrap_or(false);
+
+    if summary {
+        return LunarClientInfo {
+            base: BaseClientInfo {
+                partner: is_partner,
+                background: None,
+            },
+            raw: None,
+            raw_partner: None,
+        };
+    }
 
     let base = BaseClientInfo {
         partner: is_partner,
@@ -31,24 +47,22 @@ fn construct_lunar_info(state: &AppState, server: Arc<RawLunarServer>) -> LunarC
 
     LunarClientInfo {
         base,
-        raw: server.clone(),
+        raw: Some(server.clone()),
         raw_partner: srv_part.map(|info| info.value().clone()),
     }
 }
 
-pub async fn get_lunar_infos(state: &AppState, current_server: &Server) -> Option<LunarClientInfo> {
-    let guard = state.lunar_servers_cache.read().await;
-    for server in guard.iter() {
-        if server.addresses.contains(&current_server.ip)
-            || server
-                .primary_address
-                .eq_ignore_ascii_case(current_server.ip.as_str())
-        {
-            return Some(construct_lunar_info(state, server.clone()));
-        }
-    }
+pub async fn get_lunar_infos(
+    state: &AppState,
+    current_server: &Server,
+    summary: bool,
+) -> Option<LunarClientInfo> {
+    let ip = &current_server.ip;
+    let server = state.lunar_servers_cache.read().await.find(ip, |server| {
+        server.addresses.contains(ip) || server.primary_address.eq_ignore_ascii_case(ip)
+    })?;
 
-    None
+    Some(construct_lunar_info(state, server, summary))
 }
 
 pub async fn refresh_lunar_infos(state: &AppState) {
@@ -98,7 +112,7 @@ pub async fn refresh_lunar_infos(state: &AppState) {
     }
 
     let mut guard = state.lunar_servers_cache.write().await;
-    *guard = servers;
+    *guard = ClientServers::new(servers);
 }
 
 #[derive(Deserialize)]

@@ -50,7 +50,10 @@ impl McpTools {
         &self,
         Parameters(params): Parameters<SearchServersParams>,
     ) -> Result<Json<SearchServersResult>, AppError> {
-        let mut servers = self.repository.list_servers_without_favicon(None).await?;
+        let mut servers = self
+            .repository
+            .list_servers_without_favicon(None, false)
+            .await?;
 
         servers.retain(|server| !server.hidden && params.matches(server));
         servers.sort_by_key(|server| Reverse(server.last_connected));

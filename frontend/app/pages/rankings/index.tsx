@@ -4,9 +4,9 @@ import { useQuery } from "@tanstack/react-query"
 import { redirect, useLoaderData, type LoaderFunctionArgs, type MetaFunction } from "react-router"
 import { Info } from "lucide-react"
 import { useLanguage } from "@/core/contexts/LanguageContext"
-import { fetchServers, type Server } from "@/core/lib/api"
+import { fetchServer, fetchServers, type Server } from "@/core/lib/api"
 import type { Language } from "@/core/lib/i18n"
-import { SERVERS_QUERY_KEY } from "@/core/lib/query-keys"
+import { SERVER_MOTD_QUERY_KEY, SERVERS_QUERY_KEY } from "@/core/lib/query-keys"
 import { buildRanking, DEFAULT_RANKING, parseRanking, rankingPath, RANKINGS, type Ranking } from "@/core/lib/rankings"
 import {
     resolveMetaLanguage,
@@ -17,6 +17,7 @@ import {
     type DocumentMeta,
     type RouteMetaHandle,
 } from "@/core/lib/seo-meta"
+import { MINUTE_MS } from "@/core/lib/time"
 import { PageContainer } from "@/ui/layout/PageContainer"
 import { usePageServerStats } from "@/pages/home/hooks/usePageServerStats"
 import { LatestServers } from "./components/LatestServers"
@@ -24,6 +25,8 @@ import { RankingChart } from "./components/RankingChart"
 import { RankingSwitcher } from "./components/RankingSwitcher"
 
 export { ErrorBoundary } from "@/routes/catchall"
+
+const LOADING_MOTD = { text: "" }
 
 interface RankingData {
     ranking: Ranking
@@ -97,7 +100,6 @@ function selectInitialServers(servers: Server[], ranking: Ranking): Server[] {
 /** What the MOTD of the leader displays. */
 function getMotdFields(server: Server) {
     return {
-        last_motd: server.last_motd,
         last_max_players: server.last_max_players,
         last_version: server.last_version,
         last_protocol_version: server.last_protocol_version,
@@ -112,7 +114,12 @@ export async function loader(args: LoaderFunctionArgs): Promise<RankingData> {
     const forwardedFor = headers.get("x-forwarded-for") || headers.get("cf-connecting-ip") || headers.get("x-real-ip")
     try {
         const servers = await fetchServers(undefined, false, forwardedFor)
-        return { ranking, initialServers: selectInitialServers(servers, ranking) }
+        const initialServers = selectInitialServers(servers, ranking)
+        const leader = initialServers[0]
+        if (leader && ranking !== "latest") {
+            leader.last_motd = (await fetchServer(leader.id, undefined, forwardedFor))?.last_motd
+        }
+        return { ranking, initialServers }
     } catch (e) {
         console.error("SSR Error:", e)
         return { ranking, initialServers: [] }
@@ -145,6 +152,15 @@ export default function Rankings() {
     const rankedIds = useMemo(() => ranked?.map((server) => server.id) ?? [], [ranked])
     const { statsById } = usePageServerStats(rankedIds)
 
+    const leaderId = ranking === "latest" ? undefined : rankedIds[0]
+    const { data: leaderMotd = LOADING_MOTD } = useQuery({
+        queryKey: [...SERVER_MOTD_QUERY_KEY, leaderId],
+        queryFn: async () => (await fetchServer(leaderId!))?.last_motd ?? null,
+        enabled: leaderId !== undefined,
+        initialData: initialServers.find((server) => server.id === leaderId)?.last_motd,
+        staleTime: MINUTE_MS,
+    })
+
     return (
         <PageContainer className="space-y-8 py-8 sm:py-10">
             <header className="max-w-2xl space-y-2">
@@ -169,7 +185,7 @@ export default function Rankings() {
             ) : ranking === "latest" ? (
                 <LatestServers servers={ranked} statsById={statsById} />
             ) : (
-                <RankingChart servers={ranked} ranking={ranking} statsById={statsById} />
+                <RankingChart servers={ranked} ranking={ranking} statsById={statsById} leaderMotd={leaderMotd} />
             )}
 
             <p className="flex max-w-3xl gap-2 text-sm leading-relaxed text-muted-foreground">

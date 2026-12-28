@@ -144,6 +144,8 @@ pub struct ServerListQueryParams {
     #[serde(default, deserialize_with = "deserialize_opt_comma_separated")]
     #[param(value_type = Option<String>, example = "1,2,3")]
     pub ids: Option<Vec<u32>>,
+    /// Leave out `last_motd` and only keep `partner` in `client_infos`, for a much lighter response.
+    pub summary: Option<bool>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -170,9 +172,10 @@ impl BiggerServerResponse {
         state: &AppState,
         server: Server,
         user: Option<Arc<ClerkUser>>,
+        summary: bool,
     ) -> BiggerServerResponse {
         Self {
-            client_infos: get_client_infos(state, &server).await,
+            client_infos: get_client_infos(state, &server, summary).await,
             server,
             stats_data: None,
             user,
@@ -181,7 +184,7 @@ impl BiggerServerResponse {
 
     pub async fn from(state: &AppState, server: Server) -> BiggerServerResponse {
         Self {
-            client_infos: get_client_infos(state, &server).await,
+            client_infos: get_client_infos(state, &server, false).await,
             server,
             stats_data: None,
             user: None,

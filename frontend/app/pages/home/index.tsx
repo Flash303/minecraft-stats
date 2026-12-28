@@ -54,9 +54,9 @@ export const handle: RouteMetaHandle = {
 }
 
 // Reduce each server to what the home page actually needs before serializing
-// it into the SSR HTML (~90% of the raw payload is unused: full client_infos,
-// motd...). The client then refetches the full list, so no field listed here
-// may be missing from the initial card render.
+// it into the SSR HTML (peak, 7-day growth, ping time... are unused). The
+// client then refetches the full list, so no field listed here may be missing
+// from the initial card render.
 function toServerCardSummary(server: Server): Server {
     return {
         id: server.id,

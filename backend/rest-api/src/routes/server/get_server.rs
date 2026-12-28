@@ -70,7 +70,7 @@ pub async fn get_server(
         .ok();
 
     Ok(ResponseFormat::success(
-        BiggerServerResponse::from_user(&state, server, user).await,
+        BiggerServerResponse::from_user(&state, server, user, false).await,
         StatusCode::OK,
     ))
 }

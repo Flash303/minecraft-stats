@@ -10,6 +10,7 @@ pub mod worker;
 use crate::middleware::auth::auth_middleware;
 use crate::middleware::statistics::stats_middleware;
 use crate::routes::admin;
+use crate::services::clients::ClientServers;
 use crate::state::AppState;
 use crate::utils::cache::TtlCache;
 use axum::Router;
@@ -142,11 +143,11 @@ async fn main() {
         peak_hours_cache: TtlCache::new(),
 
         laby_partner_cache: Arc::new(DashMap::new()),
-        laby_servers_cache: Arc::new(RwLock::new(Vec::new())),
+        laby_servers_cache: Arc::new(RwLock::new(ClientServers::new(Vec::new()))),
         laby_manifest_cache: TtlCache::new(),
 
         lunar_partner_cache: Arc::new(DashMap::new()),
-        lunar_servers_cache: Arc::new(RwLock::new(Vec::new())),
+        lunar_servers_cache: Arc::new(RwLock::new(ClientServers::new(Vec::new()))),
     };
 
     worker::client_fetcher::start(state.clone());

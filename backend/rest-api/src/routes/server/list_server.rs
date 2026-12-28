@@ -29,10 +29,11 @@ pub async fn list_all_servers(
     Extension(user): Extension<Option<ClerkClaims>>,
 ) -> Result<ResponseFormat<Vec<BiggerServerResponse>>, AppError> {
     let do_include_stats = query.include_stats.unwrap_or(false);
+    let summary = query.summary.unwrap_or(false);
 
     let server_list = state
         .repository
-        .list_servers_without_favicon(query.ids.as_deref())
+        .list_servers_without_favicon(query.ids.as_deref(), !summary)
         .await?;
 
     let is_admin = user.is_some_and(|u| u.is_admin());
@@ -46,7 +47,7 @@ pub async fn list_all_servers(
                         .ok();
                 }
 
-                BiggerServerResponse::from_user(&state, server, server_creator).await
+                BiggerServerResponse::from_user(&state, server, server_creator, summary).await
             })
             .buffered(5)
             .collect()
