@@ -14,7 +14,7 @@ use crate::services::clients::ClientServers;
 use crate::state::AppState;
 use crate::utils::cache::TtlCache;
 use axum::Router;
-use axum::middleware::{from_fn, from_fn_with_state};
+use axum::middleware::from_fn_with_state;
 use axum::{extract::DefaultBodyLimit, http::Method};
 use dashmap::DashMap;
 use log::info;
@@ -160,7 +160,7 @@ async fn main() {
         .nest("/mcp", routes::mcp::router::router(state.clone()))
         .merge(routes::docs::router::router())
         .nest("/admin", admin::routes::router(state.clone()))
-        .layer(from_fn(stats_middleware))
+        .layer(from_fn_with_state(state.clone(), stats_middleware))
         .route_layer(from_fn_with_state(state.clone(), auth_middleware))
         .with_state(state)
         .layer(cors)

@@ -26,7 +26,7 @@ pub(super) async fn create_alert(
     // Verify server exists
     state
         .repository
-        .get_server(server_id)
+        .get_server_without_favicon(server_id)
         .await?
         .ok_or(AppError::ServerNotFound)?;
 

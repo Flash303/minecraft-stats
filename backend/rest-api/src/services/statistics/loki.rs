@@ -1,3 +1,4 @@
+use reqwest::Client;
 use serde::Serialize;
 use std::collections::HashMap;
 use std::env;
@@ -16,6 +17,7 @@ struct LokiStream {
 
 #[allow(clippy::too_many_arguments)]
 pub async fn send_to_loki(
+    client: &Client,
     route: &str,
     method: &str,
     status: u16,
@@ -51,9 +53,6 @@ pub async fn send_to_loki(
             }],
         };
 
-        tokio::spawn(async move {
-            let client = reqwest::Client::new();
-            let _ = client.post(result).json(&payload).send().await;
-        });
+        let _ = client.post(result).json(&payload).send().await;
     }
 }

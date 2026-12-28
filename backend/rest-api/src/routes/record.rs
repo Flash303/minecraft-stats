@@ -88,7 +88,7 @@ pub async fn fetch_records(
     let instant = Instant::now();
     let server = state
         .repository
-        .get_server(id)
+        .get_server_without_favicon(id)
         .await?
         .ok_or(AppError::ServerNotFound)?;
 
