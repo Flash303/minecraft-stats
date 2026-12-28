@@ -8,6 +8,7 @@ use tokio::sync::RwLock;
 
 use crate::services::clerk::account_checker::JwksStore;
 use crate::services::clerk::model::ClerkUser;
+use crate::services::clients::ClientServers;
 use crate::services::clients::laby::RawLabyServer;
 use crate::services::clients::lunar::{RawLunarPartnerServer, RawLunarServer};
 use crate::utils::cache::TtlCache;
@@ -31,9 +32,9 @@ pub struct AppState {
     pub peak_hours_cache: TtlCache<u32, Arc<Vec<HourlyAverage>>>,
 
     pub laby_partner_cache: Arc<DashMap<String, bool>>,
-    pub laby_servers_cache: Arc<RwLock<Vec<Arc<RawLabyServer>>>>,
+    pub laby_servers_cache: Arc<RwLock<ClientServers<RawLabyServer>>>,
     pub laby_manifest_cache: TtlCache<String, Option<String>>,
 
-    pub lunar_servers_cache: Arc<RwLock<Vec<Arc<RawLunarServer>>>>,
+    pub lunar_servers_cache: Arc<RwLock<ClientServers<RawLunarServer>>>,
     pub lunar_partner_cache: Arc<DashMap<String, RawLunarPartnerServer>>,
 }

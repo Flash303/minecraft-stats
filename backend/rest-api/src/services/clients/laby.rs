@@ -1,4 +1,4 @@
-use crate::services::clients::BaseClientInfo;
+use crate::services::clients::{BaseClientInfo, ClientServers};
 use crate::state::AppState;
 use futures::stream::{self, StreamExt};
 use log::{error, warn};
@@ -75,14 +75,14 @@ async fn construct_laby_info(state: &AppState, server: Arc<RawLabyServer>) -> La
 }
 
 pub async fn get_laby_infos(state: &AppState, current_server: &Server) -> Option<LabyClientInfo> {
-    let guard = state.laby_servers_cache.read().await;
-    for server in guard.iter() {
-        if server.matches(current_server.ip.as_str()) {
-            return Some(construct_laby_info(state, server.clone()).await);
-        }
-    }
+    let ip = current_server.ip.as_str();
+    let server = state
+        .laby_servers_cache
+        .read()
+        .await
+        .find(ip, |server| server.matches(ip))?;
 
-    None
+    Some(construct_laby_info(state, server).await)
 }
 
 #[derive(Deserialize, Default)]
@@ -155,7 +155,7 @@ pub async fn refresh_laby_infos(state: &AppState) {
         return;
     }
 
-    *state.laby_servers_cache.write().await = servers;
+    *state.laby_servers_cache.write().await = ClientServers::new(servers);
 }
 
 #[derive(Debug, Serialize, Deserialize)]
