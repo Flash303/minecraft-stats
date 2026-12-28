@@ -603,7 +603,7 @@
   },
   "error": {
     "server_creation": {
-      "not_reachable": "Server je nedostupný.",
+      "not_reachable": "Server je nedostupný nebo mu odpověď trvala příliš dlouho.",
       "already_exist": "Vytvoření serveru selhalo: Tento server již existuje.",
       "duplicate": "Podobný server již existuje.",
       "database_problem": "Při přidávání serveru došlo k chybě databáze."

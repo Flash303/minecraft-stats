@@ -603,7 +603,7 @@
   },
   "error": {
     "server_creation": {
-      "not_reachable": ".השרת אינו נגיש",
+      "not_reachable": ".השרת אינו נגיש או שלקח לו יותר מדי זמן להגיב",
       "already_exist": "יצירת השרת נכשלה: שרת זה כבר קיים.",
       "duplicate": ".קיים שרת דומה",
       "database_problem": ".אירעה שגיאת מסד נתונים בהוספת השרת"

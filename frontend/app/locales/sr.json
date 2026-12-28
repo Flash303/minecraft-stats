@@ -603,7 +603,7 @@
   },
   "error": {
     "server_creation": {
-      "not_reachable": "Server je nedostupan.",
+      "not_reachable": "Server je nedostupan ili mu je trebalo previše vremena da odgovori.",
       "already_exist": "Pravljenje servera nije uspelo: Ovaj server već postoji.",
       "duplicate": "Sličan server već postoji.",
       "database_problem": "Došlo je do greške baze pri dodavanju servera."

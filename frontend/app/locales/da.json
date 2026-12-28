@@ -603,7 +603,7 @@
   },
   "error": {
     "server_creation": {
-      "not_reachable": "Serveren er ikke tilgængelig.",
+      "not_reachable": "Serveren er ikke tilgængelig eller var for længe om at svare.",
       "already_exist": "Oprettelse af server mislykkedes: Denne server findes allerede.",
       "duplicate": "En lignende server findes allerede.",
       "database_problem": "Der opstod en databasefejl under tilføjelse af serveren."

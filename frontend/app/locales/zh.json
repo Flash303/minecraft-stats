@@ -603,7 +603,7 @@
   },
   "error": {
     "server_creation": {
-      "not_reachable": "无法连接到该服务器。",
+      "not_reachable": "无法连接到该服务器，或服务器响应时间过长。",
       "already_exist": "服务器创建失败：此服务器已存在。",
       "duplicate": "已存在相似的服务器。",
       "database_problem": "添加服务器时发生数据库错误。"

@@ -603,7 +603,7 @@
   },
   "error": {
     "server_creation": {
-      "not_reachable": "De server is onbereikbaar.",
+      "not_reachable": "De server is onbereikbaar of deed er te lang over om te antwoorden.",
       "already_exist": "Server aanmaken mislukt: Deze server bestaat al.",
       "duplicate": "Een vergelijkbare server bestaat al.",
       "database_problem": "Er is een databasefout opgetreden bij het toevoegen van de server."

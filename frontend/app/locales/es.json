@@ -603,7 +603,7 @@
   },
   "error": {
     "server_creation": {
-      "not_reachable": "El servidor es inalcanzable.",
+      "not_reachable": "El servidor es inalcanzable o ha tardado demasiado en responder.",
       "already_exist": "Error al crear el servidor: Este servidor ya existe.",
       "duplicate": "Ya existe un servidor similar.",
       "database_problem": "Ocurrió un error en la base de datos al añadir el servidor."
