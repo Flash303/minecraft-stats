@@ -528,7 +528,12 @@ impl Repository for PostgresRepository {
                 last_ping_time = u.last_ping_time,
                 last_sample = u.last_sample,
                 last_protocol_version = u.last_protocol_version,
-                last_favicon = CASE WHEN s.forced_favicon THEN s.last_favicon ELSE u.last_favicon END,
+                -- An unchanged favicon is kept, to avoid rewriting it at each round. A new server
+                -- already has the hash, but not the favicon.
+                last_favicon = CASE
+                    WHEN s.forced_favicon
+                        OR (s.last_favicon IS NOT NULL AND s.favicon_hash IS NOT DISTINCT FROM u.favicon_hash)
+                    THEN s.last_favicon ELSE u.last_favicon END,
                 favicon_hash = CASE WHEN s.forced_favicon THEN s.favicon_hash ELSE u.favicon_hash END,
                 resolved_endpoint = COALESCE(u.resolved_endpoint, s.resolved_endpoint)
             FROM UNNEST($1::int[], $2::text[], $3::int4[], $4::text[], $5::int4[], $6::text[], $7::text[], $8::int4[], $9::text[], $10::int8[], $11::text[], $12::text[], $13::text[])
