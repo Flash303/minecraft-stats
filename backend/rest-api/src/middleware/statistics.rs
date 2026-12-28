@@ -1,6 +1,6 @@
 use axum::{
     body::{Body, HttpBody},
-    extract::{ConnectInfo, Request},
+    extract::{ConnectInfo, Request, State},
     middleware::Next,
     response::Response,
 };
@@ -8,10 +8,12 @@ use std::{net::SocketAddr, time::Instant};
 
 use crate::{
     services::{clerk::model::ClerkClaims, statistics::loki::send_to_loki},
+    state::AppState,
     utils::real_ip::get_client_ip,
 };
 
 pub async fn stats_middleware(
+    State(state): State<AppState>,
     ConnectInfo(addr): ConnectInfo<SocketAddr>,
     request: Request<Body>,
     next: Next,
@@ -57,6 +59,7 @@ pub async fn stats_middleware(
 
     tokio::spawn(async move {
         send_to_loki(
+            &state.http_client,
             &route,
             &method,
             status,
