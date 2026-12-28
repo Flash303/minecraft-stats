@@ -603,7 +603,7 @@
   },
   "error": {
     "server_creation": {
-      "not_reachable": "Palvelimeen ei saada yhteyttä.",
+      "not_reachable": "Palvelimeen ei saada yhteyttä tai sen vastaus kesti liian kauan.",
       "already_exist": "Palvelimen luonti epäonnistui: tämä palvelin on jo olemassa.",
       "duplicate": "Samankaltainen palvelin on jo olemassa.",
       "database_problem": "Palvelinta lisättäessä tapahtui tietokantavirhe."

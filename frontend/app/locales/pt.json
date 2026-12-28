@@ -603,7 +603,7 @@
   },
   "error": {
     "server_creation": {
-      "not_reachable": "O servidor está inacessível.",
+      "not_reachable": "O servidor está inacessível ou demorou demasiado tempo a responder.",
       "already_exist": "Falha na criação do servidor: Este servidor já existe.",
       "duplicate": "Um servidor semelhante já existe.",
       "database_problem": "Ocorreu um erro de banco de dados ao adicionar o servidor."

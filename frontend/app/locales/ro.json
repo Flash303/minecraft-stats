@@ -603,7 +603,7 @@
   },
   "error": {
     "server_creation": {
-      "not_reachable": "Serverul este inaccesibil.",
+      "not_reachable": "Serverul este inaccesibil sau a răspuns prea greu.",
       "already_exist": "Crearea serverului a eșuat: acest server există deja.",
       "duplicate": "Există deja un server similar.",
       "database_problem": "A apărut o eroare de bază de date la adăugarea serverului."

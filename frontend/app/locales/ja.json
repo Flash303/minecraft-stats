@@ -603,7 +603,7 @@
   },
   "error": {
     "server_creation": {
-      "not_reachable": "サーバーに到達できません。",
+      "not_reachable": "サーバーに到達できないか、応答に時間がかかりすぎました。",
       "already_exist": "サーバー作成失敗: このサーバーはすでに存在します。",
       "duplicate": "似たようなサーバーがすでに存在します。",
       "database_problem": "サーバーの追加中にデータベースエラーが発生しました。"

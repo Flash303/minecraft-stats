@@ -603,7 +603,7 @@
   },
   "error": {
     "server_creation": {
-      "not_reachable": "The server is unreachable.",
+      "not_reachable": "The server is unreachable or took too long to respond.",
       "already_exist": "Server creation failed: This server already exists.",
       "duplicate": "A similar server already exists.",
       "database_problem": "A database error occurred while adding the server."

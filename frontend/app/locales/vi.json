@@ -603,7 +603,7 @@
   },
   "error": {
     "server_creation": {
-      "not_reachable": "Không thể kết nối máy chủ.",
+      "not_reachable": "Không thể kết nối máy chủ hoặc máy chủ phản hồi quá lâu.",
       "already_exist": "Tạo máy chủ thất bại: Máy chủ này đã tồn tại.",
       "duplicate": "Đã tồn tại máy chủ tương tự.",
       "database_problem": "Lỗi cơ sở dữ liệu khi thêm máy chủ."

@@ -603,7 +603,7 @@
   },
   "error": {
     "server_creation": {
-      "not_reachable": "서버에 연결할 수 없습니다.",
+      "not_reachable": "서버에 연결할 수 없거나 응답하는 데 시간이 너무 오래 걸렸습니다.",
       "already_exist": "서버 생성 실패: 이 서버는 이미 존재합니다.",
       "duplicate": "유사한 서버가 이미 존재합니다.",
       "database_problem": "서버를 추가하는 중 데이터베이스 오류가 발생했습니다."
