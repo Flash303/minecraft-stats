@@ -16,6 +16,12 @@ export const SERVERS_QUERY_KEY = ["servers"] as const
 export const SERVERS_STATS_QUERY_KEY = [...SERVERS_QUERY_KEY, "stats"] as const
 
 /**
+ * MOTD of a single server, which the list does not include.
+ * The full key is `[..., serverId]`.
+ */
+export const SERVER_MOTD_QUERY_KEY = [...SERVERS_QUERY_KEY, "motd"] as const
+
+/**
  * Requests filling `SERVERS_STATS_QUERY_KEY` (`include_stats=true&ids=...`).
  * The full key is `[..., sortedMissingIds]`. Deliberately NOT under
  * `SERVERS_QUERY_KEY`: clearing the stats cache is what triggers them again.

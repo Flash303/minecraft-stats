@@ -23,10 +23,11 @@ interface RankingChartProps {
     servers: Server[]
     ranking: Exclude<Ranking, "latest">
     statsById: ServerStatsById
+    leaderMotd: Server["last_motd"]
 }
 
 /** The ranking drawn as a bar chart: every bar is relative to the leader. */
-export function RankingChart({ servers, ranking, statsById }: RankingChartProps) {
+export function RankingChart({ servers, ranking, statsById, leaderMotd }: RankingChartProps) {
     const { t, language } = useLanguage()
     const topScore = getScore(servers[0], ranking) || 1
 
@@ -89,7 +90,7 @@ export function RankingChart({ servers, ranking, statsById }: RankingChartProps)
                                 <div className="mt-5 grid items-center gap-5 lg:grid-cols-[auto_minmax(0,1fr)]">
                                     {/* Above the row link: the MOTD scrolls sideways on small screens. */}
                                     <div className="relative z-10 min-w-0">
-                                        <ServerMotd server={server} t={t} />
+                                        <ServerMotd server={{ ...server, last_motd: leaderMotd }} t={t} />
                                     </div>
                                     <PlayersSparkline serverId={server.id} statsById={statsById} height={72} />
                                 </div>

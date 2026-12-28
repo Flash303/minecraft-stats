@@ -44,6 +44,7 @@ export function normalizeServerData(server: unknown): Server {
     return server as Server;
 }
 /**
+ * The list comes without the MOTDs, use `fetchServer` to get one.
  * @param ids Only return these servers (`?ids=1,2,3`). Omit to list every server.
  */
 export async function fetchServers(
@@ -52,11 +53,10 @@ export async function fetchServers(
     forwardedFor?: string | null,
     ids?: readonly number[]
 ): Promise<Server[]> {
-    const params = new URLSearchParams()
+    const params = new URLSearchParams({ summary: "true" })
     if (includeStats) params.set("include_stats", "true")
     if (ids) params.set("ids", ids.join(","))
-    const query = params.toString()
-    const url = `${API_BASE}/servers${query ? "?" + query : ""}`
+    const url = `${API_BASE}/servers?${params}`
     const res = await fetch(url, {
         headers: getHeaders(token, forwardedFor)
     })

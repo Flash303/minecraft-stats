@@ -27,10 +27,10 @@ pub struct BaseClientInfo {
     pub background: Option<String>,
 }
 
-pub async fn get_client_infos(state: &AppState, server: &Server) -> ClientInfos {
+pub async fn get_client_infos(state: &AppState, server: &Server, summary: bool) -> ClientInfos {
     ClientInfos {
-        laby: get_laby_infos(state, server).await,
-        lunar: get_lunar_infos(state, server).await,
+        laby: get_laby_infos(state, server, summary).await,
+        lunar: get_lunar_infos(state, server, summary).await,
     }
 }
 
