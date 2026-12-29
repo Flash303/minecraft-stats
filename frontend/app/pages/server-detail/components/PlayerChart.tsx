@@ -94,14 +94,14 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                 </div>
             `
 
-            const mainRow = u.series[1].show ? row(u.data[1][idx], resolveToken("--info")) : ""
+            const mainRow = u.series[1].show ? row(u.data[1][idx], resolveToken("--chart-1")) : ""
             if (comparisonShift === undefined || !u.series[2]?.show) return mainRow
 
             const locale = language === "fr" ? "fr-FR" : "en-US"
             const date = formatTooltipDateTime(u.data[0][idx] - comparisonShift, language, locale, t("common.time"))
             return mainRow + row(
                 u.data[2]?.[idx],
-                resolveToken("--warning"),
+                resolveToken("--info"),
                 `<span class="text-muted-foreground whitespace-nowrap">(${date})</span>`
             )
         }
@@ -122,7 +122,7 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
     const hasData = data.length > 0 || (comparisonData?.length ?? 0) > 0
     const options = useMemo(() => {
         const isDark = theme === "dark"
-        const strokeColor = resolveToken("--info")
+        const strokeColor = resolveToken("--chart-1")
         const fillColor = withAlpha(strokeColor, isDark ? 0.15 : 0.1)
         const gridColor = resolveToken("--chart-grid")
         const textColor = resolveToken("--chart-axis-text")
@@ -158,13 +158,15 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
             axes: [
                 {
                     stroke: textColor,
-                    grid: { stroke: gridColor },
+                    grid: { stroke: gridColor, width: 1 },
+                    ticks: { stroke: gridColor, width: 1 },
                     values: (_u: uPlot, vals: number[]) => vals.map(v => formatAxisTick(v, language, locale))
                 },
                 {
                     ...spacing.yAxis,
                     stroke: textColor,
-                    grid: { stroke: gridColor },
+                    grid: { stroke: gridColor, width: 1 },
+                    ticks: { ...spacing.yAxis.ticks, stroke: gridColor, width: 1 },
                     values: (_u: uPlot, vals: number[]) => vals.map(v => Math.round(v).toString())
                 }
             ],
@@ -189,7 +191,7 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                 },
                 ...(comparisonLabel === undefined ? [] : [{
                     label: comparisonLabel,
-                    stroke: resolveToken("--warning"),
+                    stroke: resolveToken("--info"),
                     width: 2,
                     spanGaps: false,
                     value: (_u: uPlot, val: number) => {
@@ -206,7 +208,7 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
             <div className="min-w-0 grow-[999]">{header}</div>
             {hasData && (
-                <span className="text-xs text-muted-foreground italic whitespace-nowrap">
+                <span className="text-xs text-muted-foreground whitespace-nowrap">
                     {t("common.pointsCount", { count: String(data.length) })}
                 </span>
             )}

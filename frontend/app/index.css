@@ -158,14 +158,18 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Titles and key figures. */
+  --font-display: "Plus Jakarta Sans", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
   --font-minecraft: "Minecraft Default", "Minecraft", "Geist Mono", monospace;
 
   --breakpoint-xs: 475px;
 
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
   /* Typographic micro-scale below text-xs: badges, counters, metadata */
-  --text-2xs: 0.625rem;
+  --text-2xs: 0.75rem;
   --text-2xs--line-height: 1rem;
 
   --color-background: var(--background);
@@ -179,6 +183,9 @@
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  /* Only read by the text-* utilities (text-primary, text-success). */
+  --text-color-primary: var(--primary-text);
+  --text-color-success: var(--success-text);
 
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -199,6 +206,8 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
 
+  --shadow-card: var(--card-shadow);
+
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -209,9 +218,13 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
 
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
+  /* Buttons, tabs and chips are fully rounded; cards use 2xl. */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
@@ -253,74 +266,80 @@
 @layer base {
   :root {
     color-scheme: light;
-    --background: #f4f4f5;
-    --foreground: #09090b;
+    --background: #f6f6f8;
+    --foreground: #141416;
     --card: #ffffff;
-    --card-foreground: #09090b;
+    --card-foreground: #141416;
     --popover: #ffffff;
-    --popover-foreground: #09090b;
-    --primary: #4f46e5;
-    --primary-foreground: #ffffff;
-    --secondary: #e4e4e7;
-    --secondary-foreground: #09090b;
-    --muted: #e4e4e7;
-    --muted-foreground: #52525b;
-    --accent: #e4e4e7;
-    --accent-foreground: #09090b;
-    --success: #059669;
-    --success-foreground: #ffffff;
-    --warning: #d97706;
+    --popover-foreground: #141416;
+    --primary: #f55a12;
+    --primary-foreground: #141416;
+    /* Darker than --primary so that orange text stays readable on light surfaces. */
+    --primary-text: #bf3f08;
+    --secondary: #ededf0;
+    --secondary-foreground: #141416;
+    --muted: #ededf0;
+    --muted-foreground: #5c5c66;
+    --accent: #ededf0;
+    --accent-foreground: #141416;
+    --success: #12a366;
+    --success-foreground: #141416;
+    --success-text: #047857;
+    --warning: #955800;
     --warning-foreground: #ffffff;
     --info: #2563eb;
     --info-foreground: #ffffff;
-    --destructive: #dc2626;
+    --destructive: #be123c;
     --destructive-foreground: #ffffff;
-    --border: #d4d4d8;
-    --input: #d4d4d8;
-    --ring: #4f46e5;
-    --chart-1: #e11d48;
-    --chart-2: #3b82f6;
-    --chart-3: #22c55e;
-    --chart-4: #f59e0b;
-    --chart-5: #6366f1;
-    --chart-grid: #e5e7eb;
-    --chart-axis-text: #374151;
-    --radius: 1rem;
+    --border: #e2e2e7;
+    --card-shadow: 0 1px 2px rgb(20 20 22 / 0.04), 0 6px 20px -8px rgb(20 20 22 / 0.08);
+    --input: #d6d6dd;
+    --ring: #bf3f08;
+    --chart-1: #f55a12;
+    --chart-2: #2563eb;
+    --chart-3: #0f9d6b;
+    --chart-4: #9333ea;
+    --chart-5: #b7860b;
+    --chart-grid: #ededf0;
+    --chart-axis-text: #5c5c66;
   }
   .dark {
     color-scheme: dark;
-    --background: #09090b;
-    --foreground: #fafafa;
-    --card: #18181b;
-    --card-foreground: #fafafa;
-    --popover: #09090b;
-    --popover-foreground: #fafafa;
-    --primary: #6366f1;
-    --primary-foreground: #09090b;
-    --secondary: #27272a;
-    --secondary-foreground: #fafafa;
-    --muted: #27272a;
-    --muted-foreground: #a1a1aa;
-    --accent: #27272a;
-    --accent-foreground: #fafafa;
-    --success: #10b981;
-    --success-foreground: #022c22;
+    --background: #141416;
+    --foreground: #f6f3ee;
+    --card: #1e1e21;
+    --card-foreground: #f6f3ee;
+    --popover: #1e1e21;
+    --popover-foreground: #f6f3ee;
+    --primary: #ff7a3d;
+    --primary-foreground: #141416;
+    --primary-text: #ff7a3d;
+    --secondary: #2a2a2e;
+    --secondary-foreground: #f6f3ee;
+    --muted: #2a2a2e;
+    --muted-foreground: #aeaaa3;
+    --accent: #2a2a2e;
+    --accent-foreground: #f6f3ee;
+    --success: #6fdc9b;
+    --success-text: #6fdc9b;
+    --success-foreground: #0c2417;
     --warning: #fbbf24;
-    --warning-foreground: #451a03;
-    --info: #3b82f6;
-    --info-foreground: #172554;
-    --destructive: #ef4444;
-    --destructive-foreground: #ffffff;
-    --border: #27272a;
-    --input: #27272a;
-    --ring: #6366f1;
-    --chart-1: #6366f1;
-    --chart-2: #10b981;
-    --chart-3: #eab308;
-    --chart-4: #a855f7;
-    --chart-5: #f97316;
-    --chart-grid: #374151;
-    --chart-axis-text: #d1d5db;
+    --warning-foreground: #2b1c02;
+    --info: #6ea8ff;
+    --info-foreground: #0b1a33;
+    --destructive: #ff9b8f;
+    --destructive-foreground: #2a0f0b;
+    --border: #323237;
+    --card-shadow: none;
+    --input: #3a3a40;
+    --ring: #ff7a3d;
+    --chart-1: #ff7a3d;
+    --chart-2: #5b9dff;
+    --chart-3: #2fb574;
+    --chart-4: #b86bf5;
+    --chart-5: #c99a1a;
+    --chart-grid: #2a2a2e;
+    --chart-axis-text: #aeaaa3;
   }
 }
 
@@ -330,6 +349,11 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
   }
 
   /* uPlot Selection styling */

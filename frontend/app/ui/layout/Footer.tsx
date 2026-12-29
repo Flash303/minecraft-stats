@@ -13,17 +13,17 @@ export function Footer() {
     const currentYear = new Date().getFullYear()
 
     return (
-        <footer className="border-t border-border/60 bg-background/80 backdrop-blur-xs select-none">
+        <footer className="border-t">
             <PageContainer className="flex flex-col justify-between gap-6 py-10 md:flex-row md:items-center">
                 {/* Left side: Site branding & info */}
                 <div className="flex max-w-sm flex-col gap-2">
                     <div className="flex items-center gap-2">
                         <img src={logo} alt="" loading="lazy" decoding="async" className="size-6 rounded-md object-contain" />
-                        <span className="font-bold tracking-tight text-foreground">
+                        <span className="font-display text-lg font-extrabold tracking-tight text-foreground">
                             {t("header.title")}
                         </span>
                     </div>
-                    <p className="text-xs leading-relaxed text-muted-foreground">
+                    <p className="text-sm leading-relaxed text-muted-foreground">
                         {t("footer.description")}
                     </p>
                 </div>
@@ -31,7 +31,7 @@ export function Footer() {
                 {/* Right side: Links & Credits */}
                 <nav
                     aria-label={t("header.navigation")}
-                    className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-semibold text-muted-foreground sm:gap-x-8"
+                    className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-muted-foreground sm:gap-x-8"
                 >
                     <Link to="/" className="transition-colors hover:text-primary">
                         {t("footer.home")}
@@ -79,7 +79,7 @@ export function Footer() {
             </PageContainer>
 
             {/* Bottom Row: Copyright & Technology stack info */}
-            <div className="border-t border-border/40">
+            <div className="border-t">
                 <PageContainer className="flex flex-col justify-between gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center">
                     <div>
                         &copy; {currentYear} {t("header.title")}. {t("footer.rights")}

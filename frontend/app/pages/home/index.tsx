@@ -245,7 +245,7 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
 
                         if (error) {
                             return (
-                                <div className="bg-destructive/10 text-destructive border-destructive/20 my-8 rounded-lg border p-4 text-center shadow-sm">
+                                <div className="bg-destructive/10 text-destructive border-destructive/20 my-8 rounded-2xl border p-4 text-center">
                                     {t("serverList.error")}
                                 </div>
                             )

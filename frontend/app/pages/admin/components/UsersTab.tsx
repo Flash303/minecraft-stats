@@ -14,7 +14,6 @@ import {
     DialogDescription
 } from "@/ui/components/dialog"
 import {
-    Users,
     Server as ServerIcon,
     Search,
     User as UserIcon,
@@ -69,8 +68,7 @@ export function UsersTab({
     return (
         <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
-                <h2 className="text-md font-semibold tracking-tight text-foreground flex items-center gap-2">
-                    <Users className="h-4.5 w-4.5 text-primary" />
+                <h2 className="text-xl font-bold tracking-tight text-foreground">
                     {t("admin.usersList")} ({filteredUsers.length})
                 </h2>
                 <div className="relative w-full max-w-sm">
@@ -81,7 +79,7 @@ export function UsersTab({
                         placeholder={t("admin.searchUser")}
                         value={userSearchQuery}
                         onChange={(e) => setUserSearchQuery(e.target.value)}
-                        className="pl-9 h-10 rounded-xl bg-background border-border"
+                        className="pl-9 h-10 bg-card"
                     />
                 </div>
             </div>
@@ -91,37 +89,37 @@ export function UsersTab({
                     filteredUsers.map((user) => {
                         const userServers = servers.filter(s => s.user_id === user.id)
                         return (
-                            <Card key={user.id} className="hover:shadow-md transition-all duration-300 bg-card border-border/60 rounded-2xl flex flex-col text-center p-6 gap-0">
+                            <Card key={user.id} className="flex flex-col text-center p-6 gap-0">
                                 {/* Avatar */}
                                 {user.image_url ? (
                                     <img
                                         src={user.image_url}
                                         alt={t("alt.userAvatar", { name: user.username || t("profile.defaultUser") })}
-                                        className="h-16 w-16 mx-auto rounded-full object-cover border-2 border-primary/10 shadow-sm"
+                                        className="h-16 w-16 mx-auto rounded-full object-cover"
                                         loading="lazy"
                                         decoding="async"
                                     />
                                 ) : (
-                                    <div className="h-16 w-16 mx-auto rounded-full bg-muted flex items-center justify-center text-muted-foreground border-2 border-primary/10">
+                                    <div className="h-16 w-16 mx-auto rounded-full bg-muted flex items-center justify-center text-muted-foreground">
                                         <UserIcon className="h-8 w-8" />
                                     </div>
                                 )}
 
                                 {/* Details */}
-                                <span className="text-sm font-bold text-foreground mt-4 truncate">
+                                <span className="font-display text-lg font-bold text-foreground mt-4 truncate">
                                     {getUserDisplayName(user)}
                                 </span>
 
-                                <span className="text-xs text-muted-foreground mt-0.5 truncate font-mono">
+                                <span className="text-xs text-muted-foreground mt-0.5 truncate">
                                     {user.username ? `@${user.username}` : user.id}
                                 </span>
 
-                                <div className="text-2xs text-muted-foreground/60 font-mono select-all bg-background/40 py-1 px-2.5 rounded-lg w-fit mx-auto mt-3 truncate max-w-full border border-border">
+                                <div className="text-2xs text-muted-foreground font-mono select-all bg-muted py-1 px-3 rounded-full w-fit mx-auto mt-3 truncate max-w-full">
                                     {user.id}
                                 </div>
 
-                                 <div className="flex justify-center items-center gap-1.5 mt-5 pt-4 border-t border-border/80 text-xs font-semibold text-muted-foreground">
-                                    <ServerIcon className="h-3.5 w-3.5 text-primary/70" />
+                                 <div className="flex justify-center items-center gap-1.5 mt-5 pt-4 border-t text-xs text-muted-foreground">
+                                    <ServerIcon className="h-3.5 w-3.5 text-primary" />
                                     <span>
                                         {t(
                                             userServers.length > 1
@@ -136,7 +134,7 @@ export function UsersTab({
                                 <Button 
                                     id={`btn-inspect-user-${user.id}`}
                                     onClick={() => { setSelectedUserId(user.id); setIsInspectOpen(true); }}
-                                    className="w-full mt-4 h-9 text-xs rounded-xl cursor-pointer" 
+                                    className="w-full mt-4 cursor-pointer" 
                                     variant="outline"
                                 >
                                     {t("admin.users.manageServers")}
@@ -145,7 +143,7 @@ export function UsersTab({
                         )
                     })
                 ) : (
-                    <div className="col-span-full py-16 text-center text-muted-foreground border-2 border-dashed rounded-xl bg-card border-border">
+                    <div className="col-span-full py-16 text-center text-muted-foreground border border-dashed rounded-2xl">
                         {t("admin.users.noUsers")}
                     </div>
                 )}
@@ -178,8 +176,7 @@ export function UsersTab({
                     </DialogHeader>
 
                     <div className="py-4">
-                        <h3 className="text-sm font-semibold text-foreground mb-4 flex items-center gap-2">
-                            <ServerIcon className="h-4 w-4 text-primary" />
+                        <h3 className="text-base font-bold text-foreground mb-4">
                             {t("admin.createdServers")} ({selectedUserServers.length})
                         </h3>
 
@@ -190,26 +187,26 @@ export function UsersTab({
                                     return (
                                         <div 
                                             key={server.id} 
-                                            className={`flex items-center justify-between gap-4 p-3 rounded-xl border transition-all duration-300 ${
+                                            className={`flex items-center justify-between gap-4 p-3 rounded-xl border ${
                                                 isHidden 
 ? "bg-muted/30 border-dashed border-border opacity-70"
-                        : "bg-card border-border hover:shadow-xs"
+                        : "bg-card border-border"
                                             }`}
                                         >
                                             <div className="flex items-center gap-3 min-w-0">
                                                 <CustomServerIcon 
                                                     serverId={server.id}
-                                                    className="h-8 w-8 rounded shadow-xs flex-shrink-0 border" 
+                                                    className="size-9 rounded-lg object-cover flex-shrink-0" 
                                                     alt={t("alt.serverLogo", { name: server.name })} 
                                                 />
                                                 <div className="flex flex-col min-w-0">
                                                     <div className="flex items-center gap-2 flex-wrap">
-                                                        <span className="text-xs font-bold text-foreground leading-none">{server.name}</span>
+                                                        <span className="text-sm font-bold text-foreground leading-none">{server.name}</span>
                                                         {isHidden && (
-                                                            <Badge variant="destructive" className="h-3.5 text-2xs px-1 py-0 uppercase">{t("admin.hiddenBadge")}</Badge>
+                                                            <Badge variant="secondary" className="h-5 text-2xs">{t("admin.hiddenBadge")}</Badge>
                                                         )}
                                                     </div>
-                                                    <span className="font-mono text-2xs text-muted-foreground mt-0.5 truncate">{server.ip}:{server.port}</span>
+                                                    <span className="text-xs text-muted-foreground mt-1 truncate">{server.ip}:{server.port}</span>
                                                 </div>
                                             </div>
 

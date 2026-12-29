@@ -36,7 +36,7 @@ export function ThemeProvider({ children, serverTheme }: { children: ReactNode, 
         document.documentElement.classList.toggle("dark", theme === "dark")
         // The media-based metas in root.tsx follow the OS preference only;
         // override their content so browser chrome follows the chosen theme.
-        const themeColor = theme === "dark" ? "#09090b" : "#f4f4f5"
+        const themeColor = theme === "dark" ? "#141416" : "#ffffff"
         document
             .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
             .forEach((meta) => {

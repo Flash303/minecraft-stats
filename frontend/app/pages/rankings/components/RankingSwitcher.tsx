@@ -48,10 +48,10 @@ export function RankingSwitcher({ active, servers }: RankingSwitcherProps) {
                         preventScrollReset
                         aria-current={isActive ? "page" : undefined}
                         className={cn(
-                            "group flex min-w-44 flex-1 flex-col gap-3 rounded-xl border p-3.5 shadow-sm transition-all focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset",
+                            "group flex min-w-44 flex-1 flex-col gap-3 rounded-2xl border shadow-card p-4 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset",
                             isActive
                                 ? "border-primary bg-primary text-primary-foreground"
-                                : "bg-card text-foreground hover:-translate-y-0.5 hover:border-primary/60 hover:bg-accent hover:shadow-md active:translate-y-0"
+                                : "bg-card text-foreground hover:border-primary/60 hover:bg-accent"
                         )}
                     >
                         <span className="flex items-center gap-2 text-sm font-bold whitespace-nowrap">
@@ -67,14 +67,14 @@ export function RankingSwitcher({ active, servers }: RankingSwitcherProps) {
                         <span className="flex h-9 min-w-0 items-center gap-2.5">
                             {leader && (
                                 <>
-                                    <ServerIcon serverId={leader.id} className="size-8 shrink-0 rounded-md object-cover" />
+                                    <ServerIcon serverId={leader.id} className="size-8 shrink-0 rounded-lg object-cover" />
                                     <span className="flex min-w-0 flex-col">
                                         <span className="truncate text-sm font-semibold">{leader.name}</span>
                                         <span
                                             dir="ltr"
                                             className={cn(
                                                 "truncate text-xs tabular-nums",
-                                                isActive ? "text-primary-foreground/80" : "text-muted-foreground"
+                                                isActive ? "text-primary-foreground" : "text-muted-foreground"
                                             )}
                                         >
                                             {formatScore(leader, ranking, language)}

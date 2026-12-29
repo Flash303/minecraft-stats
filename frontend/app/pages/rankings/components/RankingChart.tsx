@@ -32,14 +32,14 @@ export function RankingChart({ servers, ranking, statsById, leaderMotd }: Rankin
     const topScore = getScore(servers[0], ranking) || 1
 
     return (
-        <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+        <div className="overflow-hidden rounded-2xl border bg-card shadow-card">
             <div className={cn(COLUMNS, "border-b px-4 py-2.5 text-xs font-semibold text-muted-foreground sm:px-5")}>
                 <span className="col-span-2 col-start-2">{t("rankings.server")}</span>
                 <span className="hidden text-center md:col-start-5 md:block">{t("serverDetail.last24Hours")}</span>
                 {/* The unit is written in lower case elsewhere ("1 200 players"). */}
                 <span className="col-start-4 block text-end first-letter:uppercase md:col-start-6">{t(UNIT_KEYS[ranking])}</span>
             </div>
-            <ol className="divide-y divide-border/60">
+            <ol className="divide-y">
                 {servers.map((server, index) => {
                     const isLeader = index === 0
                     const percent = ((getScore(server, ranking) ?? 0) / topScore) * 100
@@ -48,25 +48,27 @@ export function RankingChart({ servers, ranking, statsById, leaderMotd }: Rankin
                             key={server.id}
                             className={cn(
                                 "group relative px-4 transition-colors hover:bg-muted/40 sm:px-5",
-                                isLeader ? "bg-primary/5 py-5" : "py-3"
+                                isLeader ? "bg-muted/50 py-5" : "py-3"
                             )}
                         >
                             <div className={COLUMNS}>
-                                <span className="text-center font-minecraft text-sm text-muted-foreground">{index + 1}</span>
+                                <span className="text-center text-sm font-semibold text-muted-foreground tabular-nums">{index + 1}</span>
                                 <ServerIcon
                                     serverId={server.id}
                                     loading={index < 8 ? "eager" : "lazy"}
-                                    className="size-10 rounded-md object-cover"
+                                    className="size-10 rounded-lg object-cover"
                                 />
                                 <ServerIdentity server={server} />
                                 <div
                                     aria-hidden="true"
-                                    className="order-last col-span-3 col-start-2 mt-2 md:order-none md:col-span-1 md:col-start-auto md:mt-0"
+                                    className="order-last col-span-3 col-start-2 mt-2 flex items-center md:order-none md:col-span-1 md:col-start-auto md:mt-0"
                                 >
                                     <div
                                         style={{ width: `${percent}%` }}
-                                        className={cn("min-w-1 rounded-e-sm bg-primary", isLeader ? "h-4" : "h-2.5")}
+                                        className={cn("min-w-2 shrink-0 rounded-full bg-chart-1", isLeader ? "h-4" : "h-2.5")}
                                     />
+                                    {/* Thin track up to the leader's score. */}
+                                    <div className="h-0.5 flex-1 rounded-e-full bg-chart-1/35" />
                                 </div>
                                 <div className="hidden md:block">
                                     {!isLeader && <PlayersSparkline serverId={server.id} statsById={statsById} height={36} />}
@@ -74,7 +76,7 @@ export function RankingChart({ servers, ranking, statsById, leaderMotd }: Rankin
                                 <div className="flex flex-col items-end text-end">
                                     <span
                                         dir="ltr"
-                                        className={cn("font-extrabold text-foreground tabular-nums", isLeader ? "text-2xl" : "text-base")}
+                                        className={cn("font-display font-extrabold text-foreground tabular-nums", isLeader ? "text-3xl" : "text-lg")}
                                     >
                                         {formatScore(server, ranking, language)}
                                     </span>

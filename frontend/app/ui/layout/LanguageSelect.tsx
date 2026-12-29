@@ -34,7 +34,7 @@ export function LanguageSelect({ variant = "icon", className }: LanguageSelectPr
             <SelectTrigger
                 aria-label={t("header.selectLanguage")}
                 className={cn(
-                    "cursor-pointer border-none bg-transparent shadow-none hover:bg-muted focus-visible:bg-muted",
+                    "cursor-pointer rounded-full border-none bg-transparent hover:bg-muted focus-visible:bg-muted",
                     variant === "icon"
                         ? "size-10 shrink-0 justify-center px-0 [&_svg]:opacity-100"
                         : "h-9 w-auto min-w-0 gap-2 px-2 text-xs font-semibold [&_svg]:opacity-60",
@@ -42,7 +42,7 @@ export function LanguageSelect({ variant = "icon", className }: LanguageSelectPr
                 )}
             >
                 {variant === "icon" ? (
-                    <Languages aria-hidden="true" className="size-4 text-muted-foreground" />
+                    <Languages aria-hidden="true" className="size-4 text-foreground" />
                 ) : (
                     <span className="flex min-w-0 items-center gap-2">
                         <LanguageFlag code={current.value} className="w-4" />

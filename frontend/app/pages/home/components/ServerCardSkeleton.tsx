@@ -2,7 +2,7 @@ import { MiniChartSkeleton } from "./MiniChartSkeleton"
 
 export function ServerCardSkeleton() {
     return (
-        <div className="relative flex h-full w-full animate-pulse flex-col justify-between gap-2 rounded-2xl border border-border/80 bg-card/95 p-5 shadow-sm backdrop-blur-sm min-h-[185px]">
+        <div className="relative flex h-full w-full animate-pulse flex-col justify-between gap-2 rounded-2xl border bg-card shadow-card p-5 min-h-[185px]">
             {/* Top row */}
             <div className="flex flex-row gap-4 w-full min-w-0 items-start">
                 {/* Favicon Skeleton */}
@@ -29,7 +29,7 @@ export function ServerCardSkeleton() {
             </div>
 
             {/* Bottom row Skeleton */}
-            <div className="flex flex-row items-center justify-between gap-2 w-full pt-2 border-t border-border/30">
+            <div className="flex flex-row items-center justify-between gap-2 w-full pt-2 border-t">
                 <div className="flex flex-row items-center gap-1.5">
                     <div className="h-4 w-12 bg-muted/50 rounded-lg" />
                     <div className="h-4 w-16 bg-muted/50 rounded-lg" />

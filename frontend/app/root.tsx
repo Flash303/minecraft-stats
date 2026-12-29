@@ -16,6 +16,7 @@ import { ToastProvider } from "@/core/contexts/ToastContext";
 import { ClerkProvider } from "@clerk/react";
 import { dark } from "@clerk/ui/themes";
 import { useTheme } from "@/core/hooks/useTheme";
+import { resolveToken } from "@/core/lib/theme-colors";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AdminProvider } from "@/core/contexts/AdminContext";
 
@@ -123,8 +124,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <link rel="icon" type="image/webp" href="/logo.webp" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f4f5" />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141416" />
         <link rel="describedby" href="/llms.txt" type="text/plain" />
         {/* Plus Jakarta Sans is self-hosted (see index.css): no render-blocking
             Google Fonts stylesheet and no third-party requests. */}
@@ -202,7 +203,16 @@ function ThemedClerkProvider({ children }: { children: React.ReactNode }) {
   // @clerk/react): it only honors the `theme` key — the legacy `baseTheme`
   // key is silently ignored (verified in @clerk/ui's parseAppearance).
   const appearance = useMemo(
-    () => ({ theme: theme === "dark" ? dark : undefined }),
+    () => ({
+      theme: theme === "dark" ? dark : undefined,
+      variables: {
+        colorPrimary: resolveToken("--primary"),
+        colorPrimaryForeground: resolveToken("--primary-foreground"),
+        colorBackground: resolveToken("--card"),
+        colorForeground: resolveToken("--foreground"),
+        borderRadius: "0.75rem",
+      },
+    }),
     [theme]
   );
   return (

@@ -52,12 +52,12 @@ export function ServerDetailHeader({ server, t, language, backgroundUrl }: Serve
                     <ServerIcon
                         serverId={server.id}
                         alt={t("alt.serverLogo", { name: server.name })}
-                        className="h-16 w-16 sm:h-20 sm:w-20 rounded-xl border border-border/60 shadow-md flex-shrink-0 object-cover"
+                        className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl flex-shrink-0 object-cover"
                         loading="eager"
                     />
                     <div className="flex min-w-0 flex-col gap-2.5">
                         <div className="flex min-w-0 items-center gap-2.5">
-                            <h1 className="min-w-0 text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight line-clamp-2 break-words">
+                            <h1 className="min-w-0 text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight line-clamp-2 break-words">
                                 {server.name}
                             </h1>
                             {server.client_infos?.lunar && (
@@ -69,8 +69,8 @@ export function ServerDetailHeader({ server, t, language, backgroundUrl }: Serve
                         </div>
                         <div className="flex min-w-0 flex-wrap items-center gap-2">
                             <div className={cn(
-                                "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border",
-                                isOnline ? "bg-success/10 border-success/20 text-success" : "bg-destructive/10 border-destructive/20 text-destructive"
+                                "flex items-center h-8 gap-2 px-3 rounded-full text-sm font-semibold bg-muted",
+                                isOnline ? "text-success" : "text-destructive"
                             )}>
                                 <span className="relative flex h-2 w-2">
                                     {isOnline && <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-75"></span>}
@@ -82,7 +82,7 @@ export function ServerDetailHeader({ server, t, language, backgroundUrl }: Serve
                                 type="button"
                                 onClick={copy}
                                 aria-label={`${t("common.copy")} ${displayIp}`}
-                                className="flex min-w-0 max-w-full cursor-pointer items-center gap-2 rounded-lg border border-border/80 bg-card px-3 py-1 font-mono text-sm text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                                className="flex min-w-0 max-w-full cursor-pointer items-center h-8 gap-2 rounded-full border bg-card px-3 text-sm font-medium text-foreground transition-colors hover:border-primary/60 hover:text-primary"
                             >
                                 <span className="truncate">{displayIp}</span>
                                 {copied ? (

@@ -34,7 +34,7 @@ export function ActiveFilters({ groups, filters, onChange }: ActiveFiltersProps)
                             onChange={(groupsMode) => onChange({ ...filters, groupsMode })}
                         />
                     )}
-                    <div className="border-border bg-card flex flex-wrap items-center gap-1 rounded-xl border p-1">
+                    <div className="border-border bg-card flex flex-wrap items-center gap-1 rounded-3xl border p-1">
                         {group.options
                             .filter((option) => filters.values[group.id].includes(option.value))
                             .map((option, optionIndex) => (
@@ -53,7 +53,7 @@ export function ActiveFilters({ groups, filters, onChange }: ActiveFiltersProps)
                                         type="button"
                                         onClick={() => onChange(toggleFilterValue(filters, group.id, option.value))}
                                         aria-label={`${t("common.remove")} ${option.label}`}
-                                        className="bg-primary/10 hover:bg-destructive/10 hover:text-destructive inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs font-semibold transition-colors"
+                                        className="bg-primary/10 hover:bg-destructive/10 hover:text-destructive inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors"
                                     >
                                         {option.icon}
                                         {option.label}
@@ -85,7 +85,7 @@ function Connector({ mode, onChange }: { mode: MatchMode; onChange?: (mode: Matc
             type="button"
             onClick={() => onChange(mode === "all" ? "any" : "all")}
             title={t(mode === "all" ? "serverList.filters.matchAll" : "serverList.filters.matchAny")}
-            className="text-primary hover:bg-primary/10 min-h-8 cursor-pointer rounded-md px-1.5 text-xs font-semibold underline decoration-dotted underline-offset-4 transition-colors"
+            className="text-primary hover:bg-primary/10 min-h-8 cursor-pointer rounded-full px-2 text-xs font-semibold underline decoration-dotted underline-offset-4 transition-colors"
         >
             {word}
         </button>

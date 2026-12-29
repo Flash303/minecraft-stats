@@ -97,10 +97,10 @@ export function AccountAlertsTab({
                         {allAlerts.map((alert) => (
                             <div 
                                 key={alert.id} 
-                                className="group flex items-center justify-between gap-3 p-4 bg-muted/40 rounded-lg border border-border/80 transition-colors hover:bg-muted/60"
+                                className="group flex items-center justify-between gap-3 p-4 bg-card rounded-2xl border shadow-card transition-colors hover:bg-muted/60"
                             >
                                 <div className="flex min-w-0 flex-1 flex-col">
-                                    <span className="mb-1 truncate text-xs font-semibold tracking-wider text-muted-foreground">
+                                    <span className="mb-1 truncate text-xs text-muted-foreground">
                                         {t("profile.alertForServer")} : <strong className="ml-1 text-foreground">{alert.serverName}</strong>
                                     </span>
                                     <span className="text-sm font-medium text-foreground">
@@ -115,7 +115,7 @@ export function AccountAlertsTab({
                                 <Button 
                                     variant="ghost" 
                                     size="icon" 
-                                    className="h-9 w-9 shrink-0 rounded-md text-muted-foreground opacity-100 transition-opacity hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                                    className="h-9 w-9 shrink-0 text-muted-foreground opacity-100 transition-opacity hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
                                     title={t("profile.deleteAlert")}
                                     aria-label={t("profile.deleteAlert")}
                                     onClick={() => handleDeleteAlert(alert.id)}

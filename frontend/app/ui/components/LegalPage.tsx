@@ -24,7 +24,7 @@ export function LegalPage({ namespace }: { namespace: LegalNamespace }) {
 
     return (
         <PageContainer size="prose" className="select-text py-10 sm:py-12">
-            <h1 className="text-3xl font-bold text-foreground mb-2">
+            <h1 className="text-4xl font-extrabold tracking-tight text-foreground mb-2">
                 {t(`legal.${namespace}.title`)}
             </h1>
             <p className="text-sm text-muted-foreground mb-8">

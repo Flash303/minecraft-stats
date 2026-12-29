@@ -109,7 +109,7 @@ export function TransferOwnerModal({ server, users, getUserDisplayName, onSucces
                     <div
                         role="listbox"
                         aria-label={t("admin.servers.changeOwnerTitle")}
-                        className="max-h-56 overflow-y-auto rounded-md border divide-y"
+                        className="max-h-56 overflow-y-auto rounded-xl border divide-y"
                     >
                         {filteredUsers.length > 0 ? (
                             filteredUsers.map((user) => {

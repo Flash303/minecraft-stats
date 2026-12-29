@@ -90,13 +90,15 @@ export function buildMultiServerChartOptions({
         axes: [
             {
                 stroke: textColor,
-                grid: { stroke: gridColor },
+                grid: { stroke: gridColor, width: 1 },
+                ticks: { stroke: gridColor, width: 1 },
                 values: (_u: uPlot, vals: number[]) => vals.map(v => formatAxisTick(v, language, locale))
             },
             {
                 ...spacing.yAxis,
                 stroke: textColor,
-                grid: { stroke: gridColor },
+                grid: { stroke: gridColor, width: 1 },
+                ticks: { ...spacing.yAxis.ticks, stroke: gridColor, width: 1 },
             }
         ],
         series: series

@@ -9,22 +9,22 @@
  */
 
 const FALLBACKS: Record<string, { light: string; dark: string }> = {
-  "--primary": { light: "#4f46e5", dark: "#6366f1" },
-  "--info": { light: "#2563eb", dark: "#3b82f6" },
-  "--success": { light: "#059669", dark: "#10b981" },
-  "--warning": { light: "#d97706", dark: "#fbbf24" },
-  "--destructive": { light: "#dc2626", dark: "#ef4444" },
-  "--border": { light: "#d4d4d8", dark: "#27272a" },
-  "--card": { light: "#ffffff", dark: "#18181b" },
-  "--muted-foreground": { light: "#52525b", dark: "#a1a1aa" },
-  "--foreground": { light: "#09090b", dark: "#fafafa" },
-  "--chart-1": { light: "#e11d48", dark: "#6366f1" },
-  "--chart-2": { light: "#3b82f6", dark: "#10b981" },
-  "--chart-3": { light: "#22c55e", dark: "#eab308" },
-  "--chart-4": { light: "#f59e0b", dark: "#a855f7" },
-  "--chart-5": { light: "#6366f1", dark: "#f97316" },
-  "--chart-grid": { light: "#e5e7eb", dark: "#374151" },
-  "--chart-axis-text": { light: "#374151", dark: "#d1d5db" },
+  "--primary": { light: "#f55a12", dark: "#ff7a3d" },
+  "--info": { light: "#2563eb", dark: "#6ea8ff" },
+  "--success": { light: "#12a366", dark: "#6fdc9b" },
+  "--warning": { light: "#955800", dark: "#fbbf24" },
+  "--destructive": { light: "#be123c", dark: "#ff9b8f" },
+  "--border": { light: "#e2e2e7", dark: "#323237" },
+  "--card": { light: "#ffffff", dark: "#1e1e21" },
+  "--muted-foreground": { light: "#5c5c66", dark: "#aeaaa3" },
+  "--foreground": { light: "#141416", dark: "#f6f3ee" },
+  "--chart-1": { light: "#f55a12", dark: "#ff7a3d" },
+  "--chart-2": { light: "#2563eb", dark: "#5b9dff" },
+  "--chart-3": { light: "#0f9d6b", dark: "#2fb574" },
+  "--chart-4": { light: "#9333ea", dark: "#b86bf5" },
+  "--chart-5": { light: "#b7860b", dark: "#c99a1a" },
+  "--chart-grid": { light: "#ededf0", dark: "#2a2a2e" },
+  "--chart-axis-text": { light: "#5c5c66", dark: "#aeaaa3" },
 };
 
 function isDarkTheme(): boolean {

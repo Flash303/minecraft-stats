@@ -163,8 +163,8 @@ export default function Rankings() {
 
     return (
         <PageContainer className="space-y-8 py-8 sm:py-10">
-            <header className="max-w-2xl space-y-2">
-                <h1 className="text-3xl font-extrabold tracking-tight text-foreground">{t(`rankings.${ranking}.title`)}</h1>
+            <header className="max-w-4xl space-y-3">
+                <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl text-foreground">{t(`rankings.${ranking}.title`)}</h1>
                 <p className="leading-relaxed text-muted-foreground">{t(`rankings.${ranking}.description`)}</p>
             </header>
 
@@ -172,14 +172,14 @@ export default function Rankings() {
 
             {!ranked ? (
                 isError ? (
-                    <p className="rounded-lg border border-destructive/20 bg-destructive/10 p-4 text-center text-destructive">
+                    <p className="rounded-2xl border border-destructive/20 bg-destructive/10 p-4 text-center text-destructive">
                         {t("serverList.error")}
                     </p>
                 ) : (
                     <div aria-hidden="true" className="h-[40rem] animate-pulse rounded-2xl border bg-muted/40" />
                 )
             ) : ranked.length === 0 ? (
-                <p className="rounded-xl border-2 border-dashed bg-muted/20 px-4 py-16 text-center text-muted-foreground">
+                <p className="rounded-2xl border border-dashed px-4 py-16 text-center text-muted-foreground">
                     {t("rankings.empty")}
                 </p>
             ) : ranking === "latest" ? (

@@ -59,9 +59,8 @@ export default function ServerComparison() {
             <PageContainer size="full" className="flex flex-col gap-8 pt-6 pb-12">
                 <div className="flex flex-col gap-6 border-b pb-6">
                     <div className="flex flex-col md:flex-row justify-between gap-4 md:items-center">
-                        <div className="flex min-w-0 items-center gap-2 text-info">
-                            <BarChart3 className="h-6 w-6 shrink-0" />
-                            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground truncate">{t("comparison.title")}</h1>
+                        <div className="flex min-w-0 items-center gap-2">
+                            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground truncate">{t("comparison.title")}</h1>
                         </div>
                     </div>
 
@@ -118,11 +117,11 @@ export default function ServerComparison() {
                     )}
 
                     {!loadingRecords && selectedServers.length === 0 && (
-                        <div className="w-full min-h-[320px] sm:min-h-[520px] flex flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed bg-muted/30 px-4 py-10 text-center">
+                        <div className="w-full min-h-[320px] sm:min-h-[520px] flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed px-4 py-10 text-center">
                             <BarChart3 className="h-12 w-12 text-muted-foreground/50" />
                             <div className="text-center">
                                 <p className="text-muted-foreground font-medium">{t("comparison.noSelection")}</p>
-                                <p className="text-xs text-muted-foreground/70">{t("comparison.noSelectionDesc")}</p>
+                                <p className="text-sm text-muted-foreground">{t("comparison.noSelectionDesc")}</p>
                             </div>
                         </div>
                     )}

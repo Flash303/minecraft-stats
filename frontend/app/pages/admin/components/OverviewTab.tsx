@@ -9,7 +9,6 @@ import {
     Server as ServerIcon,
     Wifi,
     Gamepad2,
-    Gauge,
     EyeOff,
     ExternalLink
 } from "lucide-react"
@@ -30,15 +29,15 @@ interface StatCardProps {
 
 function StatCard({ label, value, icon: Icon, iconClassName }: StatCardProps) {
     return (
-        <Card className="hover:shadow-md transition-shadow duration-300 bg-card border-border/60">
+        <Card className="py-5">
             <CardContent className="flex items-center justify-between">
                 <div className="flex flex-col min-w-0">
-                    <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider truncate">
+                    <span className="text-sm text-muted-foreground truncate">
                         {label}
                     </span>
-                    <span className="text-3xl font-extrabold text-foreground mt-2 tabular-nums">{value}</span>
+                    <span className="font-display text-3xl font-extrabold text-foreground mt-1 tabular-nums">{value}</span>
                 </div>
-                <div className={`h-10 w-10 rounded-xl flex items-center justify-center flex-shrink-0 ${iconClassName}`}>
+                <div className={`h-10 w-10 rounded-full flex items-center justify-center flex-shrink-0 ${iconClassName}`}>
                     <Icon className="h-5 w-5" />
                 </div>
             </CardContent>
@@ -113,10 +112,9 @@ export function OverviewTab({ users, servers, t, language }: OverviewTabProps) {
             {/* Server fleet overview */}
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
                 {/* Top servers by current players (real data) */}
-                <Card className="lg:col-span-3 bg-card border-border/60">
+                <Card className="lg:col-span-3">
                     <CardHeader className="pb-4">
-                        <CardTitle className="text-md font-semibold flex items-center gap-2">
-                            <Gauge className="h-5 w-5 text-primary" />
+                        <CardTitle className="font-display text-lg font-bold tracking-tight">
                             {t("admin.overview.topServers")}
                         </CardTitle>
                         <CardDescription>{t("admin.overview.topServersDesc")}</CardDescription>
@@ -131,15 +129,15 @@ export function OverviewTab({ users, servers, t, language }: OverviewTabProps) {
                                         to={`/server/${server.id}`}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="group flex items-center gap-3 p-3 rounded-xl border border-transparent hover:border-border hover:bg-muted/40 transition-all"
+                                        className="group flex items-center gap-3 -mx-3 p-3 rounded-xl hover:bg-muted/60 transition-colors"
                                     >
-                                        <span className="text-xs font-bold text-muted-foreground/60 w-4 text-center tabular-nums">
+                                        <span className="text-xs font-bold text-muted-foreground w-4 text-center tabular-nums">
                                             {index + 1}
                                         </span>
                                         <CustomServerIcon
                                             serverId={server.id}
                                             alt={t("alt.serverLogo", { name: server.name })}
-                                            className="h-8 w-8 rounded shadow-xs flex-shrink-0 border"
+                                            className="size-9 rounded-lg object-cover flex-shrink-0"
                                         />
                                         <div className="flex flex-col min-w-0 flex-1">
                                             <span className="text-sm font-semibold text-foreground truncate group-hover:text-primary transition-colors">
@@ -151,18 +149,18 @@ export function OverviewTab({ users, servers, t, language }: OverviewTabProps) {
                                                     </>
                                                 )}
                                             </span>
-                                            <span className="font-mono text-2xs text-muted-foreground truncate">
+                                            <span className="text-xs text-muted-foreground truncate">
                                                 {server.ip}:{server.port}
                                             </span>
                                         </div>
                                         <div className="text-right flex-shrink-0">
-                                            <span className="text-sm font-bold text-success tabular-nums">
+                                            <span className="font-display text-base font-extrabold tabular-nums">
                                                 {server.last_connected ?? 0}
                                                 {maxPlayers ? (
                                                     <span className="text-2xs font-medium text-muted-foreground"> / {maxPlayers}</span>
                                                 ) : null}
                                             </span>
-                                            <p className="text-2xs uppercase tracking-wider text-muted-foreground font-semibold">
+                                            <p className="text-xs text-muted-foreground lowercase">
                                                 {t("admin.servers.tablePlayers")}
                                             </p>
                                         </div>
@@ -171,7 +169,7 @@ export function OverviewTab({ users, servers, t, language }: OverviewTabProps) {
                                 )
                             })
                         ) : (
-                            <div className="py-10 text-center text-muted-foreground border-2 border-dashed rounded-xl bg-muted/20 text-sm italic">
+                            <div className="py-10 text-center text-muted-foreground border border-dashed rounded-2xl text-sm">
                                 {t("admin.overview.noOnlineServers")}
                             </div>
                         )}
@@ -179,10 +177,9 @@ export function OverviewTab({ users, servers, t, language }: OverviewTabProps) {
                 </Card>
 
                 {/* Real fleet distribution */}
-                <Card className="lg:col-span-2 bg-card border-border/60">
+                <Card className="lg:col-span-2">
                     <CardHeader className="pb-4">
-                        <CardTitle className="text-md font-semibold flex items-center gap-2">
-                            <ServerIcon className="h-5 w-5 text-primary" />
+                        <CardTitle className="font-display text-lg font-bold tracking-tight">
                             {t("admin.overview.distribution")}
                         </CardTitle>
                         <CardDescription>{t("admin.overview.distributionDesc")}</CardDescription>
@@ -192,9 +189,9 @@ export function OverviewTab({ users, servers, t, language }: OverviewTabProps) {
                             const pct = stats.totalServers > 0 ? Math.round((row.count / stats.totalServers) * 100) : 0
                             return (
                                 <div key={row.key} className="flex flex-col gap-1.5">
-                                    <div className="flex items-center justify-between text-xs font-semibold">
+                                    <div className="flex items-center justify-between text-sm font-semibold">
                                         <span className="flex items-center gap-2">
-                                            <span className={`h-1.5 w-1.5 rounded-full ${row.dotClass}`} aria-hidden />
+                                            <span className={`size-2 rounded-full ${row.dotClass}`} aria-hidden />
                                             {t(`admin.servers.status${row.key.charAt(0).toUpperCase()}${row.key.slice(1)}`)}
                                         </span>
                                         <span className="tabular-nums text-muted-foreground">
@@ -216,11 +213,11 @@ export function OverviewTab({ users, servers, t, language }: OverviewTabProps) {
                             )
                         })}
 
-                        <div className="mt-1 pt-4 border-t border-border/60 flex items-center justify-between">
-                            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+                        <div className="mt-1 pt-4 border-t flex items-center justify-between">
+                            <span className="text-sm text-muted-foreground">
                                 {t("admin.overview.availability")}
                             </span>
-                            <span className={`text-lg font-extrabold tabular-nums ${
+                            <span className={`font-display text-2xl font-extrabold tabular-nums ${
                                 stats.availability >= 70 ? "text-success" : stats.availability >= 40 ? "text-warning" : "text-destructive"
                             }`}>
                                 {stats.availability}%

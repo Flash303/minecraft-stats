@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import { ArrowDown } from "lucide-react"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { useTheme } from "@/core/hooks/useTheme"
 import type { Server as ServerType } from "@/core/lib/api"
 import { formatNumber } from "@/core/lib/utils"
 import { resolveToken, withAlpha } from "@/core/lib/theme-colors"
+import { Button } from "@/ui/components/button"
 import { PageContainer } from "@/ui/layout/PageContainer"
 
 // Predefined heights for the graph nodes (representing server player count stats)
@@ -125,6 +125,7 @@ export function Hero3D({ servers = [] }: { servers?: ServerType[] }) {
         ctx.setTransform(1, 0, 0, 1, 0, 0)
         ctx.scale(dpr, dpr)
 
+        const labelFont = `600 11px ${getComputedStyle(canvas).fontFamily}`
         let animationFrameId: number
         let running = false
 
@@ -197,19 +198,19 @@ export function Hero3D({ servers = [] }: { servers?: ServerType[] }) {
             ctx.strokeStyle = gridColor
             ctx.lineWidth = 1
             ctx.fillStyle = labelColor
-            ctx.font = "bold 9px monospace"
+            ctx.font = labelFont
             
             const gridRows = [70, 120, 170, 220, 270]
             const gridLabels = ["50k", "40k", "30k", "20k", "10k"]
             
             gridRows.forEach((rowY, idx) => {
                 ctx.beginPath()
-                ctx.moveTo(30, rowY)
+                ctx.moveTo(34, rowY)
                 ctx.lineTo(canvasWidth - 30, rowY)
                 ctx.stroke()
                 
                 // Draw Y-axis labels
-                ctx.fillText(gridLabels[idx], 10, rowY + 3)
+                ctx.fillText(gridLabels[idx], 6, rowY + 4)
             })
 
             // 2. Animation state updates
@@ -408,86 +409,35 @@ export function Hero3D({ servers = [] }: { servers?: ServerType[] }) {
     }
 
     return (
-        <div className="relative flex min-h-[58svh] flex-col items-center justify-center overflow-hidden border-b border-border/40 py-12">
-            {/* Ambient Background Grid Glows */}
-            <div className="absolute top-1/4 left-1/4 -z-10 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
-
-            <PageContainer size="wide" className="z-10 flex flex-col items-center justify-between gap-10 lg:flex-row lg:gap-16">
+        <div className="border-b py-12 sm:py-16 lg:py-20">
+            <PageContainer size="wide" className="flex flex-col items-center justify-between gap-12 lg:flex-row lg:gap-20">
                 {/* Hero Text */}
-                <div className="flex-1 text-center lg:text-left space-y-6 max-w-xl">
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
-                        {t("hero.title1")} <span className="text-primary font-black">{t("hero.title2")}</span>
+                <div className="w-full max-w-xl flex-1 space-y-6">
+                    <h1 className="text-4xl leading-[1.05] font-extrabold tracking-tight text-balance text-foreground sm:text-5xl lg:text-6xl">
+                        {t("hero.title1")} <span className="text-chart-1">{t("hero.title2")}</span>
                     </h1>
-                    
-                    <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+
+                    <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
                         {t("hero.description")}
                     </p>
-                    
-                    <div className="flex flex-wrap gap-4 justify-center lg:justify-start pt-2">
-                        <button
-                            onClick={handleScrollDown}
-                            className="h-11 px-5 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 font-semibold transition-all duration-300 shadow-xs hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer text-xs"
-                        >
-                            {t("hero.cta")}
-                            <ArrowDown className="h-4 w-4 animate-bounce" />
-                        </button>
-                    </div>
 
-                    {/* Stats Row */}
-                    <div className="flex flex-col gap-4 pt-6 pb-2">
-                        <div className="flex items-center justify-center gap-4 sm:gap-8 lg:justify-start">
-                            <div className="flex min-w-0 flex-col items-center">
-                                <p className="flex items-baseline text-xl font-extrabold text-foreground tabular-nums xs:text-2xl sm:text-3xl">
-                                    {formatNumber(language, animatedTotal)}<span className="text-info text-lg font-extrabold xs:text-xl sm:text-2xl">+</span>
-                                </p>
-                                <p className="mt-0.5 text-center text-xs font-medium text-muted-foreground">
-                                    {t("hero.stats.servers")}
-                                </p>
-                            </div>
+                    <Button size="lg" onClick={handleScrollDown} className="cursor-pointer">
+                        {t("hero.cta")}
+                    </Button>
 
-                            <div className="h-8 w-px shrink-0 bg-border/60" aria-hidden="true" />
-
-                            <div className="flex min-w-0 flex-col items-center">
-                                <p className="text-xl font-extrabold text-foreground tabular-nums xs:text-2xl sm:text-3xl">
-                                    {formatNumber(language, animatedOnline)}
-                                </p>
-                                <p className="mt-0.5 text-center text-xs font-medium text-muted-foreground">
-                                    {t("hero.stats.online")}
-                                </p>
-                            </div>
-
-                            <div className="h-8 w-px shrink-0 bg-border/60" aria-hidden="true" />
-
-                            <div className="flex min-w-0 flex-col items-center">
-                                <p className="text-xl font-extrabold text-foreground tabular-nums xs:text-2xl sm:text-3xl">
-                                    {formatNumber(language, animatedPlayers)}
-                                </p>
-                                <p className="mt-0.5 text-center text-xs font-medium text-muted-foreground">
-                                    {t("hero.stats.players")}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="mt-1 flex flex-col items-center pl-0 lg:items-start lg:pl-1">
-                            <div className="flex items-center gap-2">
-                                <div className="relative flex size-2">
-                                    <span className="absolute inline-flex h-full w-full rounded-full bg-info opacity-75 motion-safe:animate-ping"></span>
-                                    <span className="relative inline-flex size-2 rounded-full bg-info"></span>
-                                </div>
-                                <span className="text-xs font-bold tracking-wide text-foreground">Live</span>
-                            </div>
-                        </div>
-                    </div>
-
+                    <dl className="flex flex-wrap gap-x-10 gap-y-5 pt-4">
+                        <HeroStat label={t("hero.stats.servers")} value={formatNumber(language, animatedTotal)} />
+                        <HeroStat label={t("hero.stats.online")} value={formatNumber(language, animatedOnline)} isLive />
+                        <HeroStat label={t("hero.stats.players")} value={formatNumber(language, animatedPlayers)} />
+                    </dl>
                 </div>
-
 
                 {/* 2D Animated Chart Canvas Area */}
                 <div
                     ref={containerRef}
                     onMouseMove={handleMouseMove}
                     onMouseLeave={handleMouseLeave}
-                    className="relative flex aspect-[460/320] w-full max-w-[460px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border/60 bg-card shadow-lg shadow-primary/5 sm:rounded-3xl dark:shadow-none"
+                    className="relative flex aspect-[460/320] w-full max-w-[520px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border bg-card shadow-card"
                 >
                     <canvas
                         ref={canvasRef}
@@ -500,6 +450,18 @@ export function Hero3D({ servers = [] }: { servers?: ServerType[] }) {
                     />
                 </div>
             </PageContainer>
+        </div>
+    )
+}
+
+function HeroStat({ label, value, isLive = false }: { label: string; value: string; isLive?: boolean }) {
+    return (
+        <div className="flex flex-col-reverse">
+            <dt className="flex items-center gap-2 text-sm text-muted-foreground">
+                {isLive && <span aria-hidden="true" className="size-2 rounded-full bg-success motion-safe:animate-pulse" />}
+                {label}
+            </dt>
+            <dd className="font-display text-3xl font-extrabold text-foreground tabular-nums">{value}</dd>
         </div>
     )
 }
