@@ -208,6 +208,10 @@
       "new": { "title": "Taupi se upoznaje", "reason": "Server se prati manje od nedelju dana" },
       "asleep": { "title": "Taupi spava", "reason": "Server je van mreže" }
     },
+    "record": {
+      "title": "Rekord igrača",
+      "view": "Prikaži taj dan"
+    },
     "peakHours": {
       "title": "Udarni sati",
       "summary": "Uobičajen vrhunac: {{hours}}, oko {{players}} igrača",

@@ -208,6 +208,10 @@
       "new": { "title": "Taupi está conociendo este servidor", "reason": "Se sigue desde hace menos de una semana" },
       "asleep": { "title": "Taupi duerme", "reason": "El servidor está desconectado" }
     },
+    "record": {
+      "title": "Récord de jugadores",
+      "view": "Ver ese día"
+    },
     "peakHours": {
       "title": "Horas punta",
       "summary": "Pico habitual: {{hours}}, unos {{players}} jugadores",

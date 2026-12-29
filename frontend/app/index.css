@@ -371,13 +371,53 @@
   border-right: 2px solid color-mix(in srgb, var(--cursor-color, transparent) 50%, transparent);
 }
 
+/* All-time record on the curve (createRecordMarkerPlugin): a label on a stem. */
+.chart-record {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: chart-range-in 0.3s ease-out backwards;
+}
+.chart-record-point {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 12px;
+  height: 12px;
+  translate: -50% -50%;
+  border: 2px solid var(--card);
+  border-radius: 9999px;
+  background: var(--chart-1);
+}
+.chart-record-stem {
+  position: absolute;
+  left: var(--x);
+  bottom: calc(100% - var(--y));
+  width: 2px;
+  height: 16px;
+  margin-left: -1px;
+  background: var(--chart-1);
+}
+.chart-record-label {
+  position: absolute;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Period selected by dragging (createRangeSelectionPlugin): the chart fades
    around it, and each end wears the hover marker. It replaces uPlot's own box
    and cursor for the time of the drag. */
 .uplot .u-select {
   background: none;
 }
-.u-over[data-selecting] > :is(.u-cursor-x, .u-cursor-pt) {
+.u-over[data-selecting] > :is(.u-cursor-x, .u-cursor-pt, .chart-record) {
   visibility: hidden;
 }
 .chart-range {

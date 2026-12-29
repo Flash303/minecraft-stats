@@ -208,6 +208,10 @@
       "new": { "title": "Taupi se seznamuje", "reason": "Tento server sledujeme méně než týden" },
       "asleep": { "title": "Taupi spí", "reason": "Server je offline" }
     },
+    "record": {
+      "title": "Rekord v počtu hráčů",
+      "view": "Zobrazit tento den"
+    },
     "peakHours": {
       "title": "Hodiny ve špičce",
       "summary": "Obvyklá špička: {{hours}}, přibližně {{players}} hráčů",

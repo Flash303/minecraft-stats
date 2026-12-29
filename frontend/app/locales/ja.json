@@ -208,6 +208,10 @@
       "new": { "title": "Taupiは知り合ったばかりです", "reason": "このサーバーの追跡は1週間未満です" },
       "asleep": { "title": "Taupiは眠っています", "reason": "サーバーはオフラインです" }
     },
+    "record": {
+      "title": "最多プレイヤー記録",
+      "view": "この日を見る"
+    },
     "peakHours": {
       "title": "ピーク時間帯",
       "summary": "通常のピーク：{{hours}}、約{{players}}人",

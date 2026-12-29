@@ -208,6 +208,10 @@
       "new": { "title": "Taupi maakt kennis", "reason": "Deze server wordt minder dan een week gevolgd" },
       "asleep": { "title": "Taupi slaapt", "reason": "De server is offline" }
     },
+    "record": {
+      "title": "Spelersrecord",
+      "view": "Bekijk die dag"
+    },
     "peakHours": {
       "title": "Piekuren",
       "summary": "Gebruikelijke piek: {{hours}}, ongeveer {{players}} spelers",

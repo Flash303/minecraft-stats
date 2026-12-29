@@ -2,7 +2,7 @@ import { useState } from "react"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import type { Server } from "@/core/lib/api"
 import { getServerMood } from "@/core/lib/taupi-mood"
-import { SECOND_MS } from "@/core/lib/time"
+import { HOUR_MS, SECOND_MS } from "@/core/lib/time"
 import { formatGrowth, formatNumber } from "@/core/lib/utils"
 import { Taupi } from "@/ui/components/Taupi"
 import { Popover, PopoverContent, PopoverTrigger } from "@/ui/components/popover"
@@ -22,17 +22,21 @@ export function TaupiStatus({ server, periodMax, records }: TaupiStatusProps) {
 
     const isOnline = server.last_status === "online"
     const players = server.last_connected ?? 0
-    const level = periodMax ? players / periodMax : undefined
+    // The last record rather than the clock: the tab may stay open for hours.
+    const lastRecordAt = (records.at(-1)?.date ?? 0) * SECOND_MS
+    // A past period says nothing about how the server is doing now.
+    const isCurrentPeriod = lastRecordAt > openedAt - HOUR_MS
+    const currentMax = isCurrentPeriod ? periodMax : undefined
+    const level = currentMax ? players / currentMax : undefined
     const mood = getServerMood({
         isOnline,
         players,
-        periodMax,
+        periodMax: currentMax,
         growth30d: server.growth_30d,
         peakDate: server.peak_date,
         registeredDate: server.registered_date,
         records,
-        // The last record rather than the clock: the tab may stay open for hours.
-        now: records.length > 0 ? records[records.length - 1].date * SECOND_MS : openedAt,
+        now: isCurrentPeriod ? lastRecordAt : openedAt,
     })
     // Without growth data, nothing says that the server is stable.
     const isUnexplained = mood === "calm" && server.growth_30d == null

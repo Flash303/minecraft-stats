@@ -15,6 +15,7 @@ export function useServerData(initialServer: Server | null) {
     const [loading, setLoading] = useState(!initialServer)
     const [loadingRecords, setLoadingRecords] = useState(true)
     const [isRateLimited, setIsRateLimited] = useState(false)
+    const [hasLoadFailed, setHasLoadFailed] = useState(false)
     const [refreshCount, setRefreshCount] = useState(0)
     const lastFetchParams = useRef<{
         id?: string
@@ -38,7 +39,11 @@ export function useServerData(initialServer: Server | null) {
     const [visibleRange, setVisibleRange] = useState<{ min: number; max: number } | null>(null)
     const [rawRecords, setRawRecords] = useState<{ date: number; value: number }[]>([])
     const [loadedFrom, setLoadedFrom] = useState(Infinity)
+    // Infinity when the loaded records go up to now.
+    const [loadedTo, setLoadedTo] = useState(Infinity)
+    // Points of the chart, averaged by interval, and the pings they come from.
     const [records, setRecords] = useState<{ date: number; value: number }[]>([])
+    const [pings, setPings] = useState<{ date: number; value: number }[]>([])
     
     const labyBackground = server?.client_infos?.laby?.background
     const lunarBackground = server?.client_infos?.lunar?.background
@@ -64,9 +69,12 @@ export function useServerData(initialServer: Server | null) {
         setServer(initialServer)
         setRawRecords([])
         setLoadedFrom(Infinity)
+        setLoadedTo(Infinity)
         setRecords([])
+        setPings([])
         setLoading(!initialServer)
         setIsRateLimited(false)
+        setHasLoadFailed(false)
         pendingRecordsReadyRef.current = false
         updateLoadingRecords(true)
     }, [id, initialServer, updateLoadingRecords])
@@ -85,7 +93,8 @@ export function useServerData(initialServer: Server | null) {
             refreshCount,
             serverId: server?.id,
             hasNoRecords: rawRecords.length === 0,
-            loadedFrom
+            loadedFrom,
+            loadedTo
         }
 
         const prevParams = lastFetchParams.current
@@ -114,9 +123,12 @@ export function useServerData(initialServer: Server | null) {
 
         lastFetchParams.current = currentParams
 
-        const window = resolveWindow(selectedRange, customRange, Date.now())
+        const now = Date.now()
+        const window = resolveWindow(selectedRange, customRange, now)
         if (!window) return
         const { from, to } = window
+        // A past period is loaded alone: everything since then can weigh 15 MB.
+        const fetchTo = to < Math.floor(now / 1000) ? to : undefined
 
         const isRefresh = prevParams.refreshCount !== currentParams.refreshCount
         // Background refreshes must not take over the initial foreground load.
@@ -141,16 +153,17 @@ export function useServerData(initialServer: Server | null) {
             fetchSrv()
         }
 
-        if (from < loadedFrom || rawRecords.length === 0 || isRefresh) {
+        if (from < loadedFrom || (fetchTo ?? Infinity) > loadedTo || rawRecords.length === 0 || isRefresh) {
             const fetchRec = async () => {
                 if (!isBackground) {
                     pendingRecordsReadyRef.current = false
                     updateLoadingRecords(true)
+                    setHasLoadFailed(false)
                 }
                 let succeeded = false
                 try {
                     const token = isLoaded && isSignedIn ? await getToken() : undefined
-                    const data = await fetchRecords(Number(id), from, undefined, token ?? undefined)
+                    const data = await fetchRecords(Number(id), from, undefined, token ?? undefined, fetchTo)
                     if (isStale()) return
 
                     if (isBackground && isChartZoomed.current) {
@@ -158,14 +171,17 @@ export function useServerData(initialServer: Server | null) {
                     }
 
                     setIsRateLimited(false)
+                    setHasLoadFailed(false)
                     setRawRecords(data)
                     setLoadedFrom(from)
+                    setLoadedTo(fetchTo ?? Infinity)
                     setTimeLimits((prev) => prev.from === from && prev.to === to ? prev : window)
                     if (!isBackground) pendingRecordsReadyRef.current = true
                     succeeded = true
                 } catch (error: unknown) {
                     if (isStale()) return
                     setIsRateLimited(error instanceof Error && error.message === "RATE_LIMIT")
+                    if (!isBackground) setHasLoadFailed(true)
                     if (rawRecords.length === 0 && !(isBackground && isChartZoomed.current)) {
                         setRawRecords([])
                     }
@@ -178,14 +194,18 @@ export function useServerData(initialServer: Server | null) {
             }
             fetchRec()
         } else {
+            // Going back to a loaded period drops the request in flight, if any:
+            // nothing else would end its loading state.
+            pendingRecordsReadyRef.current = true
             setTimeLimits((prev) => prev.from === from && prev.to === to ? prev : window)
         }
-    }, [id, selectedRange, selectedInterval, customRange, isLoaded, isSignedIn, getToken, server, loadedFrom, rawRecords.length, refreshCount, loadingRecords, updateLoadingRecords])
+    }, [id, selectedRange, selectedInterval, customRange, isLoaded, isSignedIn, getToken, server, loadedFrom, loadedTo, rawRecords.length, refreshCount, loadingRecords, updateLoadingRecords])
 
     useEffect(() => {
         if (rawRecords.length === 0) {
             // eslint-disable-next-line react-hooks/set-state-in-effect
             setRecords([])
+            setPings([])
             setAppliedRange(selectedRange)
             setAppliedInterval(selectedInterval)
             setAppliedCustomRange(customRange)
@@ -194,12 +214,19 @@ export function useServerData(initialServer: Server | null) {
         }
 
         const timer = setTimeout(() => {
-            const window = resolveWindow(selectedRange, customRange, Date.now())
+            const now = Date.now()
+            const window = resolveWindow(selectedRange, customRange, now)
             if (!window) return
+
+            // The chart keeps the previous period until the new one is loaded.
+            const isCovered = window.from >= loadedFrom &&
+                (window.to < Math.floor(now / 1000) ? window.to : Infinity) <= loadedTo
+            if (!isCovered && !hasLoadFailed) return
 
             const filtered = rawRecords.filter((r) => r.date >= window.from && r.date <= window.to)
 
             setRecords(selectedInterval > 0 ? averageByInterval(filtered, selectedInterval) : filtered)
+            setPings(filtered)
 
             setAppliedRange(selectedRange)
             setAppliedInterval(selectedInterval)
@@ -208,7 +235,7 @@ export function useServerData(initialServer: Server | null) {
         }, 10)
 
         return () => clearTimeout(timer)
-    }, [rawRecords, selectedRange, selectedInterval, customRange, finishPendingRecordsLoad])
+    }, [rawRecords, loadedFrom, loadedTo, hasLoadFailed, selectedRange, selectedInterval, customRange, finishPendingRecordsLoad])
 
     useEffect(() => {
         // Deduplication: visibilitychange and focus can fire almost simultaneously
@@ -244,12 +271,14 @@ export function useServerData(initialServer: Server | null) {
                 customRange?.to?.getTime() !== appliedCustomRange?.to?.getTime()))
 
     return {
-        server, loading, records,
+        server, loading, records, pings,
         isChartLoading: loadingRecords || isSelectionPending,
         selectedRange, setSelectedRange,
         selectedInterval, setSelectedInterval,
         customRange, setCustomRange,
         appliedInterval,
+        /** Custom period on the chart, undefined for the ones ending now. */
+        appliedCustomRange: appliedRange === CUSTOM_RANGE ? appliedCustomRange : undefined,
         timeLimits, visibleRange, setVisibleRange,
         setChartZoomed,
         backgroundUrl, labyBackground,

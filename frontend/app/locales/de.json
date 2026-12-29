@@ -208,6 +208,10 @@
       "new": { "title": "Taupi lernt den Server kennen", "reason": "Er wird seit weniger als einer Woche verfolgt" },
       "asleep": { "title": "Taupi schläft", "reason": "Der Server ist offline" }
     },
+    "record": {
+      "title": "Spielerrekord",
+      "view": "Diesen Tag ansehen"
+    },
     "peakHours": {
       "title": "Stoßzeiten",
       "summary": "Üblicher Höchststand: {{hours}}, etwa {{players}} Spieler",

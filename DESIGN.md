@@ -170,6 +170,7 @@ Une seule ligne sur grand écran. Si un champ prend trop de place, on réduit ce
 - Au survol, la valeur exacte et sa date, y compris sur le mini graphe des cartes.
 - Le repère de survol est une petite capsule de la couleur de la courbe, posée sur un trait fin qui traverse toute la hauteur du graphe (`cursorMarkerPoints` et `cursorMarkerPlugin`). Tous les graphes utilisent le même.
 - Sélection d'une période à la souris : la courbe reste nette entre deux repères de survol, le reste du graphe s'efface sous un voile couleur carte. Une pilule en haut donne la durée et les dates. Pas de cadre ni de fond coloré (`useRangeSelectionPlugin`).
+- Le record d'un serveur est signalé sur la courbe par un point, une tige et une pilule orange pleine, dès que la période affichée le contient (`useRecordMarkerPlugin`).
 - Une période comparée est en bleu (`--info`), à côté de la courbe orange.
 - Classements : barre arrondie orange, prolongée par un trait fin (`bg-chart-1/35`) jusqu'au bout de la ligne pour situer la valeur. Le premier a une barre plus épaisse et un chiffre plus grand.
 - Heures d'affluence : le pic en orange plein, les autres heures en orange pâle.

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Link, useLoaderData, useRouteError } from "react-router"
 import type { LoaderFunctionArgs, MetaFunction } from "react-router"
 import { fetchServer, getServerIconUrl } from "@/core/lib/api"
@@ -15,6 +15,7 @@ import { ComparePeriodPicker } from "@/pages/server-detail/components/ComparePer
 import { StatsSection } from "@/pages/server-detail/components/StatsSection"
 import { GrowthSection } from "@/pages/server-detail/components/GrowthSection"
 import { PeakHoursSection } from "@/pages/server-detail/components/PeakHoursSection"
+import { RecordSection } from "@/pages/server-detail/components/RecordSection"
 import { TaupiStatus } from "@/pages/server-detail/components/TaupiStatus"
 import { AlertsSection } from "@/pages/server-detail/components/AlertsSection"
 import { Button } from "@/ui/components/button"
@@ -27,7 +28,8 @@ import { RollingNumber } from "@/ui/components/RollingNumber"
 
 import { ServerSidebar } from "@/pages/server-detail/components/ServerSidebar"
 import { PageContainer } from "@/ui/layout/PageContainer"
-import { formatWindow } from "@/core/lib/period"
+import { CUSTOM_RANGE, dayRange, formatWindow, isDayRange } from "@/core/lib/period"
+import { DEFAULT_RANGE_MS } from "@/core/lib/time"
 import { useServerData } from "./hooks/useServerData"
 import { usePeriodComparison } from "./hooks/usePeriodComparison"
 
@@ -109,17 +111,19 @@ export default function ServerDetail() {
 
     const { initialServer } = useLoaderData<typeof loader>()
     const {
-        server, loading, isChartLoading, records,
+        server, loading, isChartLoading, records, pings,
         selectedRange, setSelectedRange,
         selectedInterval, setSelectedInterval,
         customRange, setCustomRange,
-        appliedInterval,
+        appliedInterval, appliedCustomRange,
         timeLimits, visibleRange, setVisibleRange,
         setChartZoomed,
         backgroundUrl, labyBackground, isRateLimited, retry
     } = useServerData(initialServer)
     const [comparisonDay, setComparisonDay] = useState<Date | undefined>()
     const comparison = usePeriodComparison(server?.id, timeLimits, comparisonDay, appliedInterval)
+    const chartRef = useRef<HTMLDivElement>(null)
+    const [periodBeforeRecord, setPeriodBeforeRecord] = useState({ range: DEFAULT_RANGE_MS, customRange })
     const timeRanges = useMemo(() => getTimeRanges(t), [t])
     const intervals = useMemo(() => getIntervals(t), [t])
 
@@ -155,13 +159,22 @@ export default function ServerDetail() {
         }
     }, [initialServer, t])
 
-    const stats = useMemo(() => computePlayerStats(records, visibleRange), [records, visibleRange])
-    const periodMax = useMemo(() => computePlayerStats(records)?.max, [records])
-    // Comparison records share the main time axis, so a zoom applies to both.
-    const comparisonRecords = comparison?.records
+    // From the pings: the averaged points of the chart would flatten the extremes.
+    // The chart never zooms on an empty range: when nothing is visible, the range
+    // is still the one of the previous period.
+    const stats = useMemo(() => computePlayerStats(pings, visibleRange) ?? computePlayerStats(pings), [pings, visibleRange])
+    const periodMax = useMemo(() => computePlayerStats(pings)?.max, [pings])
+    // The visible range is on the main time axis, a zoom applies to both periods.
+    const comparisonPings = comparison?.pings
+    const comparisonShift = comparison?.shift ?? 0
     const comparisonStats = useMemo(
-        () => comparisonRecords ? computePlayerStats(comparisonRecords, visibleRange) : null,
-        [comparisonRecords, visibleRange]
+        () => comparisonPings
+            ? computePlayerStats(comparisonPings, visibleRange && {
+                min: visibleRange.min - comparisonShift,
+                max: visibleRange.max - comparisonShift
+            })
+            : null,
+        [comparisonPings, comparisonShift, visibleRange]
     )
 
     if (loading) {
@@ -189,6 +202,17 @@ export default function ServerDetail() {
     }
 
     const isOnline = server.last_status === "online"
+    const record = server.peak_players && server.peak_date
+        ? { players: server.peak_players, date: server.peak_date }
+        : undefined
+
+    const showPeriod = (period: typeof periodBeforeRecord) => {
+        setCustomRange(period.customRange)
+        setSelectedRange(period.range)
+        // The chart is above the button, often out of the screen on phones.
+        const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        chartRef.current?.scrollIntoView({ block: "nearest", behavior: isCalm ? "auto" : "smooth" })
+    }
 
     return (
         <>
@@ -221,96 +245,100 @@ export default function ServerDetail() {
                     backgroundUrl={backgroundUrl}
                 />
 
-                <PlayerChart
-                    isLoading={isChartLoading}
-                    overlay={
-                        isChartLoading && (
-                            <ChartLoadingOverlay>
-                                <ChartLoadingSpinner label={t("serverDetail.chartLoading")} />
-                            </ChartLoadingOverlay>
-                        )
-                    }
-                    data={records}
-                    serverName={server.name}
-                    interval={appliedInterval}
-                    timeRange={timeLimits}
-                    isRateLimited={isRateLimited}
-                    onRetry={retry}
-                    zoomResetId={`${selectedRange}-${customRange?.from?.getTime()}-${customRange?.to?.getTime()}`}
-                    onVisibleRangeChange={(min, max) =>
-                        setVisibleRange({ min, max })
-                    }
-                    onZoomChange={setChartZoomed}
-                    comparison={
-                        comparison && {
-                            data: comparison.records,
-                            shift: comparison.shift,
-                            label: formatWindow(comparison.window, language),
-                            mainLabel: formatWindow(timeLimits, language)
+                <div ref={chartRef} className="scroll-mt-20 scroll-mb-4">
+                    <PlayerChart
+                        isLoading={isChartLoading}
+                        overlay={
+                            isChartLoading && (
+                                <ChartLoadingOverlay>
+                                    <ChartLoadingSpinner label={t("serverDetail.chartLoading")} />
+                                </ChartLoadingOverlay>
+                            )
                         }
-                    }
-                    notice={
-                        comparison && !comparison.isLoading && comparison.records.length === 0 && (
-                            <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                                <span>
-                                    {formatWindow(comparison.window, language)} :{" "}
-                                    {t(comparison.isRateLimited ? "common.rateLimited" : "common.noDataForRange")}
-                                </span>
-                                {comparison.isRateLimited && (
-                                    <Button variant="outline" size="sm" onClick={comparison.retry}>
-                                        {t("common.retry")}
-                                    </Button>
-                                )}
-                            </div>
-                        )
-                    }
-                    timeSelector={
-                        <div className="flex flex-wrap gap-2">
-                            <TimeIntervalSelector
-                                selectedRange={selectedRange}
-                                setSelectedRange={setSelectedRange}
-                                selectedInterval={selectedInterval}
-                                setSelectedInterval={setSelectedInterval}
-                                customRange={customRange}
-                                setCustomRange={setCustomRange}
-                                timeRanges={timeRanges}
-                                intervals={intervals}
-                                containerClassName="grow-[2]"
-                                t={t}
-                            />
-                            <ComparePeriodPicker
-                                period={timeLimits}
-                                comparedWindow={comparison?.window}
-                                isLoading={comparison?.isLoading ?? false}
-                                onSelectDay={setComparisonDay}
-                                t={t}
-                            />
-                        </div>
-                    }
-                    header={
-                        <div className="flex items-center gap-3">
-                            <TaupiStatus
-                                server={server}
-                                periodMax={periodMax}
-                                records={records}
-                            />
-                            <h2 className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xl font-bold tracking-tight">
-                                {t("serverDetail.playerHistory")}
-                                {isOnline && (
-                                    <span className="text-muted-foreground font-sans text-sm font-normal tracking-normal">
-                                        <RollingNumber value={server.last_connected ?? 0} /> {t("common.currentPlayers")}
+                        data={records}
+                        record={record}
+                        serverName={server.name}
+                        interval={appliedInterval}
+                        timeRange={timeLimits}
+                        isRateLimited={isRateLimited}
+                        onRetry={retry}
+                        drawId={`${appliedCustomRange?.from?.getTime()}-${appliedCustomRange?.to?.getTime()}`}
+                        zoomResetId={`${selectedRange}-${customRange?.from?.getTime()}-${customRange?.to?.getTime()}`}
+                        onVisibleRangeChange={(min, max) =>
+                            setVisibleRange({ min, max })
+                        }
+                        onZoomChange={setChartZoomed}
+                        comparison={
+                            comparison && {
+                                data: comparison.records,
+                                shift: comparison.shift,
+                                label: formatWindow(comparison.window, language),
+                                mainLabel: formatWindow(timeLimits, language)
+                            }
+                        }
+                        notice={
+                            comparison && !comparison.isLoading && comparison.records.length === 0 && (
+                                <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                                    <span>
+                                        {formatWindow(comparison.window, language)} :{" "}
+                                        {t(comparison.isRateLimited ? "common.rateLimited" : "common.noDataForRange")}
                                     </span>
-                                )}
-                            </h2>
-                        </div>
-                    }
-                />
+                                    {comparison.isRateLimited && (
+                                        <Button variant="outline" size="sm" onClick={comparison.retry}>
+                                            {t("common.retry")}
+                                        </Button>
+                                    )}
+                                </div>
+                            )
+                        }
+                        timeSelector={
+                            <div className="flex flex-wrap gap-2">
+                                <TimeIntervalSelector
+                                    selectedRange={selectedRange}
+                                    setSelectedRange={setSelectedRange}
+                                    selectedInterval={selectedInterval}
+                                    setSelectedInterval={setSelectedInterval}
+                                    customRange={customRange}
+                                    setCustomRange={setCustomRange}
+                                    timeRanges={timeRanges}
+                                    intervals={intervals}
+                                    containerClassName="grow-[2]"
+                                    t={t}
+                                />
+                                <ComparePeriodPicker
+                                    period={timeLimits}
+                                    comparedWindow={comparison?.window}
+                                    isLoading={comparison?.isLoading ?? false}
+                                    onSelectDay={setComparisonDay}
+                                    t={t}
+                                />
+                            </div>
+                        }
+                        header={
+                            <div className="flex items-center gap-3">
+                                <TaupiStatus
+                                    server={server}
+                                    periodMax={periodMax}
+                                    records={records}
+                                />
+                                <h2 className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xl font-bold tracking-tight">
+                                    {t("serverDetail.playerHistory")}
+                                    {isOnline && (
+                                        <span className="text-muted-foreground font-sans text-sm font-normal tracking-normal">
+                                            <RollingNumber value={server.last_connected ?? 0} /> {t("common.currentPlayers")}
+                                        </span>
+                                    )}
+                                </h2>
+                            </div>
+                        }
+                    />
+                </div>
 
                 <div className="flex flex-col gap-8 lg:flex-row">
                     <div className="flex w-full min-w-0 flex-col gap-8">
-                        {stats && (
+                        {(stats || isChartLoading) && (
                             <StatsSection
-                                stats={stats}
+                                stats={stats ?? undefined}
                                 period={comparison && formatWindow(timeLimits, language)}
                                 language={language}
                                 t={t}
@@ -320,6 +348,20 @@ export default function ServerDetail() {
                             <StatsSection
                                 stats={comparisonStats}
                                 period={formatWindow(comparison.window, language)}
+                                language={language}
+                                t={t}
+                            />
+                        )}
+                        {record && (
+                            <RecordSection
+                                players={record.players}
+                                date={record.date}
+                                isShown={selectedRange === CUSTOM_RANGE && isDayRange(customRange, record.date)}
+                                onShow={() => {
+                                    setPeriodBeforeRecord({ range: selectedRange, customRange })
+                                    showPeriod({ range: CUSTOM_RANGE, customRange: dayRange(record.date) })
+                                }}
+                                onBack={() => showPeriod(periodBeforeRecord)}
                                 language={language}
                                 t={t}
                             />

@@ -208,6 +208,10 @@
       "new": { "title": "Taupi đang làm quen", "reason": "Máy chủ này được theo dõi chưa đầy một tuần" },
       "asleep": { "title": "Taupi đang ngủ", "reason": "Máy chủ ngoại tuyến" }
     },
+    "record": {
+      "title": "Kỷ lục người chơi",
+      "view": "Xem ngày đó"
+    },
     "peakHours": {
       "title": "Giờ cao điểm",
       "summary": "Cao điểm thường lệ: {{hours}}, khoảng {{players}} người chơi",

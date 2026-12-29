@@ -130,7 +130,7 @@ export function MultiServerChart({ data, serverNames, timeRange, zoomResetId, on
                         />
                     </ClientOnly>
                 ) : (
-                    <div className="flex min-h-[420px] w-full items-center justify-center sm:min-h-[482px]">
+                    <div className="absolute inset-0 flex items-center justify-center">
                         {!isLoading && (
                             isRateLimited ? (
                                 <div className="flex flex-col items-center gap-3 py-4 text-center">

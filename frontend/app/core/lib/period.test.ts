@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { canCompareFromDay, formatPeriod, orderDays, resolveWindow, shiftWindowToDay, CUSTOM_RANGE } from "./period"
+import { canCompareFromDay, dayRange, formatPeriod, isDayRange, orderDays, resolveWindow, shiftWindowToDay, CUSTOM_RANGE } from "./period"
 
 const sec = (...args: [number, number, number, number?, number?, number?]) =>
     Math.floor(new Date(...args).getTime() / 1000)
@@ -81,5 +81,16 @@ describe("formatPeriod", () => {
         expect(formatPeriod(from, to, "fr")).toBe("01/01/2026 - 04/01/2026")
         expect(formatPeriod(from, to, "en")).toBe("01/01/2026 - 01/04/2026")
         expect(formatPeriod(from, from, "fr")).toBe("01/01/2026")
+    })
+})
+
+describe("dayRange", () => {
+    it("covers the whole local day of a date", () => {
+        const date = sec(2026, 0, 3, 19, 55)
+        const range = dayRange(date)
+        expect(resolveWindow(CUSTOM_RANGE, range, 0)).toEqual({ from: sec(2026, 0, 3), to: sec(2026, 0, 3, 23, 59, 59) })
+        expect(isDayRange(range, date)).toBe(true)
+        expect(isDayRange({ from: range.from, to: new Date(2026, 0, 4) }, date)).toBe(false)
+        expect(isDayRange(undefined, date)).toBe(false)
     })
 })
