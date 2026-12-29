@@ -26,7 +26,7 @@ function navLinkClass(isActive: boolean) {
         "inline-grid h-10 content-center justify-items-center rounded-full px-4 text-sm whitespace-nowrap transition-colors",
         "after:invisible after:h-0 after:overflow-hidden after:font-extrabold after:content-[attr(data-label)/'']",
         isActive
-            ? "bg-muted font-extrabold text-primary"
+            ? "bg-primary/20 font-extrabold text-foreground dark:bg-muted dark:text-primary"
             : "font-semibold text-foreground hover:bg-muted"
     )
 }

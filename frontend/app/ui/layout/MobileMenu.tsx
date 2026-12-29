@@ -61,7 +61,7 @@ export function MobileMenu({ id, open, onOpenChange, items, activeRoute }: Mobil
                                 className={cn(
                                     "flex min-h-11 items-center gap-3 rounded-full px-4 text-base transition-colors",
                                     active
-                                        ? "bg-muted font-extrabold text-primary"
+                                        ? "bg-primary/20 font-extrabold text-foreground dark:bg-muted dark:text-primary"
                                         : "font-semibold text-foreground hover:bg-muted"
                                 )}
                             >

@@ -27,7 +27,7 @@ import { SERVERS_QUERY_KEY } from "@/core/lib/query-keys"
 import { useServerListParams } from "@/pages/home/hooks/useServerListParams"
 import { usePageServerStats } from "@/pages/home/hooks/usePageServerStats"
 
-import { Hero3D } from "@/pages/home/components/Hero3D"
+import { HeroLine } from "@/pages/home/components/HeroLine"
 import { FaqSection } from "@/pages/home/components/FaqSection"
 import { Pagination } from "@/ui/components/pagination"
 import { PageContainer } from "@/ui/layout/PageContainer"
@@ -219,7 +219,7 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
 
     return (
         <>
-            {!searchQuery && <Hero3D servers={servers} />}
+            {!searchQuery && <HeroLine servers={servers} />}
 
             <PageContainer size="wide" id="server-list-section" className="scroll-mt-20 pt-8">
                 <FilteredServerList

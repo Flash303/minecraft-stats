@@ -378,3 +378,16 @@
   margin-left: -1px;
   border-right: 2px solid color-mix(in srgb, var(--cursor-color, transparent) 50%, transparent);
 }
+
+/* Le Pic blinks now and then (home page only). */
+@media (prefers-reduced-motion: no-preference) {
+  .pic-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pic-blink 6s infinite;
+  }
+}
+@keyframes pic-blink {
+  0%, 95%, 100% { transform: scaleY(1); }
+  97.5% { transform: scaleY(0.1); }
+}

@@ -1,6 +1,6 @@
 /**
  * Single source of truth for colors outside the Tailwind utility system:
- * canvas rendering (uPlot, Hero3D) and third-party brand colors.
+ * canvas rendering (uPlot) and third-party brand colors.
  *
  * Canvas contexts cannot read Tailwind classes, so resolveToken() reads the
  * CSS variables from computed document styles at call time (theme-aware,

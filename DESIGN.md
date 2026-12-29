@@ -3,7 +3,7 @@
 Les règles visuelles du site. Les valeurs vivent dans le code, ce document dit comment s'en servir :
 
 - `frontend/app/index.css` : couleurs, arrondis, ombre, polices ;
-- `frontend/app/core/lib/theme-colors.ts` : les mêmes couleurs pour les canvas (graphes, hero) et les couleurs des marques tierces ;
+- `frontend/app/core/lib/theme-colors.ts` : les mêmes couleurs pour les canvas (graphes) et les couleurs des marques tierces ;
 - `frontend/app/ui/components/` : boutons, cartes, champs, menus, badges.
 
 Si une valeur change dans le code, mettre à jour les tableaux ci-dessous.
@@ -32,7 +32,8 @@ La mascotte est un bout de courbe avec deux yeux. Composant `Pic`.
 
 - Sa hauteur vient des données : les joueurs actuels par rapport au maximum de la période affichée. Près du maximum, il sourit. Serveur hors ligne, il est plat, gris et endormi.
 - Il illustre, il n'informe pas : le chiffre est toujours écrit à côté.
-- Une seule fois par écran, jamais sur les cartes de la liste. Ses places : au-dessus du graphe d'un serveur, les pages d'erreur et les listes vides.
+- Une seule fois par écran, jamais sur les cartes de la liste. Ses places : le hero de l'accueil, au-dessus du graphe d'un serveur, les pages d'erreur et les listes vides.
+- Dans le hero (`HeroLine`), la ligne orange du bas se soulève et devient le Pic, sous le nombre total de joueurs. C'est la seule place où sa hauteur est fixe, où ses yeux suivent la souris et où il cligne. Sur mobile, il reste plus étroit que l'écran pour que la ligne se voie des deux côtés.
 
 ## Couleurs
 
@@ -106,7 +107,7 @@ Lunar Client et LabyClient gardent leurs propres couleurs (`BRAND_COLORS` dans `
 ### Boutons et onglets
 
 - Un seul bouton orange plein par zone, pour l'action principale. Les autres sont en `outline`, `secondary` ou `ghost`.
-- Un filtre ou un onglet actif est un aplat orange. Dans le menu du haut, la page active est plus discrète : fond gris et texte orange très gras.
+- Un filtre ou un onglet actif est un aplat orange. Dans le menu du haut, la page active est plus discrète : texte très gras, presque noir sur orange pâle en clair, orange sur gris en sombre.
 - Dans un menu où les choix se ressemblent, une icône par choix, qui dit ce qu'il fait (le tri des serveurs, par exemple).
 
 ### Carte de serveur
