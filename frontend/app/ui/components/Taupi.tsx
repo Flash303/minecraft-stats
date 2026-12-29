@@ -5,9 +5,9 @@ import { useTaupiGesture, type TaupiGesture } from "@/core/hooks/useTaupiGesture
 import type { ServerMood } from "@/core/lib/taupi-mood"
 import { cn } from "@/core/lib/utils"
 
-export type TaupiMood = ServerMood | "searching" | "lost" | "alert" | "duel" | "first"
+export type TaupiMood = ServerMood | "searching" | "lost" | "alert" | "duel" | "first" | "breathless"
 
-type Eyes = "open" | "wide" | "smile" | "half" | "closed" | "dozing" | "lens"
+type Eyes = "open" | "wide" | "smile" | "half" | "closed" | "dozing" | "lens" | "squeezed"
 
 interface Look {
     /** Horizontal position of the summit, in the 120x100 drawing. */
@@ -59,6 +59,11 @@ const LOOKS: Record<TaupiMood, Look> = {
     alert: { x: 60, top: 46, curve: UPRIGHT, eyes: "open", eyesDepth: 13, gesture: { transforms: ["scale(1.03, 0.92)", "scale(0.97, 1.09)", "scale(0.97, 1.09)"], duration: 1100 } },
     duel: { x: 38, top: 32, curve: [2, 22, 20, 54, 74], eyes: "open", eyesDepth: 25, eyesGap: 11, gesture: { transforms: ["skewX(-8deg)", "skewX(-8deg)", "skewX(4deg)"], duration: 1500 } },
     first: { x: 60, top: 36, curve: UPRIGHT, eyes: "smile", eyesDepth: 22, gesture: BOUNCE },
+    // Ran too fast: leaning forward, catching its breath.
+    breathless: {
+        x: 78, top: 40, curve: [28, 52, 54, 104, 118], eyes: "squeezed", eyesDepth: 22, eyesGap: 20,
+        gesture: { transforms: Array.from({ length: 6 }, (_, i) => i % 2 ? "scale(0.98, 1.06)" : "scale(1.05, 0.86)"), duration: 2100 },
+    },
 }
 
 interface TaupiProps {
@@ -129,18 +134,23 @@ function EyePair({ kind, x, y, gap }: { kind: Eyes; x: number; y: number; gap: n
     return (
         <>
             <Eye kind={kind === "dozing" ? "closed" : kind === "lens" ? "open" : kind} x={x - gap / 2} y={y} />
-            <Eye kind={kind === "dozing" ? "open" : kind} x={x + gap / 2} y={y} />
+            <Eye kind={kind === "dozing" ? "open" : kind} x={x + gap / 2} y={y} isRight />
         </>
     )
 }
 
-function Eye({ kind, x, y }: { kind: Eyes; x: number; y: number }) {
+function Eye({ kind, x, y, isRight = false }: { kind: Eyes; x: number; y: number; isRight?: boolean }) {
     const line = { fill: "none", strokeWidth: 3.5, strokeLinecap: "round", className: "taupi-eye" } as const
     switch (kind) {
         case "smile":
             return <path {...line} d={`M${x - 4.5} ${y + 2}q4.5-6 9 0`} />
         case "closed":
             return <path {...line} d={`M${x - 4.5} ${y}h9`} />
+        case "squeezed": {
+            // > on the left, < on the right.
+            const inward = isRight ? -4 : 4
+            return <path {...line} strokeLinejoin="round" d={`M${x - inward} ${y - 4.5}l${inward * 2} 4.5l${-inward * 2} 4.5`} />
+        }
         case "half":
             return <path className="taupi-eye" stroke="none" d={`M${x - 4.5} ${y - 1}h9a4.5 5 0 0 1-9 0Z`} />
         case "wide":
@@ -180,6 +190,8 @@ function Backdrop({ mood }: { mood: TaupiMood }): ReactNode {
                     <path d="M45 12a16 16 0 0 0 0 20M75 12a16 16 0 0 1 0 20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
                 </>
             )
+        case "breathless":
+            return <path d="M20 48H52M4 64H38M14 80H28" fill="none" className="stroke-muted-foreground" strokeWidth="3.5" strokeLinecap="round" />
         case "duel":
             return (
                 <>

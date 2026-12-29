@@ -315,12 +315,15 @@ export default function ServerDetail() {
                             </div>
                         }
                         header={
-                            <div className="flex items-center gap-3">
-                                <TaupiStatus
-                                    server={server}
-                                    periodMax={periodMax}
-                                    records={records}
-                                />
+                            <div className="flex min-h-[53px] items-center gap-3">
+                                {/* Only one Taupi at a time: the refused chart shows its own. */}
+                                {!(isRateLimited && records.length === 0) && (
+                                    <TaupiStatus
+                                        server={server}
+                                        periodMax={periodMax}
+                                        records={records}
+                                    />
+                                )}
                                 <h2 className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xl font-bold tracking-tight">
                                     {t("serverDetail.playerHistory")}
                                     {isOnline && (

@@ -5,7 +5,6 @@ import uPlot from "uplot"
 import UplotReact from "uplot-react"
 import "uplot/dist/uPlot.min.css"
 import { useTheme } from "@/core/hooks/useTheme"
-import { Button } from "@/ui/components/button"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { prepareSingleChartData, formatAxisTick, formatTooltipDateTime } from "@/core/lib/chartUtils"
 import { preparePeriodComparisonData } from "@/core/lib/periodChartData"
@@ -29,6 +28,7 @@ import {
 import { resolveToken, withAlpha } from "@/core/lib/theme-colors"
 import { ChartFrame } from "@/ui/components/ChartFrame"
 import { ClientOnly } from "@/ui/components/ClientOnly"
+import { RateLimitNotice } from "@/ui/components/RateLimitNotice"
 
 export interface ChartComparison {
     /** Records already aligned on the main period's time axis. */
@@ -252,28 +252,13 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                 <ChartFrame overlay={overlay} hasChart={false}>
                     <div className="absolute inset-0 flex items-center justify-center">
                         {!isLoading && (
-                            <div className="w-full flex items-center justify-center">
-                                {isRateLimited ? (
-                                    <div className="flex flex-col items-center gap-3 py-4 text-center">
-                                        <p className="text-muted-foreground font-medium">
-                                            {t("common.rateLimited")}
-                                        </p>
-                                        {onRetry && (
-                                            <Button
-                                                variant="outline"
-                                                size="sm"
-                                                onClick={onRetry}
-                                            >
-                                                {t("common.retry")}
-                                            </Button>
-                                        )}
-                                    </div>
-                                ) : (
-                                    <p className="text-center py-4 text-muted-foreground font-medium">
-                                        {t("common.noDataForRange")}
-                                    </p>
-                                )}
-                            </div>
+                            isRateLimited ? (
+                                <RateLimitNotice onRetry={onRetry} />
+                            ) : (
+                                <p className="text-center py-4 text-muted-foreground font-medium">
+                                    {t("common.noDataForRange")}
+                                </p>
+                            )
                         )}
                     </div>
                 </ChartFrame>

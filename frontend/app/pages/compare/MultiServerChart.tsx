@@ -3,7 +3,6 @@ import uPlot from "uplot"
 import UplotReact from "uplot-react"
 import "uplot/dist/uPlot.min.css"
 import { useTheme } from "@/core/hooks/useTheme"
-import { Button } from "@/ui/components/button"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import {
     useChartResize,
@@ -18,6 +17,7 @@ import { escapeHtml, formatNumber } from "@/core/lib/utils"
 import { chartPalette } from "@/core/lib/theme-colors"
 import { ChartFrame } from "@/ui/components/ChartFrame"
 import { ClientOnly } from "@/ui/components/ClientOnly"
+import { RateLimitNotice } from "@/ui/components/RateLimitNotice"
 import { buildMultiServerChartOptions } from "@/pages/compare/multiServerChartOptions"
 
 interface MultiServerChartProps {
@@ -133,20 +133,7 @@ export function MultiServerChart({ data, serverNames, timeRange, zoomResetId, on
                     <div className="absolute inset-0 flex items-center justify-center">
                         {!isLoading && (
                             isRateLimited ? (
-                                <div className="flex flex-col items-center gap-3 py-4 text-center">
-                                    <p className="text-muted-foreground font-medium">
-                                        {t("common.rateLimited")}
-                                    </p>
-                                    {onRetry && (
-                                        <Button
-                                            variant="outline"
-                                            size="sm"
-                                            onClick={onRetry}
-                                        >
-                                            {t("common.retry")}
-                                        </Button>
-                                    )}
-                                </div>
+                                <RateLimitNotice onRetry={onRetry} />
                             ) : (
                                 <p className="text-center py-4 text-muted-foreground font-medium">
                                     {t("common.noDataForRange")}

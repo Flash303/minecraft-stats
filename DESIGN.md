@@ -42,7 +42,7 @@ Un bout de courbe avec deux yeux, qui sort de la ligne comme une petite taupe so
 Ses règles :
 
 - Sur la page d'un serveur, sa hauteur suit les joueurs actuels par rapport au maximum de la période, et son humeur vient des données (`getServerMood`), de la plus rare à la plus courante : endormi (hors ligne), nouveau (moins d'une semaine), record (24 h), surpris (afflux en une heure), somnolent (peu de monde), content, inquiet ou tranquille (évolution sur 30 jours).
-- Ailleurs : `searching` (aucun résultat), `lost` (page introuvable), `alert` (notifications actives ; il dort quand elles sont coupées), `duel` (page Comparer : vide, puis pendant une comparaison, posé sur le trait de l'en-tête ; l'orange et le bleu sont les couleurs des deux premières courbes), `first` (premier d'un classement).
+- Ailleurs : `searching` (aucun résultat), `lost` (page introuvable), `alert` (notifications actives ; il dort quand elles sont coupées), `duel` (page Comparer : vide, puis pendant une comparaison, posé sur le trait de l'en-tête ; l'orange et le bleu sont les couleurs des deux premières courbes), `first` (premier d'un classement), `breathless` (trop de requêtes, `RateLimitNotice` : essoufflé, avec des traits de vitesse derrière lui ; le Taupi de la page se cache pendant ce temps).
 - Une nouvelle humeur se dessine avec la courbe, les yeux et des éléments de graphe. Pas de bouche.
 - Il illustre, il n'informe pas : le chiffre est toujours écrit à côté. Sur la page d'un serveur, une bulle (`TaupiStatus`) s'ouvre au survol ou au toucher : l'humeur en titre, sa raison en une ligne, rien d'autre.
 - Une seule fois par écran, jamais sur les cartes de la liste.

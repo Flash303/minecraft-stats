@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react"
 const MultiServerChart = lazy(() => import("./MultiServerChart").then(m => ({ default: m.MultiServerChart })))
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { Taupi } from "@/ui/components/Taupi"
+import { cn } from "@/core/lib/utils"
 import { SearchBar } from "@/ui/layout/SearchBar"
 import { ChartLoadingOverlay, ChartLoadingSpinner } from "@/ui/components/ChartLoadingOverlay"
 import { TimeIntervalSelector } from "@/ui/components/TimeIntervalSelector"
@@ -82,7 +83,11 @@ export default function ServerComparison() {
                             />
                             {/* In the colors of the first two curves. Its foot ends inside the 1px line below. */}
                             {selectedServers.length > 1 && (
-                                <Taupi mood="duel" className="-mb-[25px] w-20 sm:w-28" />
+                                <Taupi
+                                    mood="duel"
+                                    // Only one Taupi at a time: the refused chart shows its own.
+                                    className={cn("-mb-[25px] w-20 sm:w-28", isRateLimited && chartData[0].length === 0 && "invisible")}
+                                />
                             )}
                         </div>
                     )}
