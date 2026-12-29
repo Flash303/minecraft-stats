@@ -270,14 +270,16 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                 onResetZoom={handleResetZoom}
             >
                 <ClientOnly fallback={<div style={{ height: options.height }} className="w-full" />}>
-                    <UplotReact
-                        options={options}
-                        data={chartData}
-                        onCreate={(chart) => {
-                            chartRef.current = chart
-                            sizeChartToContainer(chart, containerRef.current)
-                        }}
-                    />
+                    <div className="curve-draw">
+                        <UplotReact
+                            options={options}
+                            data={chartData}
+                            onCreate={(chart) => {
+                                chartRef.current = chart
+                                sizeChartToContainer(chart, containerRef.current)
+                            }}
+                        />
+                    </div>
                 </ClientOnly>
             </ChartFrame>
         </div>

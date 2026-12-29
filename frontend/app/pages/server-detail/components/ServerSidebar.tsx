@@ -173,8 +173,8 @@ export function ServerSidebar({ client_infos }: ServerSidebarProps) {
             {canSwitch && (
                 <div className="absolute bottom-0 left-0 h-[2px] bg-foreground/10 w-full overflow-hidden">
                     <div 
-                        className={cn("h-full transition-all duration-100 ease-linear", isLaby ? "bg-primary" : "bg-sky-500")}
-                        style={{ width: `${progress}%` }}
+                        className={cn("h-full origin-left transition-transform duration-100 ease-linear", isLaby ? "bg-primary" : "bg-sky-500")}
+                        style={{ transform: `scaleX(${progress / 100})` }}
                     />
                 </div>
             )}

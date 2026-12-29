@@ -197,6 +197,17 @@
       "comparedTo": "по сравнению с предыдущими {{days}} днями",
       "notEnoughData": "Недостаточно данных"
     },
+    "pic": {
+      "label": "Что говорит Le Pic?",
+      "happy": { "title": "Le Pic радуется", "reason": "Игроки за 30 дней {{growth}}" },
+      "worried": { "title": "Le Pic беспокоится", "reason": "Игроки за 30 дней {{growth}}" },
+      "calm": { "title": "Le Pic спокоен", "reason": "За 30 дней число игроков стабильно" },
+      "record": { "title": "Le Pic празднует", "reason": "Новый рекорд за последние 24 часа, игроков: {{peak}}" },
+      "surprised": { "title": "Le Pic удивлён", "reason": "Последний час игроки прибывают толпами" },
+      "sleepy": { "title": "Le Pic дремлет", "reason": "Сейчас мало игроков" },
+      "new": { "title": "Le Pic знакомится", "reason": "Сервер отслеживается меньше недели" },
+      "asleep": { "title": "Le Pic спит", "reason": "Сервер не в сети" }
+    },
     "peakHours": {
       "title": "Часы пик",
       "summary": "Обычный пик: {{hours}}, игроков: около {{players}}",

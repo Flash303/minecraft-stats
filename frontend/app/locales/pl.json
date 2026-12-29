@@ -197,6 +197,17 @@
       "comparedTo": "w porównaniu z poprzednimi {{days}} dniami",
       "notEnoughData": "Za mało danych"
     },
+    "pic": {
+      "label": "Co mówi Le Pic?",
+      "happy": { "title": "Le Pic się cieszy", "reason": "{{growth}} graczy w 30 dni" },
+      "worried": { "title": "Le Pic się martwi", "reason": "{{growth}} graczy w 30 dni" },
+      "calm": { "title": "Le Pic jest spokojny", "reason": "Liczba graczy jest stabilna od 30 dni" },
+      "record": { "title": "Le Pic świętuje", "reason": "Nowy rekord w ciągu ostatnich 24 godzin, {{peak}} graczy" },
+      "surprised": { "title": "Le Pic jest zaskoczony", "reason": "Od godziny gracze napływają tłumnie" },
+      "sleepy": { "title": "Le Pic drzemie", "reason": "Mało graczy w tej chwili" },
+      "new": { "title": "Le Pic poznaje ten serwer", "reason": "Śledzimy go od niecałego tygodnia" },
+      "asleep": { "title": "Le Pic śpi", "reason": "Serwer jest offline" }
+    },
     "peakHours": {
       "title": "Godziny szczytu",
       "summary": "Typowy szczyt: {{hours}}, około {{players}} graczy",

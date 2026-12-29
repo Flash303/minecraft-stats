@@ -197,6 +197,17 @@
       "comparedTo": "לעומת {{days}} הימים הקודמים",
       "notEnoughData": "אין מספיק נתונים"
     },
+    "pic": {
+      "label": "מה אומר Le Pic?",
+      "happy": { "title": "Le Pic שמח", "reason": "{{growth}} שחקנים ב-30 יום" },
+      "worried": { "title": "Le Pic מודאג", "reason": "{{growth}} שחקנים ב-30 יום" },
+      "calm": { "title": "Le Pic רגוע", "reason": "מספר השחקנים יציב ב-30 הימים האחרונים" },
+      "record": { "title": "Le Pic חוגג", "reason": "שיא חדש ב-24 השעות האחרונות, עם {{peak}} שחקנים" },
+      "surprised": { "title": "Le Pic מופתע", "reason": "כבר שעה ששחקנים זורמים פנימה" },
+      "sleepy": { "title": "Le Pic מנמנם", "reason": "מעט שחקנים כרגע" },
+      "new": { "title": "Le Pic עושה היכרות", "reason": "השרת במעקב פחות משבוע" },
+      "asleep": { "title": "Le Pic ישן", "reason": "השרת לא מקוון" }
+    },
     "peakHours": {
       "title": "שעות עומס",
       "summary": "שיא רגיל: {{hours}}, כ-{{players}} שחקנים",

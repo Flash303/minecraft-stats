@@ -197,6 +197,17 @@
       "comparedTo": "წინა {{days}} დღესთან შედარებით",
       "notEnoughData": "არასაკმარისი მონაცემები"
     },
+    "pic": {
+      "label": "რას ამბობს Le Pic?",
+      "happy": { "title": "Le Pic ხარობს", "reason": "{{growth}} მოთამაშე 30 დღეში" },
+      "worried": { "title": "Le Pic ღელავს", "reason": "{{growth}} მოთამაშე 30 დღეში" },
+      "calm": { "title": "Le Pic მშვიდადაა", "reason": "მოთამაშეთა რაოდენობა 30 დღეა სტაბილურია" },
+      "record": { "title": "Le Pic ზეიმობს", "reason": "ახალი რეკორდი ბოლო 24 საათში, {{peak}} მოთამაშე" },
+      "surprised": { "title": "Le Pic გაკვირვებულია", "reason": "ერთი საათია მოთამაშეები მოზღვავდნენ" },
+      "sleepy": { "title": "Le Pic თვლემს", "reason": "ახლა ცოტა მოთამაშეა" },
+      "new": { "title": "Le Pic ეცნობა", "reason": "ამ სერვერს ერთ კვირაზე ნაკლებია თვალს ვადევნებთ" },
+      "asleep": { "title": "Le Pic-ს სძინავს", "reason": "სერვერი გამორთულია" }
+    },
     "peakHours": {
       "title": "პიკის საათები",
       "summary": "ჩვეული პიკი: {{hours}}, დაახლოებით {{players}} მოთამაშე",

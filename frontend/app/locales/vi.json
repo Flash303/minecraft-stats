@@ -197,6 +197,17 @@
       "comparedTo": "so với {{days}} ngày trước đó",
       "notEnoughData": "Chưa đủ dữ liệu"
     },
+    "pic": {
+      "label": "Le Pic nói gì?",
+      "happy": { "title": "Le Pic đang vui", "reason": "{{growth}} người chơi trong 30 ngày" },
+      "worried": { "title": "Le Pic đang lo", "reason": "{{growth}} người chơi trong 30 ngày" },
+      "calm": { "title": "Le Pic đang thư thái", "reason": "Số người chơi ổn định trong 30 ngày" },
+      "record": { "title": "Le Pic đang ăn mừng", "reason": "Kỷ lục mới trong 24 giờ qua, với {{peak}} người chơi" },
+      "surprised": { "title": "Le Pic ngạc nhiên", "reason": "Người chơi đổ vào ồ ạt từ một giờ nay" },
+      "sleepy": { "title": "Le Pic đang gà gật", "reason": "Hiện có ít người chơi" },
+      "new": { "title": "Le Pic đang làm quen", "reason": "Máy chủ này được theo dõi chưa đầy một tuần" },
+      "asleep": { "title": "Le Pic đang ngủ", "reason": "Máy chủ ngoại tuyến" }
+    },
     "peakHours": {
       "title": "Giờ cao điểm",
       "summary": "Cao điểm thường lệ: {{hours}}, khoảng {{players}} người chơi",

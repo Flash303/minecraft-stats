@@ -197,6 +197,17 @@
       "comparedTo": "compared to the previous {{days}} days",
       "notEnoughData": "Not enough data"
     },
+    "pic": {
+      "label": "What does Le Pic say?",
+      "happy": { "title": "Le Pic is happy", "reason": "{{growth}} players over 30 days" },
+      "worried": { "title": "Le Pic is worried", "reason": "{{growth}} players over 30 days" },
+      "calm": { "title": "Le Pic is calm", "reason": "The player count is stable over 30 days" },
+      "record": { "title": "Le Pic is celebrating", "reason": "A new record in the last 24 hours, with {{peak}} players" },
+      "surprised": { "title": "Le Pic is surprised", "reason": "Players have been rushing in for an hour" },
+      "sleepy": { "title": "Le Pic is dozing off", "reason": "Few players right now" },
+      "new": { "title": "Le Pic is getting to know this server", "reason": "It has been tracked for less than a week" },
+      "asleep": { "title": "Le Pic is asleep", "reason": "The server is offline" }
+    },
     "peakHours": {
       "title": "Peak hours",
       "summary": "Usual peak: {{hours}}, around {{players}} players",

@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react"
-import { BarChart3 } from "lucide-react"
 const MultiServerChart = lazy(() => import("./MultiServerChart").then(m => ({ default: m.MultiServerChart })))
 import { useLanguage } from "@/core/contexts/LanguageContext"
+import { Pic } from "@/ui/components/Pic"
 import { SearchBar } from "@/ui/layout/SearchBar"
 import { ChartLoadingOverlay, ChartLoadingSpinner } from "@/ui/components/ChartLoadingOverlay"
 import { TimeIntervalSelector } from "@/ui/components/TimeIntervalSelector"
@@ -118,7 +118,7 @@ export default function ServerComparison() {
 
                     {!loadingRecords && selectedServers.length === 0 && (
                         <div className="w-full min-h-[320px] sm:min-h-[520px] flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed px-4 py-10 text-center">
-                            <BarChart3 className="h-12 w-12 text-muted-foreground/50" />
+                            <Pic mood="duel" className="w-36" />
                             <div className="text-center">
                                 <p className="text-muted-foreground font-medium">{t("comparison.noSelection")}</p>
                                 <p className="text-sm text-muted-foreground">{t("comparison.noSelectionDesc")}</p>

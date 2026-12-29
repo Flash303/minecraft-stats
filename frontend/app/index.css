@@ -377,15 +377,138 @@
   border-right: 2px solid color-mix(in srgb, var(--cursor-color, transparent) 50%, transparent);
 }
 
-/* Le Pic blinks now and then (home page only). */
-@media (prefers-reduced-motion: no-preference) {
-  .pic-eye {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: pic-blink 6s infinite;
-  }
+/*
+  Motion. CSS only, so that it starts with the first paint, before hydration.
+  Reduced motion removes the large moves (see the end of this block) and keeps
+  the small ones: digits, eyes and fades.
+*/
+
+/* RollingNumber: a strip of digits seen through a window one digit high. The
+   strip holds 0-9 twice, for the first roll to always make a full turn. */
+.rolling-digit {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+  mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
 }
-@keyframes pic-blink {
-  0%, 95%, 100% { transform: scaleY(1); }
-  97.5% { transform: scaleY(0.1); }
+.rolling-digit > span {
+  display: block;
+  transform: translateY(calc((var(--digit) + 10) * -1em));
+  transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.rolling-digit > span::before {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  display: block;
+  white-space: pre;
+}
+.rolling-digit[data-roll-in] > span::before {
+  animation: digit-roll calc(1.3s + var(--order) * 0.2s) cubic-bezier(0.25, 0.55, 0.2, 1) backwards;
+}
+@keyframes digit-roll {
+  from { transform: translateY(calc((var(--initial-digit) + 10) * 1em)); }
+}
+
+/* Cards, one after the other. */
+.rise-in {
+  animation: rise-in 0.45s calc(var(--order, 0) * 35ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+/* A chart is drawn from left to right, once. */
+.curve-draw {
+  animation: curve-draw 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) backwards;
+}
+@keyframes curve-draw {
+  from { clip-path: inset(-20px 100% -20px -20px); }
+  to { clip-path: inset(-20px); }
+}
+
+/* Le Pic grows out of the ground when it appears. */
+.pic-grow {
+  transform-origin: bottom;
+  animation: pic-grow 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+@keyframes pic-grow {
+  from { transform: scaleY(0.1); }
+}
+.pic-body {
+  transition: d 0.6s ease-out;
+}
+/* Moves start from the ground of the 120x100 drawing. */
+.pic-ground {
+  transform-box: view-box;
+  transform-origin: 50% 99%;
+}
+.pic-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Le Pic of the hero springs out of the line, which lights up and sends a wave,
+   then opens its eyes. It stays below the number at all times. */
+.pic-spring {
+  transform-origin: bottom;
+  animation: pic-spring 1.2s 0.1s backwards;
+}
+@keyframes pic-spring {
+  0% { transform: scale(0.4, 0); animation-timing-function: ease-out; }
+  20% { transform: scale(0.7, 0.14); animation-timing-function: ease-in-out; }
+  32% { transform: scale(0.85, 0.07); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  56% { transform: scale(0.92, 1.08); animation-timing-function: ease-in-out; }
+  72% { transform: scale(1.05, 0.91); animation-timing-function: ease-in-out; }
+  87% { transform: scale(0.99, 1.03); animation-timing-function: ease-in-out; }
+}
+.pic-wake {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pic-wake 0.16s 1.05s backwards;
+}
+@keyframes pic-wake {
+  from { transform: scaleY(0.12); }
+}
+.pic-glow {
+  background: radial-gradient(closest-side, var(--chart-1), transparent);
+  opacity: 0.16;
+  animation: pic-glow 1.8s 0.1s backwards;
+}
+.dark .pic-glow {
+  opacity: 0.24;
+}
+@keyframes pic-glow {
+  0%, 30% { opacity: 0; transform: scale(0.5); }
+  42% { opacity: 0.55; }
+}
+.pic-wave {
+  position: absolute;
+  inset: auto 0 0;
+  aspect-ratio: 5;
+  translate: 0 50%;
+  border: 3px solid var(--chart-1);
+  border-radius: 50%;
+  opacity: 0;
+  animation: pic-wave 1s 0.67s ease-out;
+}
+@keyframes pic-wave {
+  from { opacity: 0.7; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(1.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .curve-draw,
+  .pic-spring {
+    animation-name: fade-in;
+  }
+  .pic-grow,
+  .pic-wake,
+  .pic-glow,
+  .pic-wave {
+    animation: none;
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
 }
