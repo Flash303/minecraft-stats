@@ -4,7 +4,7 @@ import type { LoaderFunctionArgs, MetaFunction } from "react-router"
 import { fetchServer, getServerIconUrl } from "@/core/lib/api"
 import type { Server } from "@/core/lib/api"
 import { APP_URL } from "@/core/lib/config"
-import { alternateLanguageLinks, applyDocumentMeta, canonicalLink, getServerDocumentMeta, localizedUrl, serverFaviconLink, syncServerFavicon, urlLanguage, type RouteMetaHandle } from "@/core/lib/seo-meta"
+import { alternateLanguageLinks, applyDocumentMeta, canonicalLink, getServerDocumentMeta, localizedUrl, urlLanguage, type RouteMetaHandle } from "@/core/lib/seo-meta"
 import type { Language } from "@/core/lib/i18n"
 
 // Keep static: lazy loading shows an empty Suspense fallback on hydration refresh.
@@ -76,7 +76,6 @@ export const meta: MetaFunction<typeof loader> = (args) => {
         { name: "description", content: description },
         canonicalLink(path, urlLang),
         ...alternateLanguageLinks(path),
-        serverFaviconLink(server.id),
         { property: "og:type", content: "website" },
         { property: "og:site_name", content: "Minecraft-Stats" },
         { property: "og:title", content: title },
@@ -127,15 +126,6 @@ export default function ServerDetail() {
     useEffect(() => {
         if (server) applyDocumentMeta(getServerDocumentMeta(server, language))
     }, [server, language])
-
-    // Live favicon sync: covers client-side navigations and late server
-    // updates (loader data arriving after hydration). Restores the default
-    // icon on cleanup so no stale server icon leaks to other pages.
-    const serverId = server?.id
-    useEffect(() => {
-        if (serverId == null) return
-        return syncServerFavicon(serverId)
-    }, [serverId])
 
     // Structured data rendered in the JSX (so it is present in the SSR HTML),
     // from the loader data so SSR and client stay identical.
