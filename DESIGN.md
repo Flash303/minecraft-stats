@@ -25,7 +25,8 @@ Un « m » dont la deuxième bosse est plus haute que la première, comme une co
 
 - Toujours dans son carré orange arrondi, avec le « m » presque noir. Ne pas le tourner, l'étirer ni changer ses couleurs.
 - `frontend/public/logo.svg` est le fichier de référence, à utiliser hors du site. Les images de `frontend/public/` (`logo.webp`, `icon-*.png`, `favicon.ico`, `apple-touch-icon.png`, `opengraph.webp`) et de `.github/assets/` reprennent le même dessin : les refaire si le logo change.
-- L'icône d'onglet reste en PNG (`icon-192.png`), à une adresse qui ne change pas : Google n'accepte ni le WebP ni le SVG.
+- L'icône d'onglet est notre logo sur toutes les pages, y compris celles des serveurs : le nom du serveur est déjà dans le titre de l'onglet.
+- Elle reste en PNG (`icon-192.png`), à une adresse qui ne change pas : Google n'accepte ni le WebP ni le SVG.
 
 ### Taupi, la mascotte
 
