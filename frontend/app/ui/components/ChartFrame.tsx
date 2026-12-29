@@ -38,7 +38,7 @@ export function ChartFrame({ children, chartContainerRef, title, overlay, isLoad
                 "bg-card text-card-foreground flex flex-col",
                 isFullscreen
                     ? "fixed top-0 left-0 right-auto bottom-auto z-50 m-0 touch-none overflow-hidden border-0 p-3"
-                    : "relative -mx-4 border-y px-1 py-3 shadow-sm sm:mx-0 sm:rounded-xl sm:border-x sm:p-4",
+                    : "relative -mx-4 border-y px-1 py-3 sm:mx-0 sm:rounded-2xl sm:border-x sm:p-4 sm:shadow-card",
                 isFullscreen && (isRotated
                     ? "h-dvw w-dvh origin-top-left translate-x-[100dvw] rotate-90"
                     : "h-full w-full")

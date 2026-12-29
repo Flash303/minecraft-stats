@@ -51,7 +51,7 @@ export function BulkDeleteModal({ selectedIds, onSuccess, triggerToast, onClear,
             setOpen(v)
         }}>
             <DialogTrigger asChild>
-                <Button variant="destructive" size="sm" className="h-7 text-xs gap-1">
+                <Button variant="destructive" size="sm" className="h-9 gap-1.5">
                     <Trash2 className="h-3 w-3" />
                     {t("admin.servers.deleteBulk", { count: selectedIds.length.toString() })}
                 </Button>

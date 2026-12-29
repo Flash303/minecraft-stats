@@ -107,19 +107,19 @@ export function AlertsSection({ serverId, t }: AlertsSectionProps) {
 
     if (!isSignedIn) {
         return (
-            <div className="mt-8 border border-dashed rounded-xl p-8 flex flex-col items-center text-center">
+            <div className="rounded-2xl border bg-card shadow-card p-8 flex flex-col items-center text-center">
                 <ShieldAlert className="h-6 w-6 text-muted-foreground mb-3" />
-                <h3 className="font-medium text-foreground">{t("alerts.title")}</h3>
+                <h3 className="text-lg font-bold text-foreground">{t("alerts.title")}</h3>
                 <p className="text-sm text-muted-foreground mt-1">{t("alerts.unauthenticated")}</p>
             </div>
         )
     }
 
     return (
-        <div className="mt-8 flex flex-col gap-8">
+        <div className="flex flex-col gap-8 rounded-2xl border bg-card shadow-card p-5 sm:p-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-4">
                 <div>
-                    <h3 className="text-lg font-semibold text-foreground">{t("alerts.title")}</h3>
+                    <h3 className="text-xl font-bold tracking-tight text-foreground">{t("alerts.title")}</h3>
                     <p className="text-sm text-muted-foreground mt-1">{t("alerts.description")}</p>
                 </div>
 
@@ -171,7 +171,7 @@ export function AlertsSection({ serverId, t }: AlertsSectionProps) {
                         <div className="flex flex-col gap-2">
                             <Label htmlFor="alert-type" className="text-xs text-muted-foreground">{t("alerts.typeLabel")}</Label>
                             <Select value={alertType} onValueChange={(v: string) => setAlertType(v as AlertType)}>
-                                <SelectTrigger id="alert-type" className="h-9 w-full">
+                                <SelectTrigger id="alert-type" className="h-10 w-full">
                                     <SelectValue placeholder={t("alerts.typeLabel")} />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -193,13 +193,13 @@ export function AlertsSection({ serverId, t }: AlertsSectionProps) {
                                     value={threshold}
                                     onChange={(e) => setThreshold(e.target.value)}
                                     placeholder={t("alerts.thresholdPlaceholder")}
-                                    className="h-9"
+                                    className="h-10"
                                     required
                                 />
                             </div>
                         )}
 
-                        <Button type="submit" size="sm" className="w-full mt-2">
+                        <Button type="submit" className="w-full mt-2">
                             <Plus className="h-4 w-4 mr-1.5" />
                             {t("alerts.addAlert")}
                         </Button>
@@ -216,13 +216,13 @@ export function AlertsSection({ serverId, t }: AlertsSectionProps) {
                             <div className="h-12 bg-muted/60 rounded-md animate-pulse" />
                         </div>
                     ) : alerts.length === 0 ? (
-                        <div className="py-8 flex flex-col items-center justify-center text-center text-muted-foreground border-2 border-dashed border-border/60 rounded-lg">
+                        <div className="py-8 flex flex-col items-center justify-center text-center text-muted-foreground border border-dashed rounded-xl">
                             <p className="text-sm">{t("alerts.noAlerts")}</p>
                         </div>
                     ) : (
                         <div className="flex flex-col gap-2.5">
                             {alerts.map((alert) => (
-                                <div key={alert.id} className="group flex items-center justify-between gap-3 p-3.5 bg-muted/40 rounded-lg border border-border/80 transition-colors hover:bg-muted/60">
+                                <div key={alert.id} className="group flex items-center justify-between gap-3 p-3.5 bg-muted/40 rounded-xl transition-colors hover:bg-muted/60">
                                     <div className="flex min-w-0 flex-1 flex-col">
                                         <span className="text-sm font-medium text-foreground">
                                             {t(`alerts.types.${alert.alert_type}`)}
@@ -236,7 +236,7 @@ export function AlertsSection({ serverId, t }: AlertsSectionProps) {
                                     <Button
                                         variant="ghost"
                                         size="icon"
-                                        className="h-9 w-9 shrink-0 rounded-md text-muted-foreground opacity-100 transition-opacity hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                                        className="h-9 w-9 shrink-0 text-muted-foreground opacity-100 transition-opacity hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
                                         aria-label={`${t("alerts.delete")} ${alert.alert_type}`}
                                         onClick={() => handleDeleteAlert(alert.id)}
                                     >

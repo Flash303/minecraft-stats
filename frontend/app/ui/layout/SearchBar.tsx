@@ -143,7 +143,7 @@ export function SearchBar({ value: propValue, onChange: propOnChange, onSelect, 
 
     return (
         <div className={cn("relative w-full max-w-sm group @container", className)} ref={containerRef}>
-            <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors z-10">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors z-10">
                 <SearchIcon className="h-4.5 w-4.5" />
             </div>
             <Input
@@ -166,7 +166,7 @@ export function SearchBar({ value: propValue, onChange: propOnChange, onSelect, 
                 aria-autocomplete="list"
                 autoComplete="off"
                 enterKeyHint="search"
-                className="pl-10 pr-10 @min-[20rem]:pr-14 h-10 bg-card border border-border focus-visible:ring-2 focus-visible:ring-primary/20 dark:focus-visible:ring-primary/10 rounded-xl transition-all shadow-sm font-medium text-base sm:text-xs text-foreground"
+                className="pl-11 pr-10 @min-[20rem]:pr-14 h-11 bg-card border border-border focus-visible:ring-2 focus-visible:ring-primary/25 rounded-full transition-colors font-medium text-base sm:text-sm text-foreground"
             />
             
             <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1 z-10">
@@ -181,39 +181,39 @@ export function SearchBar({ value: propValue, onChange: propOnChange, onSelect, 
                         <X className="h-3.5 w-3.5" />
                     </Button>
                 ) : !isMobile ? (
-                    <kbd className="pointer-events-none hidden h-5 select-none items-center justify-center rounded border border-border bg-muted px-1.5 font-sans text-2xs font-medium text-muted-foreground shadow-xs @min-[20rem]:flex">
+                    <kbd className="pointer-events-none hidden h-5 select-none items-center justify-center rounded-full bg-muted px-2 font-sans text-2xs font-medium text-muted-foreground @min-[20rem]:flex">
                         {isMac ? '⌘K' : 'Ctrl+K'}
                     </kbd>
                 ) : null}
             </div>
 
             {showSuggestions && filteredSuggestions.length > 0 && (
-                <div className="absolute top-full left-0 right-0 z-50 mt-2 bg-popover/95 border border-border/80 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 p-1">
+                <div className="absolute top-full left-0 right-0 z-50 mt-2 bg-popover border border-border rounded-2xl shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 p-1">
                     {filteredSuggestions.map((s, idx) => (
                         <button
                             key={s.id}
                             onClick={() => handleSelect(s)}
                             onMouseEnter={() => setSelectedIndex(idx)}
                             className={cn(
-                                "w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left transition-colors cursor-pointer",
+                                "w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer",
                                 idx === selectedIndex ? "bg-primary/5 dark:bg-primary/10 text-primary" : "hover:bg-muted/60 text-foreground"
                             )}
                         >
                             <ServerIcon 
                                 serverId={s.id}
-                                className="h-6 w-6 rounded-md object-cover shadow-xs flex-shrink-0" 
+                                className="size-8 rounded-lg object-cover flex-shrink-0" 
                                 alt="" 
                             />
-                            <div className="flex flex-col min-w-0 flex-1 gap-1">
+                            <div className="flex flex-col min-w-0 flex-1">
                                 <div className="flex items-center gap-1.5 min-w-0">
-                                    <span className={cn("text-xs font-bold line-clamp-1", idx === selectedIndex ? "text-primary" : "text-foreground")}>{s.name}</span>
+                                    <span className={cn("text-sm font-bold line-clamp-1", idx === selectedIndex ? "text-primary" : "text-foreground")}>{s.name}</span>
                                     {s.client_infos?.lunar && <LunarLogo className={cn("w-2.5 h-2.5 shrink-0", lunarLogoClass(s.client_infos.lunar.partner))} />}
                                     {s.client_infos?.laby && <LabyLogo className={cn("w-2.5 h-2.5 shrink-0", labyLogoClass(s.client_infos.laby.partner))} />}
                                 </div>
-                                <span className="text-2xs text-muted-foreground font-mono truncate leading-none">{s.ip}</span>
+                                <span className="text-2xs text-muted-foreground truncate leading-tight">{s.ip}</span>
                             </div>
                             {idx === selectedIndex && (
-                                <div className="text-2xs text-primary/80 border border-primary/20 bg-primary/5 px-1.5 py-0.5 rounded-md uppercase tracking-wide font-bold">{t("common.enter")}</div>
+                                <div className="text-2xs text-primary bg-primary/10 px-2 py-0.5 rounded-full font-semibold">{t("common.enter")}</div>
                             )}
                         </button>
                     ))}

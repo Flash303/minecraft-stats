@@ -29,7 +29,7 @@ export function ServerIdentity({ server, showPlayers = false }: ServerIdentityPr
                         <span aria-hidden="true"> · </span>
                     </>
                 )}
-                <span className="font-mono">{displayIp}</span>
+                {displayIp}
             </span>
         </div>
     )

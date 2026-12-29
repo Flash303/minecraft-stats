@@ -530,7 +530,7 @@ export function ServerSidebar({ client_infos }: ServerSidebarProps) {
     return (
         <div className="flex flex-col gap-6 w-full lg:w-80 shrink-0">
             <div className={cn(
-                "overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm transition-colors duration-300", 
+                "overflow-hidden rounded-2xl border bg-card shadow-card text-card-foreground transition-colors duration-300", 
                 isLaby ? "border-primary/20" : "border-sky-500/20"
             )}>
                 {renderHeader()}

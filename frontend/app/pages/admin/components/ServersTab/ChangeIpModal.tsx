@@ -142,7 +142,7 @@ export function ChangeIpModal({ server, onSuccess, triggerToast, t, open, onOpen
                     </div>
 
                     {pingResult && (
-                        <div className="rounded-md border p-4 bg-muted/50 overflow-hidden">
+                        <div className="rounded-xl border p-4 bg-muted/50 overflow-hidden">
                             {pingResult.is_reachable ? (
                                 <div className="space-y-4 flex flex-col items-center">
                                     <div className="flex items-center gap-2 w-full">
@@ -152,7 +152,7 @@ export function ChangeIpModal({ server, onSuccess, triggerToast, t, open, onOpen
                                     </div>
                                     {pingResult.motd && (
                                         <div className="w-full max-w-full overflow-x-auto flex justify-center pb-2">
-                                            <div className="w-fit overflow-hidden rounded-md shadow-xl transform origin-top md:scale-90 lg:scale-100">
+                                            <div className="w-fit overflow-hidden rounded-lg transform origin-top md:scale-90 lg:scale-100">
                                                 <MinecraftMotd 
                                                     motd={pingResult.motd} 
                                                     serverName={server.name}

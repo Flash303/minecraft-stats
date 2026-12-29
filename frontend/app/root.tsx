@@ -16,6 +16,7 @@ import { ToastProvider } from "@/core/contexts/ToastContext";
 import { ClerkProvider } from "@clerk/react";
 import { dark } from "@clerk/ui/themes";
 import { useTheme } from "@/core/hooks/useTheme";
+import { resolveToken } from "@/core/lib/theme-colors";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AdminProvider } from "@/core/contexts/AdminContext";
 
@@ -27,7 +28,7 @@ import { LabyLogoSprite } from "@/ui/components/LabyLogo";
 import { APP_URL } from "@/core/lib/config";
 import { LANGUAGES, resolveRequestLanguage } from "@/core/lib/accept-language";
 import { type Language } from "@/core/lib/i18n";
-import { translateMeta } from "@/core/lib/seo-meta";
+import { DEFAULT_FAVICON_URL, translateMeta } from "@/core/lib/seo-meta";
 
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
@@ -120,11 +121,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
             __html: `(function(){try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)/);var t=m?m[1]:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.classList.toggle("dark",t==="dark");}catch(e){}})();`,
           }}
         />
-        <link rel="icon" type="image/webp" href="/logo.webp" />
+        {/* PNG on purpose: Google Search supports neither WebP nor SVG favicons.
+            Keep this URL stable, Google asks for it. */}
+        <link rel="icon" type="image/png" href={DEFAULT_FAVICON_URL} />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f4f5" />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141416" />
         <link rel="describedby" href="/llms.txt" type="text/plain" />
         {/* Plus Jakarta Sans is self-hosted (see index.css): no render-blocking
             Google Fonts stylesheet and no third-party requests. */}
@@ -202,7 +205,16 @@ function ThemedClerkProvider({ children }: { children: React.ReactNode }) {
   // @clerk/react): it only honors the `theme` key — the legacy `baseTheme`
   // key is silently ignored (verified in @clerk/ui's parseAppearance).
   const appearance = useMemo(
-    () => ({ theme: theme === "dark" ? dark : undefined }),
+    () => ({
+      theme: theme === "dark" ? dark : undefined,
+      variables: {
+        colorPrimary: resolveToken("--primary"),
+        colorPrimaryForeground: resolveToken("--primary-foreground"),
+        colorBackground: resolveToken("--card"),
+        colorForeground: resolveToken("--foreground"),
+        borderRadius: "0.75rem",
+      },
+    }),
     [theme]
   );
   return (

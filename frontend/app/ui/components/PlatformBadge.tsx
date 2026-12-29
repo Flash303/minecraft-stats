@@ -14,24 +14,21 @@ export function PlatformBadge({ type, size = "sm", className }: PlatformBadgePro
     return (
         <span
             className={cn(
-                "inline-flex items-center font-semibold shadow-xs whitespace-nowrap border transition-colors",
+                "inline-flex items-center font-semibold whitespace-nowrap text-foreground",
                 size === "sm"
-                    ? "rounded-lg px-2 py-0.5 text-2xs gap-1"
-                    : "rounded-lg px-2.5 py-1 text-xs gap-1.5",
-                isJava
-                    ? "border-warning/20 bg-warning/10 text-warning"
-                    : "border-info/20 bg-info/10 text-info",
+                    ? "text-xs gap-1.5"
+                    : "text-sm gap-2",
                 className
             )}
         >
             {isJava ? (
                 <>
-                    <JavaLogo className={size === "sm" ? "w-2.5 h-2.5" : "w-3.5 h-3.5"} />
+                    <JavaLogo className={cn("text-warning", size === "sm" ? "size-3.5" : "size-4")} />
                     <span>Java</span>
                 </>
             ) : (
                 <>
-                    <BedrockLogo className={size === "sm" ? "w-2.5 h-2.5" : "w-3.5 h-3.5"} />
+                    <BedrockLogo className={cn("text-info", size === "sm" ? "size-3.5" : "size-4")} />
                     <span>Bedrock</span>
                 </>
             )}

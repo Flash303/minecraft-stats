@@ -12,7 +12,7 @@ export function ClientCard({ client }: { client: McpClient }) {
     const { name, icon: Icon, url, hintKey, hasInstallLink } = client
 
     return (
-        <li className="flex flex-col gap-4 rounded-xl border bg-card p-5 shadow-xs">
+        <li className="flex flex-col gap-4 rounded-2xl border bg-card shadow-card p-5">
             <div className="flex items-center gap-3">
                 <Icon aria-hidden="true" className="size-6 shrink-0" />
                 <h3 className="font-semibold text-foreground">{name}</h3>

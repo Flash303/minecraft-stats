@@ -12,7 +12,7 @@ import { fetchAdminUsers, fetchServers, toggleServerVisibility } from "@/core/li
 import type { User, Server } from "@/core/lib/api"
 import { Button } from "@/ui/components/button"
 import { cn } from "@/core/lib/utils"
-import logo from "@/assets/logo.webp"
+import { Logo } from "@/ui/components/Logo"
 import {
     Select,
     SelectContent,
@@ -187,7 +187,7 @@ export default function AdminDashboard() {
     if (!isSignedIn || !isAdmin) {
         return (
             <div className="flex min-h-dvh items-center justify-center bg-background px-4">
-                <div className="flex max-w-md w-full flex-col items-center justify-center gap-6 text-center bg-card p-8 rounded-2xl border shadow-lg">
+                <div className="flex max-w-md w-full flex-col items-center justify-center gap-6 text-center bg-card p-8 rounded-2xl border shadow-card">
                     <div className="rounded-full bg-destructive/15 p-4 text-destructive">
                         <ShieldAlert className="h-10 w-10" />
                     </div>
@@ -225,23 +225,23 @@ export default function AdminDashboard() {
                 aria-label={t("admin.title")}
                 aria-hidden={!isDesktop && !isSidebarOpen ? true : undefined}
                 inert={!isDesktop && !isSidebarOpen}
-                className={`fixed md:sticky top-0 z-40 h-dvh w-64 border-r bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 flex flex-col flex-shrink-0 transition-transform duration-300 md:translate-x-0 ${
+                className={`fixed md:sticky top-0 z-40 h-dvh w-64 border-r bg-card dark:bg-background flex flex-col flex-shrink-0 transition-transform duration-300 md:translate-x-0 ${
                     isSidebarOpen ? "translate-x-0" : "-translate-x-full"
                 }`}
             >
                 {/* Sidebar Header */}
                 <div className="h-14 border-b px-4 sm:px-6 flex items-center justify-between">
                     <Link to="/" className="flex items-center gap-2">
-                        <img src={logo} alt="" decoding="async" className="h-6 w-6 object-contain rounded-md" />
+                        <Logo className="size-6" />
                         <span className="font-bold tracking-tight text-foreground text-sm">
-                            {t("header.title")} <span className="text-xs text-primary font-mono ml-0.5">{t("header.admin")}</span>
+                            {t("header.title")} <span className="ml-0.5 text-primary">{t("header.admin")}</span>
                         </span>
                     </Link>
                     <button
                         type="button"
                         onClick={() => setIsSidebarOpen(false)}
                         aria-label={t("admin.close")}
-                        className="md:hidden h-9 w-9 flex items-center justify-center rounded-lg hover:bg-muted text-muted-foreground cursor-pointer transition-colors"
+                        className="md:hidden h-9 w-9 flex items-center justify-center rounded-full hover:bg-muted text-muted-foreground cursor-pointer transition-colors"
                     >
                         <X className="h-4 w-4" />
                     </button>
@@ -249,7 +249,7 @@ export default function AdminDashboard() {
 
                 {/* Sidebar Navigation Items */}
                 <nav className="flex-1 px-4 py-6 flex flex-col gap-1 overflow-y-auto" aria-label={t("admin.navLabel")}>
-                    <p className="px-3 pb-2 text-2xs font-bold uppercase tracking-widest text-muted-foreground/70">
+                    <p className="px-4 pb-2 text-xs text-muted-foreground">
                         {t("admin.title")}
                     </p>
                     {navItems.map((item) => {
@@ -261,15 +261,12 @@ export default function AdminDashboard() {
                                 onClick={() => { setActiveTab(item.id); setIsSidebarOpen(false); }}
                                 aria-current={isActive ? "page" : undefined}
                                 className={cn(
-                                    "group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer",
+                                    "group relative flex items-center gap-3 min-h-11 px-4 rounded-full text-sm font-semibold transition-colors cursor-pointer",
                                     isActive
-                                        ? "bg-primary/10 text-primary dark:bg-primary/20"
-                                        : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                                        ? "bg-muted text-primary"
+                                        : "text-foreground hover:bg-muted"
                                 )}
                             >
-                                {isActive && (
-                                    <span className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-1 rounded-r-full bg-primary" aria-hidden />
-                                )}
                                 <item.icon className="h-4.5 w-4.5" />
                                 {t(item.labelKey)}
                             </button>
@@ -278,9 +275,9 @@ export default function AdminDashboard() {
                 </nav>
 
                 {/* Sidebar Footer */}
-                <div className="p-4 border-t bg-background/50">
+                <div className="p-4 border-t">
                     <Link to="/">
-                        <Button variant="ghost" size="sm" className="w-full gap-2 text-xs font-semibold justify-start">
+                        <Button variant="ghost" size="sm" className="w-full gap-2 text-sm font-semibold justify-start">
                             <ArrowLeft className="h-3.5 w-3.5" />
                             {t("admin.backHome")}
                         </Button>
@@ -293,7 +290,7 @@ export default function AdminDashboard() {
                 <div
                     onClick={() => setIsSidebarOpen(false)}
                     aria-hidden
-                    className="fixed inset-0 z-30 bg-black/40 md:hidden backdrop-blur-xs"
+                    className="fixed inset-0 z-30 bg-black/50 md:hidden"
                 />
             )}
 
@@ -301,17 +298,17 @@ export default function AdminDashboard() {
             <div className="flex-1 flex flex-col min-w-0 h-dvh overflow-y-auto">
 
                 {/* Header panel */}
-                <header className="sticky top-0 z-20 h-14 border-b bg-background/95 backdrop-blur flex items-center justify-between px-4 sm:px-6 flex-shrink-0 shadow-xs gap-3">
+                <header className="sticky top-0 z-20 h-14 border-b bg-card dark:bg-background flex items-center justify-between px-4 sm:px-6 flex-shrink-0 gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                         <button
                             type="button"
                             onClick={() => setIsSidebarOpen(true)}
                             aria-label={t("admin.openMenu")}
-                            className="md:hidden h-9 w-9 flex items-center justify-center rounded-xl hover:bg-muted text-muted-foreground cursor-pointer transition-colors"
+                            className="md:hidden h-9 w-9 flex items-center justify-center rounded-full hover:bg-muted text-muted-foreground cursor-pointer transition-colors"
                         >
                             <Menu className="h-5 w-5" />
                         </button>
-                        <h2 className="font-bold text-sm text-foreground truncate hidden xs:block capitalize">
+                        <h2 className="font-bold text-lg tracking-tight text-foreground truncate hidden xs:block">
                             {t(`admin.menu.${activeTab}`)}
                         </h2>
                     </div>

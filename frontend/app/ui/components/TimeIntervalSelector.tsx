@@ -58,7 +58,7 @@ export function TimeIntervalSelector({
                 value={String(selectedInterval)}
                 onValueChange={(v: string) => setSelectedInterval(Number(v))}
             >
-                <SelectTrigger className={cn("h-9 w-auto min-w-[100px] grow text-xs bg-background/95 backdrop-blur-sm", triggerClassName)}>
+                <SelectTrigger className={cn("h-10 w-auto min-w-[100px] grow rounded-full bg-card text-sm font-semibold", triggerClassName)}>
                     <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -115,7 +115,7 @@ function PeriodPicker({
                 <Button
                     variant="outline"
                     className={cn(
-                        "h-9 min-w-[160px] grow justify-between gap-2 px-3 text-xs font-normal bg-background/95 backdrop-blur-sm",
+                        "h-10 min-w-[160px] grow justify-between gap-2 px-4",
                         triggerClassName
                     )}
                 >

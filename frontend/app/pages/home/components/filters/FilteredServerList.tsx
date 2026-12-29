@@ -95,7 +95,7 @@ export function FilteredServerList({
 
     return (
         <>
-            <div className="border-border/50 mb-6 flex flex-wrap items-center gap-x-3 gap-y-3 border-b pb-4">
+            <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-3 border-b pb-4">
                 <StatusTabs
                     tabs={tabs}
                     active={activeTab}
@@ -107,9 +107,9 @@ export function FilteredServerList({
                     aria-expanded={open}
                     onClick={() => setOpen(!open)}
                     className={cn(
-                        "order-2 flex h-10 cursor-pointer items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold shadow-xs transition-colors lg:order-1",
+                        "order-2 flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4.5 text-sm font-semibold transition-colors lg:order-1",
                         open || activeCount > 0
-                            ? "border-primary/50 bg-primary/10 text-foreground hover:bg-primary/15"
+                            ? "border-primary bg-card text-foreground hover:bg-accent dark:border-primary/50 dark:bg-primary/10 dark:hover:bg-primary/15"
                             : "border-border bg-card text-foreground hover:bg-accent"
                     )}
                 >
@@ -135,11 +135,11 @@ export function FilteredServerList({
                         disabled={isRefreshing}
                         title={t("common.refresh")}
                         aria-label={t("common.refresh")}
-                        className="border-border bg-card hover:bg-accent flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border shadow-xs transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+                        className="border-border bg-card hover:bg-accent flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         <RotateCw
                             aria-hidden="true"
-                            className={cn("text-muted-foreground h-4 w-4", isRefreshing && "text-primary animate-spin")}
+                            className={cn("h-4 w-4", isRefreshing && "text-primary animate-spin")}
                         />
                     </button>
                     <ExportServersDatButton servers={results} />
@@ -150,16 +150,16 @@ export function FilteredServerList({
                 {isDocked && (
                     <aside
                         aria-label={t("serverList.filters.title")}
-                        className="border-border bg-card sticky top-20 max-h-[calc(100dvh-6rem)] w-64 xl:w-72 shrink-0 overflow-y-auto rounded-2xl border p-3 xl:p-4"
+                        className="border-border bg-card sticky top-20 max-h-[calc(100dvh-6rem)] w-64 xl:w-72 shrink-0 overflow-y-auto rounded-2xl border shadow-card p-3 xl:p-4"
                     >
                         <div className="mb-3 flex items-center gap-3">
-                            <p className="mr-auto font-semibold">{t("serverList.filters.title")}</p>
+                            <p className="mr-auto font-display text-lg font-bold">{t("serverList.filters.title")}</p>
                             {resetButton}
                             <button
                                 type="button"
                                 onClick={() => setOpen(false)}
                                 aria-label={t("common.closeDialog")}
-                                className="text-muted-foreground hover:bg-accent hover:text-foreground cursor-pointer rounded-md p-1 transition-colors"
+                                className="text-muted-foreground hover:bg-accent hover:text-foreground cursor-pointer rounded-full p-1.5 transition-colors"
                             >
                                 <X aria-hidden="true" className="h-4 w-4" />
                             </button>

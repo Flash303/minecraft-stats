@@ -17,8 +17,8 @@ import { GrowthSection } from "@/pages/server-detail/components/GrowthSection"
 import { PeakHoursSection } from "@/pages/server-detail/components/PeakHoursSection"
 import { AlertsSection } from "@/pages/server-detail/components/AlertsSection"
 import { Button } from "@/ui/components/button"
+import { Pic } from "@/ui/components/Pic"
 import { ChartLoadingOverlay, ChartLoadingSpinner } from "@/ui/components/ChartLoadingOverlay"
-import { BarChart } from "lucide-react"
 
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { computePlayerStats, getTimeRanges, getIntervals } from "@/core/lib/chartUtils"
@@ -165,6 +165,7 @@ export default function ServerDetail() {
     }, [initialServer, t])
 
     const stats = useMemo(() => computePlayerStats(records, visibleRange), [records, visibleRange])
+    const periodMax = useMemo(() => computePlayerStats(records)?.max, [records])
     // Comparison records share the main time axis, so a zoom applies to both.
     const comparisonRecords = comparison?.records
     const comparisonStats = useMemo(
@@ -185,6 +186,7 @@ export default function ServerDetail() {
     if (!server) {
         return (
             <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
+                <Pic isOffline className="w-32" />
                 <p className="text-destructive font-semibold">
                     {t("serverDetail.notFound")}
                 </p>
@@ -196,6 +198,8 @@ export default function ServerDetail() {
     }
 
     const isOnline = server.last_status === "online"
+    // Le Pic is as high as the current count next to the highest point of the period.
+    const activityLevel = periodMax ? (server.last_connected ?? 0) / periodMax : undefined
 
     return (
         <>
@@ -210,7 +214,7 @@ export default function ServerDetail() {
             )}
             {labyBackground && (
                 <div 
-                    className="absolute inset-x-0 top-0 h-[50vh] pointer-events-none opacity-30 dark:opacity-20 z-0"
+                    className="absolute inset-x-0 top-0 h-[50vh] pointer-events-none opacity-15 dark:opacity-20 z-0"
                     style={{
                         backgroundImage: `url(${labyBackground})`,
                         backgroundSize: 'cover',
@@ -295,12 +299,12 @@ export default function ServerDetail() {
                         </div>
                     }
                     header={
-                        <h2 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-lg font-semibold">
-                            <BarChart className="text-primary h-5 w-5 shrink-0" />
+                        <h2 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xl font-bold tracking-tight">
+                            <Pic level={activityLevel} isOffline={!isOnline} className="w-12" />
                             {t("serverDetail.playerHistory")}
                             {isOnline && (
-                                <span className="text-muted-foreground text-sm font-normal">
-                                    ({formatNumber(language, server.last_connected ?? 0)} {t("common.currentPlayers")})
+                                <span className="text-muted-foreground font-sans text-sm font-normal tracking-normal">
+                                    {formatNumber(language, server.last_connected ?? 0)} {t("common.currentPlayers")}
                                 </span>
                             )}
                         </h2>

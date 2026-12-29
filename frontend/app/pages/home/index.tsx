@@ -6,6 +6,7 @@ import {
 import { useQuery } from "@tanstack/react-query"
 import { fetchServers } from "@/core/lib/api"
 import type { Server } from "@/core/lib/api"
+import { Pic } from "@/ui/components/Pic"
 import { ServerCard } from "@/pages/home/components/ServerCard"
 import { ServerCardSkeleton } from "@/pages/home/components/ServerCardSkeleton"
 import { FilteredServerList } from "@/pages/home/components/filters/FilteredServerList"
@@ -26,7 +27,7 @@ import { SERVERS_QUERY_KEY } from "@/core/lib/query-keys"
 import { useServerListParams } from "@/pages/home/hooks/useServerListParams"
 import { usePageServerStats } from "@/pages/home/hooks/usePageServerStats"
 
-import { Hero3D } from "@/pages/home/components/Hero3D"
+import { HeroLine } from "@/pages/home/components/HeroLine"
 import { FaqSection } from "@/pages/home/components/FaqSection"
 import { Pagination } from "@/ui/components/pagination"
 import { PageContainer } from "@/ui/layout/PageContainer"
@@ -218,7 +219,7 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
 
     return (
         <>
-            {!searchQuery && <Hero3D servers={servers} />}
+            {!searchQuery && <HeroLine servers={servers} />}
 
             <PageContainer size="wide" id="server-list-section" className="scroll-mt-20 pt-8">
                 <FilteredServerList
@@ -245,7 +246,7 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
 
                         if (error) {
                             return (
-                                <div className="bg-destructive/10 text-destructive border-destructive/20 my-8 rounded-lg border p-4 text-center shadow-sm">
+                                <div className="bg-destructive/10 text-destructive border-destructive/20 my-8 rounded-2xl border p-4 text-center">
                                     {t("serverList.error")}
                                 </div>
                             )
@@ -261,7 +262,8 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
                         }
                         if (paginatedServers.length === 0) {
                             return (
-                                <div className="bg-muted/20 rounded-xl border-2 border-dashed px-4 py-20 text-center">
+                                <div className="bg-muted/20 flex flex-col items-center gap-4 rounded-xl border-2 border-dashed px-4 py-16 text-center">
+                                    <Pic isOffline className="w-28" />
                                     <p className="text-muted-foreground italic">
                                         {isSearching
                                             ? t("serverList.noSearchResults", { query: searchQuery })

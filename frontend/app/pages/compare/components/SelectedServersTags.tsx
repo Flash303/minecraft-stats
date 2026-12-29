@@ -25,14 +25,14 @@ export function SelectedServersTags({ selectedServers, removeServer }: SelectedS
             {selectedServers.map((s) => (
                 <div
                     key={s.id}
-                    className="flex max-w-full min-w-0 items-center rounded-xl border border-primary/20 bg-primary/10 shadow-xs hover:border-primary/30 transition-colors overflow-hidden"
+                    className="flex max-w-full min-w-0 items-center rounded-full border bg-card hover:border-primary/60 transition-colors overflow-hidden"
                 >
                     {/* Clickable link to the server detail page */}
                     <Link
                         to={`/server/${s.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex min-w-0 items-center gap-2 px-3 py-2 text-xs text-primary hover:text-primary/80 transition-colors"
+                        className="flex min-w-0 items-center gap-2 py-2.5 pr-3 pl-4 text-sm text-foreground hover:text-primary transition-colors"
                         title={t("common.viewServer", { name: s.name })}
                     >
                         <ServerIcon
@@ -56,12 +56,12 @@ export function SelectedServersTags({ selectedServers, removeServer }: SelectedS
                     </Link>
 
                     {/* Separator */}
-                    <div className="w-px h-4 bg-primary/20 flex-shrink-0" />
+                    <div className="w-px h-4 bg-border flex-shrink-0" />
 
                     {/* Remove button */}
                     <button
                         onClick={() => removeServer(s.id)}
-                        className="flex shrink-0 items-center justify-center px-3 py-2 text-muted-foreground hover:text-destructive transition-colors cursor-pointer focus:outline-none focus-visible:text-destructive"
+                        className="flex shrink-0 items-center justify-center py-2.5 pr-4 pl-3 text-muted-foreground hover:text-destructive transition-colors cursor-pointer focus:outline-none focus-visible:text-destructive"
                         title={t("common.remove")}
                         aria-label={t("common.remove")}
                     >

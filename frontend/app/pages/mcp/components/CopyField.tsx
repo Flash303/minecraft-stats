@@ -16,7 +16,7 @@ export function CopyField({ label, value }: CopyFieldProps) {
     return (
         <div className="min-w-0">
             <p className="mb-2 text-sm font-semibold text-foreground">{label}</p>
-            <div className="flex items-center gap-2 rounded-lg border bg-muted/50 py-1.5 pr-1.5 pl-4">
+            <div className="flex items-center gap-2 rounded-full border bg-card py-1.5 pr-1.5 pl-5">
                 <code dir="ltr" className="min-w-0 flex-1 overflow-x-auto py-1 text-sm whitespace-nowrap select-all">
                     {value}
                 </code>

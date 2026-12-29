@@ -32,12 +32,12 @@ export function ComparePeriodPicker({ period, comparedWindow, isLoading, onSelec
                         variant="outline"
                         disabled={period.from === 0}
                         title={t("serverDetail.comparePeriod")}
-                        className="h-9 min-w-0 flex-1 justify-start gap-2 px-3 text-xs font-normal bg-background/95 backdrop-blur-sm"
+                        className="min-w-0 flex-1 justify-start gap-2 px-4"
                     >
                         {isLoading ? (
-                            <Loader2 className="size-4 animate-spin text-warning" />
+                            <Loader2 className="size-4 animate-spin text-info" />
                         ) : (
-                            <ArrowLeftRight className={comparedWindow ? "size-4 text-warning" : "size-4 text-muted-foreground"} />
+                            <ArrowLeftRight className={comparedWindow ? "size-4 text-info" : "size-4 text-muted-foreground"} />
                         )}
                         <span className="truncate">
                             {comparedWindow ? formatWindow(comparedWindow, language) : t("common.compare")}
@@ -48,7 +48,7 @@ export function ComparePeriodPicker({ period, comparedWindow, isLoading, onSelec
                     <Button
                         variant="ghost"
                         size="icon"
-                        className="size-9 shrink-0"
+                        className="size-10 shrink-0"
                         aria-label={t("common.remove")}
                         title={t("common.remove")}
                         onClick={() => onSelectDay(undefined)}

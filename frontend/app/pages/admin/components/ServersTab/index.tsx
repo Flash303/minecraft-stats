@@ -150,19 +150,19 @@ export function ServersTab({
                         placeholder={t("admin.servers.searchPlaceholder")}
                         value={serverSearchQuery}
                         onChange={(e) => setServerSearchQuery(e.target.value)}
-                        className="pl-9 h-10 rounded-xl bg-background border-border"
+                        className="pl-9 h-10 bg-card"
                     />
                 </div>
                 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
                     <button
                         type="button"
                         aria-pressed={serverStatusFilter === "all"}
                         onClick={() => setServerStatusFilter("all")}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
+                        className={`min-h-10 rounded-full px-4 text-sm font-semibold cursor-pointer transition-colors ${
                             serverStatusFilter === "all"
                                 ? "bg-primary text-primary-foreground"
-                                : "text-muted-foreground hover:bg-accent"
+                                : "text-foreground hover:bg-accent"
                         }`}
                     >
                         {t("admin.servers.statusAll")}
@@ -171,36 +171,34 @@ export function ServersTab({
                         type="button"
                         aria-pressed={serverStatusFilter === "online"}
                         onClick={() => setServerStatusFilter("online")}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all flex items-center gap-1 ${
+                        className={`min-h-10 rounded-full px-4 text-sm font-semibold cursor-pointer transition-colors ${
                             serverStatusFilter === "online"
-                                ? "bg-success/10 text-success border border-success/20"
-                                : "text-muted-foreground hover:bg-accent"
+                                ? "bg-primary text-primary-foreground"
+                                : "text-foreground hover:bg-accent"
                         }`}
                     >
-                        <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
                         {t("admin.servers.statusOnline")}
                     </button>
                     <button
                         type="button"
                         aria-pressed={serverStatusFilter === "offline"}
                         onClick={() => setServerStatusFilter("offline")}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all flex items-center gap-1 ${
+                        className={`min-h-10 rounded-full px-4 text-sm font-semibold cursor-pointer transition-colors ${
                             serverStatusFilter === "offline"
-                                ? "bg-destructive/10 text-destructive border border-destructive/20"
-                                : "text-muted-foreground hover:bg-accent"
+                                ? "bg-primary text-primary-foreground"
+                                : "text-foreground hover:bg-accent"
                         }`}
                     >
-                        <span className="h-1.5 w-1.5 rounded-full bg-destructive" />
                         {t("admin.servers.statusOffline")}
                     </button>
                     <button
                         type="button"
                         aria-pressed={serverStatusFilter === "hidden"}
                         onClick={() => setServerStatusFilter("hidden")}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all flex items-center gap-1 ${
+                        className={`min-h-10 rounded-full px-4 text-sm font-semibold cursor-pointer transition-colors ${
                             serverStatusFilter === "hidden"
-                                ? "bg-warning/10 text-warning border border-warning/20"
-                                : "text-muted-foreground hover:bg-accent"
+                                ? "bg-primary text-primary-foreground"
+                                : "text-foreground hover:bg-accent"
                         }`}
                     >
                         {t("admin.servers.statusHidden")}
@@ -209,7 +207,7 @@ export function ServersTab({
             </div>
 
             {selectedIds.length > 0 && (
-                <div className="flex flex-wrap items-center gap-3 bg-muted/30 border border-border rounded-xl p-3 shadow-xs">
+                <div className="flex flex-wrap items-center gap-3 bg-card border rounded-2xl p-3 pl-5 shadow-card">
                     <span className="text-sm font-semibold text-foreground">
                         {t("admin.servers.selectedCount", { count: selectedIds.length.toString() })}
                     </span>
@@ -217,7 +215,7 @@ export function ServersTab({
                         <Button 
                             variant="outline" 
                             size="sm" 
-                            className="h-7 text-xs gap-1"
+                            className="h-9 gap-1.5"
                             disabled={isBulkLoading}
                             onClick={() => handleBulkVisibility(false)}
                         >
@@ -226,7 +224,7 @@ export function ServersTab({
                         <Button 
                             variant="outline" 
                             size="sm" 
-                            className="h-7 text-xs gap-1"
+                            className="h-9 gap-1.5"
                             disabled={isBulkLoading}
                             onClick={() => handleBulkVisibility(true)}
                         >
@@ -238,11 +236,11 @@ export function ServersTab({
             )}
 
             {/* Servers Data Table */}
-            <div className="border rounded-xl bg-card overflow-x-auto shadow-xs border-border/60">
-                <table className="w-full min-w-[760px] text-left border-collapse text-xs">
+            <div className="border rounded-2xl bg-card overflow-x-auto shadow-card">
+                <table className="w-full min-w-[760px] text-left border-collapse text-sm">
                     <thead>
-                        <tr className="border-b bg-muted/40 text-muted-foreground font-semibold">
-                            <th className="p-4 w-10 text-center rounded-tl-xl">
+                        <tr className="border-b text-muted-foreground">
+                            <th className="p-4 w-10 text-center">
                                 <Checkbox
                                     checked={sortedServers.length > 0 && selectedIds.length === sortedServers.length}
                                     onCheckedChange={toggleSelectAll}
@@ -254,7 +252,7 @@ export function ServersTab({
                             <SortableTh field="ip" label={t("admin.serverIp")} sortField={sortField} sortDirection={sortDirection} onSort={handleSort} />
                             <SortableTh field="status" label={t("admin.serverStatus")} sortField={sortField} sortDirection={sortDirection} onSort={handleSort} />
                             <SortableTh field="players" label={t("admin.servers.tablePlayers")} sortField={sortField} sortDirection={sortDirection} onSort={handleSort} />
-                            <th className="p-4 text-right rounded-tr-xl">{t("admin.servers.actions")}</th>
+                            <th className="p-4 text-right">{t("admin.servers.actions")}</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y">
@@ -283,13 +281,13 @@ export function ServersTab({
                                                 <CustomServerIcon
                                                     serverId={server.id}
                                                     alt={t("alt.serverLogo", { name: server.name })}
-                                                    className="h-7 w-7 rounded shadow-xs flex-shrink-0 border"
+                                                    className="size-9 rounded-lg object-cover flex-shrink-0"
                                                 />
                                                 <div className="flex flex-col">
                                                     <span className="font-semibold text-foreground flex items-center gap-1.5">
                                                         {server.name}
                                                         {isHidden && (
-                                                            <Badge variant="destructive" className="h-3 text-2xs px-1 py-0 uppercase">
+                                                            <Badge variant="secondary" className="h-5 text-2xs">
                                                                 {t("admin.hiddenBadge")}
                                                             </Badge>
                                                         )}
@@ -314,11 +312,11 @@ export function ServersTab({
                                                 <span className="font-medium">{getUserDisplayName(creator)}</span>
                                             </div>
                                         </td>
-                                        <td className="p-4 font-mono font-medium text-muted-foreground">
+                                        <td className="p-4 text-muted-foreground">
                                             {getServerIp(server.ip, server.port, server.type).displayIp}
                                         </td>
                                         <td className="p-4">
-                                            <span className={`inline-flex items-center gap-1 text-2xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${
+                                            <span className={`inline-flex items-center gap-1 text-xs font-semibold whitespace-nowrap px-2.5 py-0.5 rounded-full ${
                                                 isOnline 
 ? "bg-success/10 text-success"
                     : "bg-destructive/10 text-destructive"
@@ -326,9 +324,9 @@ export function ServersTab({
                                                 {isOnline ? t("common.online") : t("common.offline")}
                                             </span>
                                         </td>
-                                        <td className="p-4 font-mono font-semibold">
+                                        <td className="p-4 font-display font-bold tabular-nums">
                                             {isOnline ? (
-                                                <span className="text-success">
+                                                <span>
                                                     {server.last_connected ?? 0}
                                                 </span>
                                             ) : (
@@ -338,7 +336,7 @@ export function ServersTab({
                                         <td className="p-4 text-right">
                                             <div className="flex items-center justify-end gap-0.5">
                                                 <Link to={`/server/${server.id}`} target="_blank" rel="noopener noreferrer">
-                                                    <Button variant="ghost" size="sm" className="h-8 px-2.5 text-xs cursor-pointer">
+                                                    <Button variant="ghost" size="sm" className="h-9 px-3 cursor-pointer">
                                                         {t("admin.servers.inspect")}
                                                     </Button>
                                                 </Link>
@@ -363,7 +361,7 @@ export function ServersTab({
                             })
                         ) : (
                             <tr>
-                                <td colSpan={7} className="p-8 text-center text-muted-foreground italic">
+                                <td colSpan={7} className="p-8 text-center text-muted-foreground">
                                     {t("admin.servers.noServers")}
                                 </td>
                             </tr>

@@ -1,0 +1,172 @@
+# Design de Minecraft-Stats
+
+Les règles visuelles du site. Les valeurs vivent dans le code, ce document dit comment s'en servir :
+
+- `frontend/app/index.css` : couleurs, arrondis, ombre, polices ;
+- `frontend/app/core/lib/theme-colors.ts` : les mêmes couleurs pour les canvas (graphes) et les couleurs des marques tierces ;
+- `frontend/app/ui/components/` : boutons, cartes, champs, menus, badges.
+
+Si une valeur change dans le code, mettre à jour les tableaux ci-dessous.
+
+## Direction
+
+Un outil de stats précis, sombre et chaleureux : fond presque noir, un seul orange vif, formes très arrondies, gros chiffres.
+
+- **Les données d'abord.** Un graphe reste une courbe précise et lisible. On habille l'interface, jamais les données.
+- **Une seule couleur de marque.** L'orange désigne l'action principale, l'élément actif et la donnée principale. S'il est partout, il ne désigne plus rien.
+- **Sa propre identité, pas celle de Minecraft.** Pas de pixels, de blocs ni de textures dans l'interface. La police Minecraft sert uniquement à afficher ce qui vient du jeu (MOTD, liste des joueurs).
+- **Épuré.** Pas de dégradé décoratif, pas de texte en capitales espacées, pas d'emoji.
+
+## Logo et mascotte
+
+### Le logo
+
+Un « m » dont la deuxième bosse est plus haute que la première, comme une courbe en hausse, et un point pour le direct. Composant `Logo`, qui suit les couleurs du thème.
+
+- Toujours dans son carré orange arrondi, avec le « m » presque noir. Ne pas le tourner, l'étirer ni changer ses couleurs.
+- `frontend/public/logo.svg` est le fichier de référence, à utiliser hors du site. Les images de `frontend/public/` (`logo.webp`, `icon-*.png`, `favicon.ico`, `apple-touch-icon.png`, `opengraph.webp`) et de `.github/assets/` reprennent le même dessin : les refaire si le logo change.
+- L'icône d'onglet reste en PNG (`icon-192.png`), à une adresse qui ne change pas : Google n'accepte ni le WebP ni le SVG.
+
+### Le Pic
+
+La mascotte est un bout de courbe avec deux yeux. Composant `Pic`.
+
+- Sa hauteur vient des données : les joueurs actuels par rapport au maximum de la période affichée. Près du maximum, il sourit. Serveur hors ligne, il est plat, gris et endormi.
+- Il illustre, il n'informe pas : le chiffre est toujours écrit à côté.
+- Une seule fois par écran, jamais sur les cartes de la liste. Ses places : le hero de l'accueil, au-dessus du graphe d'un serveur, les pages d'erreur et les listes vides.
+- Dans le hero (`HeroLine`), la ligne orange du bas se soulève et devient le Pic, sous le nombre total de joueurs. C'est la seule place où sa hauteur est fixe, où ses yeux suivent la souris et où il cligne. Sur mobile, il reste plus étroit que l'écran pour que la ligne se voie des deux côtés.
+
+## Couleurs
+
+Toujours passer par les classes de thème (`bg-card`, `text-muted-foreground`…), jamais par un code couleur dans un composant.
+
+| Rôle | Variable | Clair | Sombre |
+| --- | --- | --- | --- |
+| Fond de page | `--background` | `#f6f6f8` | `#141416` |
+| Texte | `--foreground` | `#141416` | `#f6f3ee` |
+| Carte, menu, bulle | `--card`, `--popover` | `#ffffff` | `#1e1e21` |
+| Surface discrète, survol | `--muted`, `--secondary`, `--accent` | `#ededf0` | `#2a2a2e` |
+| Texte secondaire | `--muted-foreground` | `#5c5c66` | `#aeaaa3` |
+| Bordure | `--border` | `#e2e2e7` | `#323237` |
+| Bordure de champ | `--input` | `#d6d6dd` | `#3a3a40` |
+| Orange, aplat | `--primary` | `#f55a12` | `#ff7a3d` |
+| Orange, texte | `--primary-text` | `#bf3f08` | `#ff7a3d` |
+| Focus | `--ring` | `#bf3f08` | `#ff7a3d` |
+| Succès, aplat | `--success` | `#12a366` | `#6fdc9b` |
+| Succès, texte | `--success-text` | `#047857` | `#6fdc9b` |
+| Attention | `--warning` | `#955800` | `#fbbf24` |
+| Information | `--info` | `#2563eb` | `#6ea8ff` |
+| Erreur, baisse | `--destructive` | `#be123c` | `#ff9b8f` |
+
+### L'orange a deux tons
+
+En thème clair, l'orange vif n'est pas assez contrasté pour du texte sur fond blanc (3,3:1). `text-primary` et `text-success` utilisent donc automatiquement un ton plus foncé, alors que `bg-primary` et `bg-success` restent vifs. Il n'y a rien à faire de plus que d'utiliser la bonne classe.
+
+Sur un aplat orange, le texte est presque noir (`text-primary-foreground`), jamais blanc.
+
+### Thème clair
+
+Le thème clair n'est pas une inversion du sombre. Ses gris sont neutres : pas de beige ni de crème. Les cartes blanches se détachent du fond grâce à la bordure et à une ombre douce (`shadow-card`), qui n'existe pas en sombre.
+
+### Marques tierces
+
+Lunar Client et LabyClient gardent leurs propres couleurs (`BRAND_COLORS` dans `theme-colors.ts`), y compris dans leurs blocs d'infos. Même chose pour les icônes des réseaux sociaux et de Java. Ne pas les passer à l'orange.
+
+## Texte
+
+**Plus Jakarta Sans** partout, hébergée sur le site. `font-display` pour les titres et les grands chiffres, `font-sans` pour le reste.
+
+| Usage | Classes |
+| --- | --- |
+| Titre du hero | `text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight` |
+| Titre de page | `text-3xl sm:text-4xl font-extrabold tracking-tight` |
+| Titre de section | `text-xl font-bold tracking-tight` |
+| Grand chiffre | `font-display text-2xl` ou `text-3xl`, `font-extrabold tabular-nums` |
+| Texte courant, boutons | `text-sm` |
+| Détail | `text-xs` (13 px) |
+| Badge, compteur | `text-2xs` (12 px), le minimum |
+
+- `tabular-nums` sur tout chiffre qui change ou qui s'aligne avec d'autres.
+- `font-mono` est réservée aux valeurs techniques brutes : identifiants, version envoyée par un serveur.
+- Libellés en minuscules avec une majuscule initiale : « Suivi depuis », pas « SUIVI DEPUIS ».
+
+## Formes
+
+| Élément | Arrondi |
+| --- | --- |
+| Boutons, onglets, filtres, badges, étiquettes | `rounded-full` |
+| Cartes, fenêtres, notifications | `rounded-2xl` (20 px) |
+| Champs, menus déroulants, bulles | `rounded-xl` (16 px) |
+| Petites images, infobulles | `rounded-lg` (12 px) |
+
+- Carte : `rounded-2xl border bg-card shadow-card`, avec `p-5` en général.
+- Les ombres plus fortes sont réservées à ce qui flotte au-dessus de la page.
+- Largeurs de page : passer par `PageContainer` (`content` par défaut, `wide` pour l'accueil, `full` pour le détail et la comparaison, `prose` pour les textes légaux).
+
+## Composants
+
+### Boutons et onglets
+
+- Un seul bouton orange plein par zone, pour l'action principale. Les autres sont en `outline`, `secondary` ou `ghost`.
+- Un filtre ou un onglet actif est un aplat orange. Dans le menu du haut, la page active est plus discrète : texte très gras, presque noir sur orange pâle en clair, orange sur gris en sombre.
+- Dans un menu où les choix se ressemblent, une icône par choix, qui dit ce qu'il fait (le tri des serveurs, par exemple).
+
+### Carte de serveur
+
+- Toute la carte est un vrai lien (`<a>`), pour que le clic molette et le clic droit marchent partout. Pas de navigation en JavaScript.
+- Ce qui réagit à la souris (copie de l'IP, bouton « +3 », graphe) passe au-dessus du lien. Le graphe et les drapeaux portent leur propre copie du lien.
+- Le nom du serveur est le seul lien vu par le clavier et les lecteurs d'écran.
+
+### Catégories et langues
+
+- Catégories : teinte orange légère en clair, simple contour en sombre.
+- La liste ne doit jamais agrandir son bloc. Le surplus passe dans un bouton « +3 » qui ouvre une bulle avec la liste complète. Tout est dans `TaxonomyBadges`.
+- Un drapeau affiché seul donne le nom de la langue au survol.
+
+### Bloc d'infos d'un serveur
+
+Une seule ligne sur grand écran. Si un champ prend trop de place, on réduit ce qu'il montre et on met le reste dans une bulle.
+
+### Fenêtre, bulle ou infobulle
+
+- **Bulle** (`Popover`) : un complément court, ouvert au clic.
+- **Fenêtre** (`Dialog`) : un formulaire ou une confirmation.
+- **Infobulle** : une valeur au survol, jamais une information qu'on ne trouve pas ailleurs sur mobile.
+- Les notifications ont un fond plein, pour rester lisibles par-dessus la page.
+
+## Graphes
+
+| Série | Variable | Clair | Sombre |
+| --- | --- | --- | --- |
+| 1, principale | `--chart-1` | `#f55a12` | `#ff7a3d` |
+| 2 | `--chart-2` | `#2563eb` | `#5b9dff` |
+| 3 | `--chart-3` | `#0f9d6b` | `#2fb574` |
+| 4 | `--chart-4` | `#9333ea` | `#b86bf5` |
+| 5 | `--chart-5` | `#b7860b` | `#c99a1a` |
+| Grille | `--chart-grid` | `#ededf0` | `#2a2a2e` |
+| Texte des axes | `--chart-axis-text` | `#5c5c66` | `#aeaaa3` |
+
+- Toujours des courbes pour l'évolution des joueurs. Trait de 2 px (2,5 px sur le mini graphe) et remplissage léger, entre 10 et 15 %.
+- Un trou dans les données reste un trou : on ne relie pas les points.
+- Au survol, la valeur exacte et sa date, y compris sur le mini graphe des cartes.
+- Le repère de survol est une petite capsule de la couleur de la courbe, prolongée par un trait fin jusqu'à l'axe (`cursorMarkerPoints` et `cursorMarkerPlugin`). Tous les graphes utilisent le même.
+- Une période comparée est en bleu (`--info`), à côté de la courbe orange.
+- Classements : barre arrondie orange, prolongée par un trait fin (`bg-chart-1/35`) jusqu'au bout de la ligne pour situer la valeur. Le premier a une barre plus épaisse et un chiffre plus grand.
+- Heures d'affluence : le pic en orange plein, les autres heures en orange pâle.
+- Une hausse ou une baisse se lit par la couleur, l'icône et le signe, jamais par la couleur seule.
+- Un canvas ne lit pas les classes Tailwind : utiliser `resolveToken("--chart-1")`.
+
+## Accessibilité
+
+- Contraste d'au moins 4,5:1 pour le texte, dans les deux thèmes.
+- Viser 44 px pour les zones cliquables principales. Un petit bouton garde une zone de clic plus grande que son dessin.
+- Le focus clavier est toujours visible, avec `ring`.
+- Un bouton sans texte a un `aria-label`. Une icône décorative a `aria-hidden`.
+- Les animations décoratives respectent `prefers-reduced-motion`.
+
+## Avant de valider un changement
+
+1. Le regarder en clair et en sombre.
+2. Le regarder à 390 px de large, sans défilement horizontal.
+3. Essayer avec beaucoup de données (Hypixel : 9 catégories, 17 langues) et avec très peu.
+4. Passer les textes par les fichiers de traduction, et prévoir qu'ils soient plus longs dans une autre langue.
