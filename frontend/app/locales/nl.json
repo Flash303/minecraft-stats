@@ -539,6 +539,9 @@
     "statusOffline": "🔴 Offline."
   },
   "footer": {
+    "explore": "Ontdekken",
+    "developers": "Ontwikkelaars",
+    "legalGroup": "Juridisch",
     "description": "Modern analyseplatform voor Minecraft-servers. Volg, vergelijk en observeer de activiteit van je favoriete servers in realtime.",
     "home": "Home",
     "github": "GitHub",

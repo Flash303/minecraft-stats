@@ -539,6 +539,9 @@
     "statusOffline": "🔴 オフライン。"
   },
   "footer": {
+    "explore": "見る",
+    "developers": "開発者向け",
+    "legalGroup": "規約",
     "description": "Minecraftサーバー向けの最新のアナリティクスプラットフォーム。お気に入りのサーバーのアクティビティをリアルタイムで追跡、比較、観察します。",
     "home": "ホーム",
     "github": "GitHub",
