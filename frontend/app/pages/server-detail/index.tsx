@@ -15,10 +15,10 @@ import { ComparePeriodPicker } from "@/pages/server-detail/components/ComparePer
 import { StatsSection } from "@/pages/server-detail/components/StatsSection"
 import { GrowthSection } from "@/pages/server-detail/components/GrowthSection"
 import { PeakHoursSection } from "@/pages/server-detail/components/PeakHoursSection"
-import { PicStatus } from "@/pages/server-detail/components/PicStatus"
+import { TaupiStatus } from "@/pages/server-detail/components/TaupiStatus"
 import { AlertsSection } from "@/pages/server-detail/components/AlertsSection"
 import { Button } from "@/ui/components/button"
-import { Pic } from "@/ui/components/Pic"
+import { Taupi } from "@/ui/components/Taupi"
 import { ChartLoadingOverlay, ChartLoadingSpinner } from "@/ui/components/ChartLoadingOverlay"
 
 import { useLanguage } from "@/core/contexts/LanguageContext"
@@ -187,7 +187,7 @@ export default function ServerDetail() {
     if (!server) {
         return (
             <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
-                <Pic mood="lost" className="w-32" />
+                <Taupi mood="lost" className="w-32" />
                 <p className="text-destructive font-semibold">
                     {t("serverDetail.notFound")}
                 </p>
@@ -299,7 +299,7 @@ export default function ServerDetail() {
                     }
                     header={
                         <div className="flex items-center gap-3">
-                            <PicStatus
+                            <TaupiStatus
                                 server={server}
                                 periodMax={periodMax}
                                 records={records}

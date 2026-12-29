@@ -8,7 +8,7 @@ const STRETCH = 0.05
 /** Time constant of the follow-through: higher is softer. */
 const SMOOTHING_MS = 90
 
-interface PicParts {
+interface TaupiParts {
     /** Fixed box the pointer is measured from. */
     stage: RefObject<HTMLElement | SVGSVGElement | null>
     body: RefObject<HTMLElement | SVGGElement | null>
@@ -24,7 +24,7 @@ interface PicParts {
 interface Pose {
     eyesX: number
     eyesY: number
-    /** Pointer position around Le Pic, from -1 to 1 on each axis. */
+    /** Pointer position around Taupi, from -1 to 1 on each axis. */
     x: number
     y: number
 }
@@ -50,11 +50,11 @@ function poseTowards(box: DOMRect, pointer: { x: number; y: number }, reach: num
 }
 
 /**
- * Le Pic follows the mouse: it looks at it, leans and stretches towards it,
+ * Taupi follows the mouse: it looks at it, leans and stretches towards it,
  * and the light turns with it. Mouse only, and no frame is spent once it has
  * settled. With reduced motion, only the eyes move.
  */
-export function usePicFollow({ stage, body, eyes, glow, light, gaze, lean }: PicParts) {
+export function useTaupiFollow({ stage, body, eyes, glow, light, gaze, lean }: TaupiParts) {
     useEffect(() => {
         if (gaze === 0 || !window.matchMedia("(hover: hover)").matches) return
         const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -97,7 +97,7 @@ export function usePicFollow({ stage, body, eyes, glow, light, gaze, lean }: Pic
             frame = requestAnimationFrame(step)
         }
         const handleMove = (event: PointerEvent) => {
-            // Some phones claim to have a mouse: a finger must not leave Le Pic leaning.
+            // Some phones claim to have a mouse: a finger must not leave Taupi leaning.
             if (event.pointerType === "touch") return
             pointer = { x: event.clientX, y: event.clientY }
             wake()

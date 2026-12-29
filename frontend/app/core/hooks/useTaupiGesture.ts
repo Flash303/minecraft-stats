@@ -3,8 +3,8 @@ import { useEffect, type RefObject } from "react"
 const FIRST_GESTURE_MS = 1400
 const GESTURE_INTERVAL_MS = 6500
 
-export interface PicGesture {
-    /** Transforms from the ground: scale, skew or a slide along it, never up, to keep Le Pic on its line. */
+export interface TaupiGesture {
+    /** Transforms from the ground: scale, skew or a slide along it, never up, to keep Taupi on its line. */
     transforms: string[]
     duration: number
 }
@@ -13,7 +13,7 @@ export interface PicGesture {
  * Plays the short gesture of a mood now and then, and right away when
  * `isActive` turns true. Nothing runs in between, to spare phones.
  */
-export function usePicGesture(ref: RefObject<SVGGElement | null>, gesture: PicGesture, isActive: boolean) {
+export function useTaupiGesture(ref: RefObject<SVGGElement | null>, gesture: TaupiGesture, isActive: boolean) {
     useEffect(() => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 

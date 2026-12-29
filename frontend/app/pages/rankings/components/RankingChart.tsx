@@ -5,7 +5,7 @@ import { SECOND_MS } from "@/core/lib/time"
 import { cn, formatDate } from "@/core/lib/utils"
 import type { ServerStatsById } from "@/pages/home/hooks/usePageServerStats"
 import { ServerMotd } from "@/pages/server-detail/components/ServerMotd"
-import { Pic } from "@/ui/components/Pic"
+import { Taupi } from "@/ui/components/Taupi"
 import { ServerIcon } from "@/ui/components/ServerIcon"
 import { PlayersSparkline } from "./PlayersSparkline"
 import { ServerIdentity } from "./ServerIdentity"
@@ -67,8 +67,8 @@ export function RankingChart({ servers, ranking, statsById, leaderMotd }: Rankin
                                         isLeader ? "mt-10" : "mt-2"
                                     )}
                                 >
-                                    {/* The bar of the leader rises into Le Pic. */}
-                                    {isLeader && <Pic mood="first" className="absolute end-4 bottom-1/2 mb-1 w-11" />}
+                                    {/* The bar of the leader rises into Taupi. */}
+                                    {isLeader && <Taupi mood="first" className="absolute end-4 bottom-1/2 mb-1 w-11" />}
                                     <div
                                         style={{ width: `${percent}%` }}
                                         className={cn("min-w-2 shrink-0 rounded-full bg-chart-1", isLeader ? "h-4" : "h-2.5")}

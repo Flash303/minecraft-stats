@@ -27,17 +27,26 @@ Un « m » dont la deuxième bosse est plus haute que la première, comme une co
 - `frontend/public/logo.svg` est le fichier de référence, à utiliser hors du site. Les images de `frontend/public/` (`logo.webp`, `icon-*.png`, `favicon.ico`, `apple-touch-icon.png`, `opengraph.webp`) et de `.github/assets/` reprennent le même dessin : les refaire si le logo change.
 - L'icône d'onglet reste en PNG (`icon-192.png`), à une adresse qui ne change pas : Google n'accepte ni le WebP ni le SVG.
 
-### Le Pic
+### Taupi, la mascotte
 
-La mascotte est un bout de courbe avec deux yeux. Composant `Pic`.
+Un bout de courbe avec deux yeux, qui sort de la ligne comme une petite taupe sort de terre. Composant `Taupi`.
+
+**Le nom ne change pas : c'est « Taupi », dans toutes les langues.**
+
+- C'est un prénom. Une majuscule, jamais d'article, jamais traduit ni écrit dans un autre alphabet : « Taupi est inquiet ». En français, on en parle au masculin.
+- Ne pas l'appeler « le Pic », son ancien nom : « Le Pic est inquiet » se lisait comme une information sur la courbe.
+- Le mot « pic » est réservé aux données (« Pic habituel », « pics d'affluence »).
+- Le même nom sert dans le code : `Taupi`, `HeroTaupi`, `TaupiStatus`, classes `taupi-*`, textes `serverDetail.taupi`.
+
+Ses règles :
 
 - Sur la page d'un serveur, sa hauteur suit les joueurs actuels par rapport au maximum de la période, et son humeur vient des données (`getServerMood`), de la plus rare à la plus courante : endormi (hors ligne), nouveau (moins d'une semaine), record (24 h), surpris (afflux en une heure), somnolent (peu de monde), content, inquiet ou tranquille (évolution sur 30 jours).
 - Ailleurs : `searching` (aucun résultat), `lost` (page introuvable), `alert` (alertes actives), `duel` (comparaison vide), `first` (premier d'un classement).
 - Une nouvelle humeur se dessine avec la courbe, les yeux et des éléments de graphe. Pas de bouche.
-- Il illustre, il n'informe pas : le chiffre est toujours écrit à côté. Sur la page d'un serveur, une bulle (`PicStatus`) s'ouvre au survol ou au toucher : l'humeur en titre, sa raison en une ligne, rien d'autre.
+- Il illustre, il n'informe pas : le chiffre est toujours écrit à côté. Sur la page d'un serveur, une bulle (`TaupiStatus`) s'ouvre au survol ou au toucher : l'humeur en titre, sa raison en une ligne, rien d'autre.
 - Une seule fois par écran, jamais sur les cartes de la liste.
 - Son pied reste posé sur sa ligne : il s'étire, se tasse ou se penche, il ne décolle jamais. Dans le hero, son pied est au milieu de la ligne et tous ses mouvements partent de là : au bord, un trait de fond apparaîtrait ; plus bas, il dépasserait.
-- Dans le hero (`HeroLine`, `HeroPic`), il jaillit de la ligne orange du bas, sous le nombre total de joueurs, puis ouvre les yeux. Il ne passe jamais devant ni derrière le texte. C'est la seule place où sa hauteur est fixe, où il a un reflet et une lueur, où il se penche nettement vers la souris et rebondit quand on clique. Sur mobile, il reste plus étroit que l'écran pour que la ligne se voie des deux côtés.
+- Dans le hero (`HeroLine`, `HeroTaupi`), il jaillit de la ligne orange du bas, sous le nombre total de joueurs, puis ouvre les yeux. Il ne passe jamais devant ni derrière le texte. C'est la seule place où sa hauteur est fixe, où il a un reflet et une lueur, où il se penche nettement vers la souris et rebondit quand on clique. Sur mobile, il reste plus étroit que l'écran pour que la ligne se voie des deux côtés.
 
 ## Couleurs
 
@@ -161,11 +170,11 @@ Une seule ligne sur grand écran. Si un champ prend trop de place, on réduit ce
 
 ## Animations
 
-Une animation accompagne une arrivée ou un changement de donnée. Rien ne tourne en continu pour décorer : le Pic cligne des yeux et fait un court geste toutes les quelques secondes, et rien ne se calcule entre deux.
+Une animation accompagne une arrivée ou un changement de donnée. Rien ne tourne en continu pour décorer : Taupi cligne des yeux et fait un court geste toutes les quelques secondes, et rien ne se calcule entre deux.
 
 - **Chiffres** (`RollingNumber`) : ils roulent jusqu'à leur valeur à l'arrivée sur l'accueil, puis seulement les chiffres qui changent. La vraie valeur est toujours dans le HTML du serveur.
 - **Cartes** (`rise-in`) : elles montent l'une après l'autre. **Courbes** (`curve-draw`) : elles se tracent une fois, de gauche à droite.
-- Tout en CSS, sur `transform` et `opacity` autant que possible, pour démarrer avant le JavaScript et rester léger sur téléphone. Le suivi de la souris n'existe que sur ordinateur et s'arrête quand le Pic est immobile.
+- Tout en CSS, sur `transform` et `opacity` autant que possible, pour démarrer avant le JavaScript et rester léger sur téléphone. Le suivi de la souris n'existe que sur ordinateur et s'arrête quand Taupi est immobile.
 - Avec `prefers-reduced-motion`, les grands mouvements disparaissent (jaillissement, rebond, gestes, inclinaison, tracé). Restent les chiffres, les yeux et les fondus.
 
 ## Accessibilité

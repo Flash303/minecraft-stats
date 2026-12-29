@@ -197,16 +197,16 @@
       "comparedTo": "verrattuna edellisiin {{days}} päivään",
       "notEnoughData": "Ei tarpeeksi tietoja"
     },
-    "pic": {
-      "label": "Mitä Le Pic kertoo?",
-      "happy": { "title": "Le Pic on iloinen", "reason": "Pelaajat {{growth}} 30 päivässä" },
-      "worried": { "title": "Le Pic on huolissaan", "reason": "Pelaajat {{growth}} 30 päivässä" },
-      "calm": { "title": "Le Pic on rauhallinen", "reason": "Pelaajamäärä on pysynyt vakaana 30 päivää" },
-      "record": { "title": "Le Pic juhlii", "reason": "Uusi ennätys viimeisten 24 tunnin aikana, {{peak}} pelaajaa" },
-      "surprised": { "title": "Le Pic on yllättynyt", "reason": "Pelaajia on tulvinut tunnin ajan" },
-      "sleepy": { "title": "Le Pic torkkuu", "reason": "Vähän pelaajia juuri nyt" },
-      "new": { "title": "Le Pic tutustuu", "reason": "Palvelinta on seurattu alle viikon" },
-      "asleep": { "title": "Le Pic nukkuu", "reason": "Palvelin on offline-tilassa" }
+    "taupi": {
+      "label": "Mitä Taupi kertoo?",
+      "happy": { "title": "Taupi on iloinen", "reason": "Pelaajat {{growth}} 30 päivässä" },
+      "worried": { "title": "Taupi on huolissaan", "reason": "Pelaajat {{growth}} 30 päivässä" },
+      "calm": { "title": "Taupi on rauhallinen", "reason": "Pelaajamäärä on pysynyt vakaana 30 päivää" },
+      "record": { "title": "Taupi juhlii", "reason": "Uusi ennätys viimeisten 24 tunnin aikana, {{peak}} pelaajaa" },
+      "surprised": { "title": "Taupi on yllättynyt", "reason": "Pelaajia on tulvinut tunnin ajan" },
+      "sleepy": { "title": "Taupi torkkuu", "reason": "Vähän pelaajia juuri nyt" },
+      "new": { "title": "Taupi tutustuu", "reason": "Palvelinta on seurattu alle viikon" },
+      "asleep": { "title": "Taupi nukkuu", "reason": "Palvelin on offline-tilassa" }
     },
     "peakHours": {
       "title": "Ruuhka-ajat",

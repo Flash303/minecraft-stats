@@ -197,16 +197,16 @@
       "comparedTo": "vergeleken met de {{days}} dagen ervoor",
       "notEnoughData": "Onvoldoende gegevens"
     },
-    "pic": {
-      "label": "Wat zegt Le Pic?",
-      "happy": { "title": "Le Pic is blij", "reason": "{{growth}} spelers in 30 dagen" },
-      "worried": { "title": "Le Pic maakt zich zorgen", "reason": "{{growth}} spelers in 30 dagen" },
-      "calm": { "title": "Le Pic is rustig", "reason": "Het aantal spelers is al 30 dagen stabiel" },
-      "record": { "title": "Le Pic viert feest", "reason": "Nieuw record in de afgelopen 24 uur, met {{peak}} spelers" },
-      "surprised": { "title": "Le Pic is verrast", "reason": "Sinds een uur stromen de spelers binnen" },
-      "sleepy": { "title": "Le Pic dommelt in", "reason": "Weinig spelers op dit moment" },
-      "new": { "title": "Le Pic maakt kennis", "reason": "Deze server wordt minder dan een week gevolgd" },
-      "asleep": { "title": "Le Pic slaapt", "reason": "De server is offline" }
+    "taupi": {
+      "label": "Wat zegt Taupi?",
+      "happy": { "title": "Taupi is blij", "reason": "{{growth}} spelers in 30 dagen" },
+      "worried": { "title": "Taupi maakt zich zorgen", "reason": "{{growth}} spelers in 30 dagen" },
+      "calm": { "title": "Taupi is rustig", "reason": "Het aantal spelers is al 30 dagen stabiel" },
+      "record": { "title": "Taupi viert feest", "reason": "Nieuw record in de afgelopen 24 uur, met {{peak}} spelers" },
+      "surprised": { "title": "Taupi is verrast", "reason": "Sinds een uur stromen de spelers binnen" },
+      "sleepy": { "title": "Taupi dommelt in", "reason": "Weinig spelers op dit moment" },
+      "new": { "title": "Taupi maakt kennis", "reason": "Deze server wordt minder dan een week gevolgd" },
+      "asleep": { "title": "Taupi slaapt", "reason": "De server is offline" }
     },
     "peakHours": {
       "title": "Piekuren",

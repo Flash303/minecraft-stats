@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test"
-import { getServerMood } from "./pic-mood"
+import { getServerMood } from "./taupi-mood"
 import { DAY_MS, HOUR_MS, SECOND_MS } from "./time"
 
 const NOW = 1_800_000_000_000

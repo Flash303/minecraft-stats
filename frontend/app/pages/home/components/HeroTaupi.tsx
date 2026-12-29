@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react"
 import { useBlink } from "@/core/hooks/useBlink"
-import { usePicFollow } from "@/core/hooks/usePicFollow"
+import { useTaupiFollow } from "@/core/hooks/useTaupiFollow"
 
 const SMILE_MS = 1400
 
 /**
- * Le Pic of the home page: it springs out of the line that closes the hero,
+ * Taupi of the home page: it springs out of the line that closes the hero,
  * sends a wave through it, then follows the mouse. A click makes it bounce.
  */
-export function HeroPic() {
+export function HeroTaupi() {
     const stage = useRef<HTMLDivElement>(null)
     const spring = useRef<HTMLDivElement>(null)
     const body = useRef<HTMLDivElement>(null)
@@ -17,7 +17,7 @@ export function HeroPic() {
     const light = useRef<SVGRadialGradientElement>(null)
     const [isSmiling, setIsSmiling] = useState(false)
 
-    usePicFollow({ stage, body, eyes, glow, light, gaze: 7, lean: 9 })
+    useTaupiFollow({ stage, body, eyes, glow, light, gaze: 7, lean: 9 })
     useBlink(eyes)
 
     useEffect(() => {
@@ -46,27 +46,27 @@ export function HeroPic() {
         // whatever the stretch, it neither leaves the line nor sticks out below it.
         <div ref={stage} aria-hidden="true" className="relative top-0.5 mt-5 w-[72%] max-w-[480px] sm:mt-6 sm:w-full">
             <div ref={glow} className="absolute inset-x-[-12%] top-[-8%] bottom-0">
-                <div className="pic-glow size-full" />
+                <div className="taupi-glow size-full" />
             </div>
-            <div className="pic-wave" />
-            <div className="pic-spring relative">
+            <div className="taupi-wave" />
+            <div className="taupi-spring relative">
                 <div ref={spring} className="origin-bottom">
                     <div ref={body} className="origin-bottom">
                         <svg viewBox="0 0 400 170" className="block w-full overflow-visible">
                             <defs>
-                                <radialGradient ref={light} id="pic-light" gradientUnits="userSpaceOnUse" cx="180" cy="30" r="120">
+                                <radialGradient ref={light} id="taupi-light" gradientUnits="userSpaceOnUse" cx="180" cy="30" r="120">
                                     <stop offset="0" stopColor="#fff" stopOpacity="0.38" />
                                     <stop offset="1" stopColor="#fff" stopOpacity="0" />
                                 </radialGradient>
                             </defs>
                             <g onClick={bounce} className="cursor-pointer">
                                 <path d={BODY} className="fill-chart-1" />
-                                <path d={BODY} fill="url(#pic-light)" />
-                                <g className="pic-wake">
+                                <path d={BODY} fill="url(#taupi-light)" />
+                                <g className="taupi-wake">
                                     <g ref={eyes} className="fill-primary-foreground">
                                         {isSmiling ? (
                                             <path
-                                                className="pic-eye stroke-primary-foreground"
+                                                className="taupi-eye stroke-primary-foreground"
                                                 d="M168 66q11-15 22 0M210 66q11-15 22 0"
                                                 fill="none"
                                                 strokeWidth="8"
@@ -74,8 +74,8 @@ export function HeroPic() {
                                             />
                                         ) : (
                                             <>
-                                                <rect className="pic-eye" x="172" y="48" width="14" height="27" rx="7" />
-                                                <rect className="pic-eye" x="214" y="48" width="14" height="27" rx="7" />
+                                                <rect className="taupi-eye" x="172" y="48" width="14" height="27" rx="7" />
+                                                <rect className="taupi-eye" x="214" y="48" width="14" height="27" rx="7" />
                                             </>
                                         )}
                                     </g>

@@ -197,16 +197,16 @@
       "comparedTo": "이전 {{days}}일 대비",
       "notEnoughData": "데이터 부족"
     },
-    "pic": {
-      "label": "Le Pic의 상태",
-      "happy": { "title": "Le Pic이 기뻐합니다", "reason": "30일 동안 플레이어 {{growth}}" },
-      "worried": { "title": "Le Pic이 걱정합니다", "reason": "30일 동안 플레이어 {{growth}}" },
-      "calm": { "title": "Le Pic이 평온합니다", "reason": "30일 동안 플레이어 수가 안정적입니다" },
-      "record": { "title": "Le Pic이 축하합니다", "reason": "최근 24시간 동안 {{peak}}명으로 신기록을 세웠습니다" },
-      "surprised": { "title": "Le Pic이 놀랐습니다", "reason": "한 시간 전부터 플레이어가 몰려들고 있습니다" },
-      "sleepy": { "title": "Le Pic이 졸고 있습니다", "reason": "현재 플레이어가 적음" },
-      "new": { "title": "Le Pic이 알아가는 중입니다", "reason": "이 서버를 추적한 지 일주일이 안 됐습니다" },
-      "asleep": { "title": "Le Pic이 자고 있습니다", "reason": "서버가 오프라인입니다" }
+    "taupi": {
+      "label": "Taupi의 상태",
+      "happy": { "title": "Taupi가 기뻐합니다", "reason": "30일 동안 플레이어 {{growth}}" },
+      "worried": { "title": "Taupi가 걱정합니다", "reason": "30일 동안 플레이어 {{growth}}" },
+      "calm": { "title": "Taupi가 평온합니다", "reason": "30일 동안 플레이어 수가 안정적입니다" },
+      "record": { "title": "Taupi가 축하합니다", "reason": "최근 24시간 동안 {{peak}}명으로 신기록을 세웠습니다" },
+      "surprised": { "title": "Taupi가 놀랐습니다", "reason": "한 시간 전부터 플레이어가 몰려들고 있습니다" },
+      "sleepy": { "title": "Taupi가 졸고 있습니다", "reason": "현재 플레이어가 적음" },
+      "new": { "title": "Taupi가 알아가는 중입니다", "reason": "이 서버를 추적한 지 일주일이 안 됐습니다" },
+      "asleep": { "title": "Taupi가 자고 있습니다", "reason": "서버가 오프라인입니다" }
     },
     "peakHours": {
       "title": "피크 시간대",

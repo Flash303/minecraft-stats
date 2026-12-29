@@ -197,16 +197,16 @@
       "comparedTo": "par rapport aux {{days}} jours précédents",
       "notEnoughData": "Pas assez de données"
     },
-    "pic": {
-      "label": "Que dit le Pic ?",
-      "happy": { "title": "Le Pic est content", "reason": "{{growth}} de joueurs sur 30 jours" },
-      "worried": { "title": "Le Pic est inquiet", "reason": "{{growth}} de joueurs sur 30 jours" },
-      "calm": { "title": "Le Pic est tranquille", "reason": "Nombre de joueurs stable sur 30 jours" },
-      "record": { "title": "Le Pic fait la fête", "reason": "Nouveau record ces dernières 24 h : {{peak}} joueurs" },
-      "surprised": { "title": "Le Pic est surpris", "reason": "Beaucoup de joueurs arrivés en une heure" },
-      "sleepy": { "title": "Le Pic somnole", "reason": "Peu de joueurs en ce moment" },
-      "new": { "title": "Le Pic découvre", "reason": "Serveur suivi depuis moins d'une semaine" },
-      "asleep": { "title": "Le Pic dort", "reason": "Serveur hors ligne" }
+    "taupi": {
+      "label": "Que dit Taupi ?",
+      "happy": { "title": "Taupi est content", "reason": "{{growth}} de joueurs sur 30 jours" },
+      "worried": { "title": "Taupi est inquiet", "reason": "{{growth}} de joueurs sur 30 jours" },
+      "calm": { "title": "Taupi est tranquille", "reason": "Nombre de joueurs stable sur 30 jours" },
+      "record": { "title": "Taupi fait la fête", "reason": "Nouveau record ces dernières 24 h : {{peak}} joueurs" },
+      "surprised": { "title": "Taupi est surpris", "reason": "Beaucoup de joueurs arrivés en une heure" },
+      "sleepy": { "title": "Taupi somnole", "reason": "Peu de joueurs en ce moment" },
+      "new": { "title": "Taupi découvre", "reason": "Serveur suivi depuis moins d'une semaine" },
+      "asleep": { "title": "Taupi dort", "reason": "Serveur hors ligne" }
     },
     "peakHours": {
       "title": "Heures d'affluence",

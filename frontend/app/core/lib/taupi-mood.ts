@@ -1,6 +1,6 @@
 import { DAY_MS, HOUR_MS, MINUTE_MS, SECOND_MS, WEEK_MS } from "@/core/lib/time"
 
-/** What Le Pic can express about a server, always for a reason found in its data. */
+/** What Taupi can express about a server, always for a reason found in its data. */
 export type ServerMood = "asleep" | "new" | "record" | "surprised" | "sleepy" | "happy" | "worried" | "calm"
 
 /** Below this share of the busiest moment, the place looks empty. */

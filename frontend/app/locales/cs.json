@@ -197,16 +197,16 @@
       "comparedTo": "oproti předchozím {{days}} dnům",
       "notEnoughData": "Nedostatek dat"
     },
-    "pic": {
-      "label": "Co říká Le Pic?",
-      "happy": { "title": "Le Pic má radost", "reason": "{{growth}} hráčů za 30 dní" },
-      "worried": { "title": "Le Pic má obavy", "reason": "{{growth}} hráčů za 30 dní" },
-      "calm": { "title": "Le Pic je v klidu", "reason": "Počet hráčů je za 30 dní stabilní" },
-      "record": { "title": "Le Pic slaví", "reason": "Nový rekord za posledních 24 hodin, {{peak}} hráčů" },
-      "surprised": { "title": "Le Pic je překvapený", "reason": "Hráči se poslední hodinu jen hrnou" },
-      "sleepy": { "title": "Le Pic podřimuje", "reason": "Právě teď málo hráčů" },
-      "new": { "title": "Le Pic se seznamuje", "reason": "Tento server sledujeme méně než týden" },
-      "asleep": { "title": "Le Pic spí", "reason": "Server je offline" }
+    "taupi": {
+      "label": "Co říká Taupi?",
+      "happy": { "title": "Taupi má radost", "reason": "{{growth}} hráčů za 30 dní" },
+      "worried": { "title": "Taupi má obavy", "reason": "{{growth}} hráčů za 30 dní" },
+      "calm": { "title": "Taupi je v klidu", "reason": "Počet hráčů je za 30 dní stabilní" },
+      "record": { "title": "Taupi slaví", "reason": "Nový rekord za posledních 24 hodin, {{peak}} hráčů" },
+      "surprised": { "title": "Taupi je překvapený", "reason": "Hráči se poslední hodinu jen hrnou" },
+      "sleepy": { "title": "Taupi podřimuje", "reason": "Právě teď málo hráčů" },
+      "new": { "title": "Taupi se seznamuje", "reason": "Tento server sledujeme méně než týden" },
+      "asleep": { "title": "Taupi spí", "reason": "Server je offline" }
     },
     "peakHours": {
       "title": "Hodiny ve špičce",

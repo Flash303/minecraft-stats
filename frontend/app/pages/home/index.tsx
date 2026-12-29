@@ -6,7 +6,7 @@ import {
 import { useQuery } from "@tanstack/react-query"
 import { fetchServers } from "@/core/lib/api"
 import type { Server } from "@/core/lib/api"
-import { Pic } from "@/ui/components/Pic"
+import { Taupi } from "@/ui/components/Taupi"
 import { ServerCard } from "@/pages/home/components/ServerCard"
 import { ServerCardSkeleton } from "@/pages/home/components/ServerCardSkeleton"
 import { FilteredServerList } from "@/pages/home/components/filters/FilteredServerList"
@@ -263,7 +263,7 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
                         if (paginatedServers.length === 0) {
                             return (
                                 <div className="bg-muted/20 flex flex-col items-center gap-4 rounded-xl border-2 border-dashed px-4 py-16 text-center">
-                                    <Pic mood={servers.length > 0 ? "searching" : "asleep"} className="w-28" />
+                                    <Taupi mood={servers.length > 0 ? "searching" : "asleep"} className="w-28" />
                                     <p className="text-muted-foreground italic">
                                         {isSearching
                                             ? t("serverList.noSearchResults", { query: searchQuery })

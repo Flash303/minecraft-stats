@@ -197,16 +197,16 @@
       "comparedTo": "față de perioada anterioară",
       "notEnoughData": "Date insuficiente"
     },
-    "pic": {
-      "label": "Ce spune Le Pic?",
-      "happy": { "title": "Le Pic e bucuros", "reason": "{{growth}} jucători în 30 de zile" },
-      "worried": { "title": "Le Pic e îngrijorat", "reason": "{{growth}} jucători în 30 de zile" },
-      "calm": { "title": "Le Pic e liniștit", "reason": "Numărul de jucători e stabil de 30 de zile" },
-      "record": { "title": "Le Pic sărbătorește", "reason": "Record doborât în ultimele 24 de ore, cu {{peak}} jucători" },
-      "surprised": { "title": "Le Pic e surprins", "reason": "De o oră jucătorii vin în valuri" },
-      "sleepy": { "title": "Le Pic moțăie", "reason": "Puțini jucători în acest moment" },
-      "new": { "title": "Le Pic face cunoștință", "reason": "Serverul e urmărit de mai puțin de o săptămână" },
-      "asleep": { "title": "Le Pic doarme", "reason": "Serverul este offline" }
+    "taupi": {
+      "label": "Ce spune Taupi?",
+      "happy": { "title": "Taupi e bucuros", "reason": "{{growth}} jucători în 30 de zile" },
+      "worried": { "title": "Taupi e îngrijorat", "reason": "{{growth}} jucători în 30 de zile" },
+      "calm": { "title": "Taupi e liniștit", "reason": "Numărul de jucători e stabil de 30 de zile" },
+      "record": { "title": "Taupi sărbătorește", "reason": "Record doborât în ultimele 24 de ore, cu {{peak}} jucători" },
+      "surprised": { "title": "Taupi e surprins", "reason": "De o oră jucătorii vin în valuri" },
+      "sleepy": { "title": "Taupi moțăie", "reason": "Puțini jucători în acest moment" },
+      "new": { "title": "Taupi face cunoștință", "reason": "Serverul e urmărit de mai puțin de o săptămână" },
+      "asleep": { "title": "Taupi doarme", "reason": "Serverul este offline" }
     },
     "peakHours": {
       "title": "Ore de vârf",

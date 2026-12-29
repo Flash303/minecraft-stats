@@ -1,11 +1,11 @@
 import { useRef, type ReactNode } from "react"
 import { useBlink } from "@/core/hooks/useBlink"
-import { usePicFollow } from "@/core/hooks/usePicFollow"
-import { usePicGesture, type PicGesture } from "@/core/hooks/usePicGesture"
-import type { ServerMood } from "@/core/lib/pic-mood"
+import { useTaupiFollow } from "@/core/hooks/useTaupiFollow"
+import { useTaupiGesture, type TaupiGesture } from "@/core/hooks/useTaupiGesture"
+import type { ServerMood } from "@/core/lib/taupi-mood"
 import { cn } from "@/core/lib/utils"
 
-export type PicMood = ServerMood | "searching" | "lost" | "alert" | "duel" | "first"
+export type TaupiMood = ServerMood | "searching" | "lost" | "alert" | "duel" | "first"
 
 type Eyes = "open" | "wide" | "smile" | "half" | "closed" | "dozing" | "lens"
 
@@ -21,7 +21,7 @@ interface Look {
     eyesDepth: number
     /** Space between the two eyes. */
     eyesGap?: number
-    gesture: PicGesture
+    gesture: TaupiGesture
 }
 
 /** Summit for the lowest and the highest level. */
@@ -29,12 +29,12 @@ const LOWEST = 54
 const HIGHEST = 14
 
 const UPRIGHT: Look["curve"] = [4, 30, 32, 90, 116]
-const BOUNCE: PicGesture = {
+const BOUNCE: TaupiGesture = {
     transforms: ["scale(1.05, 0.88)", "scale(0.96, 1.1)", "scale(1.03, 0.94)", "scale(0.99, 1.04)"],
     duration: 900,
 }
 
-const LOOKS: Record<PicMood, Look> = {
+const LOOKS: Record<TaupiMood, Look> = {
     // Leaning up, like a rising curve.
     happy: { x: 70, curve: [4, 34, 44, 96, 116], eyes: "smile", eyesDepth: 22, gesture: BOUNCE },
     // Sliding down the other way.
@@ -61,8 +61,8 @@ const LOOKS: Record<PicMood, Look> = {
     first: { x: 60, top: 36, curve: UPRIGHT, eyes: "smile", eyesDepth: 22, gesture: BOUNCE },
 }
 
-interface PicProps {
-    mood?: PicMood
+interface TaupiProps {
+    mood?: TaupiMood
     /** Current players compared to the busiest moment, from 0 to 1: the height of the moods that have none of their own. */
     level?: number
     /** Plays the gesture of the mood right away, for example under the mouse. */
@@ -71,10 +71,10 @@ interface PicProps {
 }
 
 /**
- * Le Pic, the mascot: a piece of the player curve with two eyes. Decorative
+ * Taupi, the mascot: a piece of the player curve with two eyes. Decorative
  * only: what it expresses must always be written next to it.
  */
-export function Pic({ mood = "calm", level = 0.4, isActive = false, className }: PicProps) {
+export function Taupi({ mood = "calm", level = 0.4, isActive = false, className }: TaupiProps) {
     const stage = useRef<SVGSVGElement>(null)
     const gestureRef = useRef<SVGGElement>(null)
     const body = useRef<SVGGElement>(null)
@@ -83,9 +83,9 @@ export function Pic({ mood = "calm", level = 0.4, isActive = false, className }:
     const look = LOOKS[mood]
     const isAsleep = mood === "asleep"
     useBlink(eyes)
-    usePicGesture(gestureRef, look.gesture, isActive)
+    useTaupiGesture(gestureRef, look.gesture, isActive)
     // Barely leans: the slope of the body is part of the expression.
-    usePicFollow({ stage, body, eyes, gaze: isAsleep ? 0 : 2.2, lean: 3 })
+    useTaupiFollow({ stage, body, eyes, gaze: isAsleep ? 0 : 2.2, lean: 3 })
 
     const top = look.top ?? LOWEST - (LOWEST - HIGHEST) * Math.min(1, Math.max(0, level))
     const [start, foot, shoulder, lastFoot, end] = look.curve
@@ -96,16 +96,16 @@ export function Pic({ mood = "calm", level = 0.4, isActive = false, className }:
             ref={stage}
             viewBox="0 0 120 100"
             aria-hidden="true"
-            className={cn("pic-grow shrink-0 overflow-visible", isAsleep ? "text-muted-foreground" : "text-chart-1", className)}
+            className={cn("taupi-grow shrink-0 overflow-visible", isAsleep ? "text-muted-foreground" : "text-chart-1", className)}
         >
             <Backdrop mood={mood} />
-            <g ref={gestureRef} className="pic-ground">
-                <g ref={body} className="pic-ground">
+            <g ref={gestureRef} className="taupi-ground">
+                <g ref={body} className="taupi-ground">
                     {mood === "lost" ? (
                         // No data: the curve is only a dotted outline.
                         <path d={path.replace("Z", "")} fill="none" stroke="currentColor" strokeWidth="3.5" strokeDasharray="7 7" strokeLinecap="round" />
                     ) : (
-                        <path d={path} className="pic-body" fill="currentColor" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" />
+                        <path d={path} className="taupi-body" fill="currentColor" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" />
                     )}
                     {mood === "first" && (
                         <path d="M46 32V16l7 6 7-10 7 10 7-6v16Z" className="fill-chart-5 stroke-chart-5" strokeWidth="3" strokeLinejoin="round" />
@@ -135,16 +135,16 @@ function EyePair({ kind, x, y, gap }: { kind: Eyes; x: number; y: number; gap: n
 }
 
 function Eye({ kind, x, y }: { kind: Eyes; x: number; y: number }) {
-    const line = { fill: "none", strokeWidth: 3.5, strokeLinecap: "round", className: "pic-eye" } as const
+    const line = { fill: "none", strokeWidth: 3.5, strokeLinecap: "round", className: "taupi-eye" } as const
     switch (kind) {
         case "smile":
             return <path {...line} d={`M${x - 4.5} ${y + 2}q4.5-6 9 0`} />
         case "closed":
             return <path {...line} d={`M${x - 4.5} ${y}h9`} />
         case "half":
-            return <path className="pic-eye" stroke="none" d={`M${x - 4.5} ${y - 1}h9a4.5 5 0 0 1-9 0Z`} />
+            return <path className="taupi-eye" stroke="none" d={`M${x - 4.5} ${y - 1}h9a4.5 5 0 0 1-9 0Z`} />
         case "wide":
-            return <circle className="pic-eye" stroke="none" cx={x} cy={y} r="4.8" />
+            return <circle className="taupi-eye" stroke="none" cx={x} cy={y} r="4.8" />
         case "lens":
             return (
                 <g>
@@ -154,12 +154,12 @@ function Eye({ kind, x, y }: { kind: Eyes; x: number; y: number }) {
                 </g>
             )
         default:
-            return <rect className="pic-eye" stroke="none" x={x - 2.75} y={y - 5} width="5.5" height="10" rx="2.75" />
+            return <rect className="taupi-eye" stroke="none" x={x - 2.75} y={y - 5} width="5.5" height="10" rx="2.75" />
     }
 }
 
-/** What stands around Le Pic, taken from the vocabulary of the charts. */
-function Backdrop({ mood }: { mood: PicMood }): ReactNode {
+/** What stands around Taupi, taken from the vocabulary of the charts. */
+function Backdrop({ mood }: { mood: TaupiMood }): ReactNode {
     const dotted = { fill: "none", strokeWidth: 2.5, strokeDasharray: "4 5", strokeLinecap: "round", className: "stroke-muted-foreground" } as const
     switch (mood) {
         case "record":

@@ -197,16 +197,16 @@
       "comparedTo": "u odnosu na prethodnih {{days}} dana",
       "notEnoughData": "Nema dovoljno podataka"
     },
-    "pic": {
-      "label": "Šta kaže Le Pic?",
-      "happy": { "title": "Le Pic je srećan", "reason": "{{growth}} igrača za 30 dana" },
-      "worried": { "title": "Le Pic je zabrinut", "reason": "{{growth}} igrača za 30 dana" },
-      "calm": { "title": "Le Pic je miran", "reason": "Broj igrača je stabilan 30 dana" },
-      "record": { "title": "Le Pic slavi", "reason": "Novi rekord u poslednja 24 sata, sa {{peak}} igrača" },
-      "surprised": { "title": "Le Pic je iznenađen", "reason": "Igrači već sat vremena naglo pristižu" },
-      "sleepy": { "title": "Le Pic drema", "reason": "Trenutno malo igrača" },
-      "new": { "title": "Le Pic se upoznaje", "reason": "Server se prati manje od nedelju dana" },
-      "asleep": { "title": "Le Pic spava", "reason": "Server je van mreže" }
+    "taupi": {
+      "label": "Šta kaže Taupi?",
+      "happy": { "title": "Taupi je srećan", "reason": "{{growth}} igrača za 30 dana" },
+      "worried": { "title": "Taupi je zabrinut", "reason": "{{growth}} igrača za 30 dana" },
+      "calm": { "title": "Taupi je miran", "reason": "Broj igrača je stabilan 30 dana" },
+      "record": { "title": "Taupi slavi", "reason": "Novi rekord u poslednja 24 sata, sa {{peak}} igrača" },
+      "surprised": { "title": "Taupi je iznenađen", "reason": "Igrači već sat vremena naglo pristižu" },
+      "sleepy": { "title": "Taupi drema", "reason": "Trenutno malo igrača" },
+      "new": { "title": "Taupi se upoznaje", "reason": "Server se prati manje od nedelju dana" },
+      "asleep": { "title": "Taupi spava", "reason": "Server je van mreže" }
     },
     "peakHours": {
       "title": "Udarni sati",

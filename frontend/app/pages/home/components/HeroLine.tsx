@@ -1,19 +1,19 @@
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import type { Server } from "@/core/lib/api"
-import { HeroPic } from "@/pages/home/components/HeroPic"
+import { HeroTaupi } from "@/pages/home/components/HeroTaupi"
 import { HeroAction, HeroDescription, HeroStats, HeroTitle } from "@/pages/home/components/HeroParts"
 import { useHeroTotals } from "@/pages/home/hooks/useHeroTotals"
 import { RollingNumber } from "@/ui/components/RollingNumber"
 import { PageContainer } from "@/ui/layout/PageContainer"
 
-/** The line that closes the hero rises into Le Pic, under the live total. */
+/** The line that closes the hero rises into Taupi, under the live total. */
 export function HeroLine({ servers }: { servers: Server[] }) {
     const { t } = useLanguage()
     const totals = useHeroTotals(servers)
 
     return (
         <div className="relative overflow-clip pt-9 pb-1 sm:pt-16 lg:pt-20">
-            {/* The line. Not a border: Le Pic stands in the middle of it, so that no seam shows between them. */}
+            {/* The line. Not a border: Taupi stands in the middle of it, so that no seam shows between them. */}
             <div className="absolute inset-x-0 bottom-0 h-1 bg-chart-1" />
             <PageContainer size="wide" className="flex flex-col justify-between gap-9 text-center sm:gap-12 lg:flex-row lg:gap-16 lg:text-left">
                 <div className="flex max-w-2xl flex-col items-center gap-5 self-center sm:gap-6 lg:max-w-xl lg:flex-1 lg:items-start lg:pb-20">
@@ -32,7 +32,7 @@ export function HeroLine({ servers }: { servers: Server[] }) {
                         <span className="text-base text-muted-foreground sm:text-lg">{t("hero.stats.players")}</span>
                     </p>
                     {/* Narrower than the screen, so that the line shows on both sides. */}
-                    <HeroPic />
+                    <HeroTaupi />
                 </div>
             </PageContainer>
         </div>
