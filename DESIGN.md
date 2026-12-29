@@ -41,7 +41,7 @@ Un bout de courbe avec deux yeux, qui sort de la ligne comme une petite taupe so
 Ses règles :
 
 - Sur la page d'un serveur, sa hauteur suit les joueurs actuels par rapport au maximum de la période, et son humeur vient des données (`getServerMood`), de la plus rare à la plus courante : endormi (hors ligne), nouveau (moins d'une semaine), record (24 h), surpris (afflux en une heure), somnolent (peu de monde), content, inquiet ou tranquille (évolution sur 30 jours).
-- Ailleurs : `searching` (aucun résultat), `lost` (page introuvable), `alert` (alertes actives), `duel` (comparaison vide), `first` (premier d'un classement).
+- Ailleurs : `searching` (aucun résultat), `lost` (page introuvable), `alert` (notifications actives ; il dort quand elles sont coupées), `duel` (page Comparer : vide, puis pendant une comparaison, posé sur le trait de l'en-tête ; l'orange et le bleu sont les couleurs des deux premières courbes), `first` (premier d'un classement).
 - Une nouvelle humeur se dessine avec la courbe, les yeux et des éléments de graphe. Pas de bouche.
 - Il illustre, il n'informe pas : le chiffre est toujours écrit à côté. Sur la page d'un serveur, une bulle (`TaupiStatus`) s'ouvre au survol ou au toucher : l'humeur en titre, sa raison en une ligne, rien d'autre.
 - Une seule fois par écran, jamais sur les cartes de la liste.
@@ -128,6 +128,12 @@ Lunar Client et LabyClient gardent leurs propres couleurs (`BRAND_COLORS` dans `
 - Toute la carte est un vrai lien (`<a>`), pour que le clic molette et le clic droit marchent partout. Pas de navigation en JavaScript.
 - Ce qui réagit à la souris (copie de l'IP, bouton « +3 », graphe) passe au-dessus du lien. Le graphe et les drapeaux portent leur propre copie du lien.
 - Le nom du serveur est le seul lien vu par le clavier et les lecteurs d'écran.
+
+### Mon espace
+
+- « Mes serveurs » est un tableau de suivi, pas une copie de l'accueil : une ligne par serveur avec sa courbe, ses joueurs, son évolution et son record. Sur mobile, chaque ligne devient une carte. Les filtres et le tri sont ceux de l'accueil (`FilteredServerList`).
+- Les actions d'une ligne (alertes, modification) sont toujours visibles, jamais seulement au survol.
+- Les alertes sont regroupées par serveur. Une alerte s'écrit comme ce qui la déclenche : « Dépasse 500 joueurs » (`AlertRules`). La liste et le formulaire (`AlertForm`) sont les mêmes que sur la page d'un serveur.
 
 ### Catégories et langues
 

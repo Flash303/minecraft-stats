@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "F.eks. 10",
     "addAlert": "Tilføj advarsel",
     "delete": "Slet",
+    "rules": {
+      "status_to_offline": "Går offline",
+      "status_to_online": "Kommer online igen",
+      "player_above": "Kommer over {{count}} spillere",
+      "player_below": "Falder under {{count}} spillere"
+    },
     "types": {
-      "status_to_offline": "Går offline (Online -> Offline)",
-      "status_to_online": "Kommer online (Offline -> Online)",
       "player_above": "Spillerantal over X",
       "player_below": "Spillerantal under X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "Aktive advarsel/er",
     "serversCount": "Server(e)",
     "noAlertsGlobal": "Ingen aktive advarsler på dine servere.",
-    "alertForServer": "Advarsel for server",
     "deleteAlert": "Slet advarsel",
     "tabs": {
       "servers": "Mine servere",
@@ -482,8 +485,7 @@
       "settings": "Indstillinger"
     },
     "servers": {
-      "title": "Dine servere",
-      "description": "Administrer de Minecraft-servere, du har tilføjet.",
+      "record": "Rekord",
       "noServersTitle": "Ingen servere",
       "noServersDescription": "Du har ikke tilføjet nogen servere endnu.",
       "searchPlaceholder": "Søg blandt dine servere...",
@@ -496,12 +498,11 @@
       "renameSave": "Gem"
     },
     "alerts": {
-      "pushTitle": "Push-notifikationer",
-      "pushDescription": "Modtag advarsler i realtid på denne enhed, når dine servere overskrider bestemte tærskler.",
-      "pushEnabled": "Aktiveret",
       "pushDisable": "Deaktiver",
       "pushEnable": "Aktiver",
-      "configuredAlerts": "Konfigurerede advarselsregler"
+      "watching": { "title": "Taupi holder vagt", "reason": "Dine alarmer når frem til denne enhed." },
+      "sleeping": { "title": "Taupi sover", "reason": "Slå notifikationer til for at få dine alarmer på denne enhed." },
+      "emptyHint": "Klik på klokken ved en af dine servere for at oprette en."
     }
   },
   "toast": {

@@ -74,10 +74,18 @@ export default function ServerComparison() {
                         />
                     </div>
 
-                    <SelectedServersTags
-                        selectedServers={selectedServers}
-                        removeServer={removeServer}
-                    />
+                    {selectedServers.length > 0 && (
+                        <div className="flex items-end justify-between gap-4">
+                            <SelectedServersTags
+                                selectedServers={selectedServers}
+                                removeServer={removeServer}
+                            />
+                            {/* In the colors of the first two curves. Its foot ends inside the 1px line below. */}
+                            {selectedServers.length > 1 && (
+                                <Taupi mood="duel" className="-mb-[25px] w-20 sm:w-28" />
+                            )}
+                        </div>
+                    )}
                 </div>
 
                 <div className="relative flex w-full">

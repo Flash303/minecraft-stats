@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "Bijv.: 10",
     "addAlert": "Waarschuwing toevoegen",
     "delete": "Verwijderen",
+    "rules": {
+      "status_to_offline": "Gaat offline",
+      "status_to_online": "Komt weer online",
+      "player_above": "Komt boven {{count}} spelers",
+      "player_below": "Zakt onder {{count}} spelers"
+    },
     "types": {
-      "status_to_offline": "Server gaat Offline (Online -> Offline)",
-      "status_to_online": "Server gaat Online (Offline -> Online)",
       "player_above": "Aantal spelers stijgt boven X",
       "player_below": "Aantal spelers daalt onder X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "Actieve waarschuwing(en)",
     "serversCount": "Server(s)",
     "noAlertsGlobal": "Geen actieve waarschuwingen op je servers.",
-    "alertForServer": "Waarschuwing voor server",
     "deleteAlert": "Waarschuwing verwijderen",
     "tabs": {
       "servers": "Mijn servers",
@@ -482,8 +485,7 @@
       "settings": "Instellingen"
     },
     "servers": {
-      "title": "Jouw servers",
-      "description": "Beheer de Minecraft-servers die je hebt toegevoegd.",
+      "record": "Record",
       "noServersTitle": "Geen servers",
       "noServersDescription": "Je hebt nog geen server toegevoegd.",
       "searchPlaceholder": "Zoek in je servers...",
@@ -496,12 +498,11 @@
       "renameSave": "Opslaan"
     },
     "alerts": {
-      "pushTitle": "Pushmeldingen",
-      "pushDescription": "Ontvang realtime waarschuwingen op dit apparaat wanneer je servers bepaalde drempels overschrijden.",
-      "pushEnabled": "Ingeschakeld",
       "pushDisable": "Uitschakelen",
       "pushEnable": "Inschakelen",
-      "configuredAlerts": "Geconfigureerde waarschuwingsregels"
+      "watching": { "title": "Taupi houdt de wacht", "reason": "Je meldingen komen op dit apparaat aan." },
+      "sleeping": { "title": "Taupi slaapt", "reason": "Zet meldingen aan om ze op dit apparaat te ontvangen." },
+      "emptyHint": "Klik op de bel van een van je servers om er een te maken."
     }
   },
   "toast": {

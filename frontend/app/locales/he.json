@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "למשל 10",
     "addAlert": "הוסף התראה",
     "delete": "מחק",
+    "rules": {
+      "status_to_offline": "עובר למצב לא מקוון",
+      "status_to_online": "חוזר להיות מקוון",
+      "player_above": "עולה על {{count}} שחקנים",
+      "player_below": "יורד מתחת ל-{{count}} שחקנים"
+    },
     "types": {
-      "status_to_offline": "מעבר למנותק (מחובר -> מנותק)",
-      "status_to_online": "חזרה למחובר (מנותק -> מחובר)",
       "player_above": "מספר שחקנים מעל X",
       "player_below": "מספר שחקנים מתחת ל-X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "התראות פעילות",
     "serversCount": "שרתים",
     "noAlertsGlobal": ".אין התראות פעילות על השרתים שלך",
-    "alertForServer": "התראה לשרת",
     "deleteAlert": "מחק התראה",
     "tabs": {
       "servers": "השרתים שלי",
@@ -482,8 +485,7 @@
       "settings": "הגדרות"
     },
     "servers": {
-      "title": "השרתים שלך",
-      "description": ".נהל את שרתי המיינקראפט שהוספת",
+      "record": "שיא",
       "noServersTitle": "אין שרתים",
       "noServersDescription": ".טרם הוספת שרתים",
       "searchPlaceholder": "...חפש בין השרתים שלך",
@@ -496,12 +498,11 @@
       "renameSave": "שמור"
     },
     "alerts": {
-      "pushTitle": "התראות Push",
-      "pushDescription": ".קבל התראות בזמן אמת במכשיר זה כשהשרתים שלך חוצים ספים מסוימים",
-      "pushEnabled": "מופעל",
       "pushDisable": "כבה",
       "pushEnable": "הפעל",
-      "configuredAlerts": "כללי התראה מוגדרים"
+      "watching": { "title": "Taupi על המשמר", "reason": "ההתראות שלך מגיעות למכשיר הזה." },
+      "sleeping": { "title": "Taupi ישן", "reason": "יש להפעיל התראות כדי לקבל אותן במכשיר הזה." },
+      "emptyHint": "לחיצה על הפעמון של אחד השרתים שלך תיצור התראה."
     }
   },
   "toast": {

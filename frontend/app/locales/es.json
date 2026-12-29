@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "Ej.: 10",
     "addAlert": "Añadir alerta",
     "delete": "Eliminar",
+    "rules": {
+      "status_to_offline": "Se desconecta",
+      "status_to_online": "Vuelve a estar en línea",
+      "player_above": "Supera los {{count}} jugadores",
+      "player_below": "Baja de {{count}} jugadores"
+    },
     "types": {
-      "status_to_offline": "El servidor se desconecta (En línea -> Desconectado)",
-      "status_to_online": "El servidor se conecta (Desconectado -> En línea)",
       "player_above": "El número de jugadores supera a X",
       "player_below": "El número de jugadores es menor a X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "Alerta(s) activa(s)",
     "serversCount": "Servidor(es)",
     "noAlertsGlobal": "No hay alertas activas en tus servidores.",
-    "alertForServer": "Alerta para el servidor",
     "deleteAlert": "Eliminar alerta",
     "tabs": {
       "servers": "Mis servidores",
@@ -482,8 +485,7 @@
       "settings": "Configuraciones"
     },
     "servers": {
-      "title": "Tus servidores",
-      "description": "Gestiona los servidores de Minecraft que has añadido.",
+      "record": "Récord",
       "noServersTitle": "No hay servidores",
       "noServersDescription": "Aún no has añadido ningún servidor.",
       "searchPlaceholder": "Busca entre tus servidores...",
@@ -496,12 +498,11 @@
       "renameSave": "Guardar"
     },
     "alerts": {
-      "pushTitle": "Notificaciones Push",
-      "pushDescription": "Recibe alertas en tiempo real en este dispositivo cuando tus servidores superen ciertos umbrales.",
-      "pushEnabled": "Habilitado",
       "pushDisable": "Deshabilitar",
       "pushEnable": "Habilitar",
-      "configuredAlerts": "Reglas de alerta configuradas"
+      "watching": { "title": "Taupi está de guardia", "reason": "Tus alertas llegan a este dispositivo." },
+      "sleeping": { "title": "Taupi duerme", "reason": "Activa las notificaciones para recibir tus alertas en este dispositivo." },
+      "emptyHint": "Haz clic en la campana de uno de tus servidores para crear una."
     }
   },
   "toast": {

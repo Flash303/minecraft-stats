@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "例如：10",
     "addAlert": "添加警报",
     "delete": "删除",
+    "rules": {
+      "status_to_offline": "服务器离线时",
+      "status_to_online": "服务器恢复在线时",
+      "player_above": "玩家超过 {{count}} 人时",
+      "player_below": "玩家低于 {{count}} 人时"
+    },
     "types": {
-      "status_to_offline": "服务器变为离线 (在线 -> 离线)",
-      "status_to_online": "服务器变为在线 (离线 -> 在线)",
       "player_above": "玩家数量高于 X",
       "player_below": "玩家数量低于 X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "活动警报",
     "serversCount": "服务器",
     "noAlertsGlobal": "您的服务器上没有活动的警报。",
-    "alertForServer": "服务器警报",
     "deleteAlert": "删除警报",
     "tabs": {
       "servers": "我的服务器",
@@ -482,8 +485,7 @@
       "settings": "设置"
     },
     "servers": {
-      "title": "您的服务器",
-      "description": "管理您添加的 Minecraft 服务器。",
+      "record": "最高纪录",
       "noServersTitle": "没有服务器",
       "noServersDescription": "您还没有添加任何服务器。",
       "searchPlaceholder": "在您的服务器中搜索...",
@@ -496,12 +498,11 @@
       "renameSave": "保存"
     },
     "alerts": {
-      "pushTitle": "推送通知",
-      "pushDescription": "当您的服务器超过某些阈值时，在此设备上接收实时警报。",
-      "pushEnabled": "已启用",
       "pushDisable": "禁用",
       "pushEnable": "启用",
-      "configuredAlerts": "已配置的警报规则"
+      "watching": { "title": "Taupi 正在站岗", "reason": "您的提醒会发送到此设备。" },
+      "sleeping": { "title": "Taupi 在睡觉", "reason": "开启通知，即可在此设备上接收提醒。" },
+      "emptyHint": "点击您某个服务器的铃铛即可创建提醒。"
     }
   },
   "toast": {

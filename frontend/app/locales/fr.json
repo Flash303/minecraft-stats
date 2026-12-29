@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "Ex : 10",
     "addAlert": "Ajouter l'alerte",
     "delete": "Supprimer",
+    "rules": {
+      "status_to_offline": "Passe hors ligne",
+      "status_to_online": "Revient en ligne",
+      "player_above": "Dépasse {{count}} joueurs",
+      "player_below": "Passe sous {{count}} joueurs"
+    },
     "types": {
-      "status_to_offline": "Passage Hors-ligne (Online -> Offline)",
-      "status_to_online": "Passage En-ligne (Offline -> Online)",
       "player_above": "Nombre de joueurs supérieur à X",
       "player_below": "Nombre de joueurs inférieur à X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "Alerte(s) active(s)",
     "serversCount": "Serveur(s)",
     "noAlertsGlobal": "Aucune alerte active sur vos serveurs.",
-    "alertForServer": "Alerte pour le serveur",
     "deleteAlert": "Supprimer l'alerte",
     "tabs": {
       "servers": "Mes Serveurs",
@@ -482,8 +485,7 @@
       "settings": "Paramètres"
     },
     "servers": {
-      "title": "Vos serveurs",
-      "description": "Gérez les serveurs Minecraft que vous avez ajoutés.",
+      "record": "Record",
       "noServersTitle": "Aucun serveur",
       "noServersDescription": "Vous n'avez pas encore ajouté de serveur.",
       "searchPlaceholder": "Rechercher parmi vos serveurs...",
@@ -496,12 +498,11 @@
       "renameSave": "Enregistrer"
     },
     "alerts": {
-      "pushTitle": "Notifications Push",
-      "pushDescription": "Recevez des alertes en temps réel sur cet appareil lorsque vos serveurs dépassent certains seuils.",
-      "pushEnabled": "Activé",
       "pushDisable": "Désactiver",
       "pushEnable": "Activer",
-      "configuredAlerts": "Règles d'alerte configurées"
+      "watching": { "title": "Taupi monte la garde", "reason": "Vos alertes arrivent sur cet appareil." },
+      "sleeping": { "title": "Taupi dort", "reason": "Activez les notifications pour recevoir vos alertes sur cet appareil." },
+      "emptyHint": "Cliquez sur la cloche d'un de vos serveurs pour en créer une."
     }
   },
   "toast": {

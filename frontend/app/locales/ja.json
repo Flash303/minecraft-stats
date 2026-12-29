@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "例：10",
     "addAlert": "アラートを追加",
     "delete": "削除",
+    "rules": {
+      "status_to_offline": "オフラインになったとき",
+      "status_to_online": "オンラインに戻ったとき",
+      "player_above": "プレイヤーが{{count}}人を超えたとき",
+      "player_below": "プレイヤーが{{count}}人を下回ったとき"
+    },
     "types": {
-      "status_to_offline": "サーバーがオフラインになった (オンライン -> オフライン)",
-      "status_to_online": "サーバーがオンラインになった (オフライン -> オンライン)",
       "player_above": "プレイヤー数がXを超えた",
       "player_below": "プレイヤー数がXを下回った"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "有効なアラート",
     "serversCount": "サーバー",
     "noAlertsGlobal": "サーバーに有効なアラートはありません。",
-    "alertForServer": "サーバーのアラート",
     "deleteAlert": "アラートを削除",
     "tabs": {
       "servers": "マイサーバー",
@@ -482,8 +485,7 @@
       "settings": "設定"
     },
     "servers": {
-      "title": "あなたのサーバー",
-      "description": "追加したMinecraftサーバーを管理します。",
+      "record": "最高記録",
       "noServersTitle": "サーバーなし",
       "noServersDescription": "サーバーはまだ追加されていません。",
       "searchPlaceholder": "あなたのサーバーを検索...",
@@ -496,12 +498,11 @@
       "renameSave": "保存"
     },
     "alerts": {
-      "pushTitle": "プッシュ通知",
-      "pushDescription": "サーバーが一定のしきい値を超えたときに、このデバイスでリアルタイムのアラートを受け取ります。",
-      "pushEnabled": "有効",
       "pushDisable": "無効にする",
       "pushEnable": "有効にする",
-      "configuredAlerts": "設定済みのアラートルール"
+      "watching": { "title": "Taupiが見張り中です", "reason": "アラートはこのデバイスに届きます。" },
+      "sleeping": { "title": "Taupiは眠っています", "reason": "このデバイスでアラートを受け取るには、通知を有効にしてください。" },
+      "emptyHint": "サーバーのベルをクリックするとアラートを作成できます。"
     }
   },
   "toast": {

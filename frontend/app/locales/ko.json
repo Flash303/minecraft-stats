@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "예: 10",
     "addAlert": "알림 추가",
     "delete": "삭제",
+    "rules": {
+      "status_to_offline": "오프라인이 될 때",
+      "status_to_online": "다시 온라인이 될 때",
+      "player_above": "플레이어가 {{count}}명을 넘을 때",
+      "player_below": "플레이어가 {{count}}명 아래로 내려갈 때"
+    },
     "types": {
-      "status_to_offline": "서버가 오프라인으로 전환됨 (온라인 -> 오프라인)",
-      "status_to_online": "서버가 온라인으로 전환됨 (오프라인 -> 온라인)",
       "player_above": "플레이어 수가 X 이상이 됨",
       "player_below": "플레이어 수가 X 미만이 됨"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "활성화된 알림",
     "serversCount": "서버 수",
     "noAlertsGlobal": "서버에 활성화된 알림이 없습니다.",
-    "alertForServer": "서버 알림",
     "deleteAlert": "알림 삭제",
     "tabs": {
       "servers": "내 서버",
@@ -482,8 +485,7 @@
       "settings": "설정"
     },
     "servers": {
-      "title": "내 서버",
-      "description": "추가한 마인크래프트 서버를 관리하세요.",
+      "record": "최고 기록",
       "noServersTitle": "서버 없음",
       "noServersDescription": "아직 서버를 추가하지 않았습니다.",
       "searchPlaceholder": "내 서버에서 검색...",
@@ -496,12 +498,11 @@
       "renameSave": "저장"
     },
     "alerts": {
-      "pushTitle": "푸시 알림",
-      "pushDescription": "서버가 특정 임계값을 넘을 때 이 기기에서 실시간 알림을 받으세요.",
-      "pushEnabled": "활성화됨",
       "pushDisable": "비활성화",
       "pushEnable": "활성화",
-      "configuredAlerts": "구성된 알림 규칙"
+      "watching": { "title": "Taupi가 지키고 있습니다", "reason": "알림이 이 기기로 전송됩니다." },
+      "sleeping": { "title": "Taupi가 자고 있습니다", "reason": "이 기기에서 알림을 받으려면 알림을 켜세요." },
+      "emptyHint": "내 서버의 종 아이콘을 클릭해 알림을 만드세요."
     }
   },
   "toast": {
