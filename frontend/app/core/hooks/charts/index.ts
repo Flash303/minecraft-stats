@@ -10,3 +10,4 @@ export { useEnsureOneSeriesVisiblePlugin } from './useEnsureOneSeriesVisiblePlug
 export { useTooltipPlugin } from './useTooltipPlugin';
 export type { TooltipPluginOptions } from './useTooltipPlugin';
 export { cursorMarkerPlugin, cursorMarkerPoints } from './cursorMarker';
+export { MIN_SELECTION_PX, useRangeSelectionPlugin } from './rangeSelection';

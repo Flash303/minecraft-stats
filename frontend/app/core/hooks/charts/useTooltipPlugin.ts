@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react';
 import uPlot from 'uplot';
 import { formatTooltipDateTime } from '@/core/lib/chartUtils';
+import { isSelectingRange } from './rangeSelection';
 import { isChartRotated, toChartRect } from './chartRotation';
 
 /** Lucide `Calendar` icon as static markup (the tooltip is raw HTML injected into uPlot's overlay). */
@@ -66,6 +67,8 @@ export function useTooltipPlugin({ language, t, renderRowsHtml, tooltipWidth = 1
             pendingFrame = 0;
             const u = latestU;
             if (!u || !overlay) return;
+            // The selection shows its own label.
+            if (isSelectingRange(u)) return hideOverlay();
 
             const idx = u.cursor.idx;
             if (idx == null || idx < 0) return hideOverlay();

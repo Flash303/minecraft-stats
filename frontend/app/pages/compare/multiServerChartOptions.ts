@@ -2,13 +2,14 @@ import uPlot from "uplot"
 import { formatAxisTick, formatTooltipDateTime } from "@/core/lib/chartUtils"
 import { formatNumber } from "@/core/lib/utils"
 import { resolveToken, withAlpha } from "@/core/lib/theme-colors"
-import { cursorMarkerPlugin, cursorMarkerPoints, getChartHeight, getChartSpacing, makeXScaleRange } from "@/core/hooks/charts"
+import { cursorMarkerPlugin, cursorMarkerPoints, getChartHeight, getChartSpacing, MIN_SELECTION_PX, makeXScaleRange } from "@/core/hooks/charts"
 
 export interface MultiServerChartPlugins {
     tooltip: uPlot.Plugin
     touchInteract: uPlot.Plugin
     legendGuard: uPlot.Plugin
     zoom: uPlot.Plugin
+    rangeSelection: uPlot.Plugin
 }
 
 export interface BuildMultiServerChartOptionsInput {
@@ -64,7 +65,7 @@ export function buildMultiServerChartOptions({
     return {
         width: 800,
         height: getChartHeight(),
-        plugins: [plugins.tooltip, plugins.touchInteract, plugins.legendGuard, plugins.zoom, cursorMarkerPlugin],
+        plugins: [plugins.tooltip, plugins.touchInteract, plugins.legendGuard, plugins.zoom, cursorMarkerPlugin, plugins.rangeSelection],
         padding: spacing.padding,
         cursor: {
             y: false,
@@ -72,6 +73,7 @@ export function buildMultiServerChartOptions({
             drag: {
                 x: isDesktop,
                 y: false,
+                dist: MIN_SELECTION_PX,
                 setScale: isDesktop
             }
         },

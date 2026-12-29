@@ -10,6 +10,7 @@ import {
     useTouchInteractPlugin,
     useTooltipPlugin,
     useChartZoomControls,
+    useRangeSelectionPlugin,
     sizeChartToContainer,
     useEnsureOneSeriesVisiblePlugin,
 } from "@/core/hooks/charts"
@@ -82,6 +83,7 @@ export function MultiServerChart({ data, serverNames, timeRange, zoomResetId, on
     })
 
     const touchInteractPlugin = useTouchInteractPlugin()
+    const rangeSelectionPlugin = useRangeSelectionPlugin(language)
     const ensureOneSeriesVisiblePlugin = useEnsureOneSeriesVisiblePlugin()
 
     const options = useMemo(() => buildMultiServerChartOptions({
@@ -95,8 +97,9 @@ export function MultiServerChart({ data, serverNames, timeRange, zoomResetId, on
             touchInteract: touchInteractPlugin,
             legendGuard: ensureOneSeriesVisiblePlugin,
             zoom: scaleHookPlugin,
+            rangeSelection: rangeSelectionPlugin,
         },
-    }), [serverNames, seriesColors, timeRange, language, t, tooltipPlugin, touchInteractPlugin, ensureOneSeriesVisiblePlugin, scaleHookPlugin])
+    }), [serverNames, seriesColors, timeRange, language, t, tooltipPlugin, touchInteractPlugin, ensureOneSeriesVisiblePlugin, scaleHookPlugin, rangeSelectionPlugin])
 
     return (
         <div className="w-full space-y-4">

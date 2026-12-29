@@ -17,6 +17,8 @@ import {
     cursorMarkerPlugin,
     cursorMarkerPoints,
     useChartZoomControls,
+    useRangeSelectionPlugin,
+    MIN_SELECTION_PX,
     makeXScaleRange,
     sizeChartToContainer,
     getChartHeight,
@@ -112,6 +114,7 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
     const ensureOneSeriesVisiblePlugin = useEnsureOneSeriesVisiblePlugin()
 
     const touchInteractPlugin = useTouchInteractPlugin()
+    const rangeSelectionPlugin = useRangeSelectionPlugin(language)
 
     const { isZoomed, scaleHookPlugin, resetZoom: handleResetZoom } = useChartZoomControls({
         chartRef,
@@ -135,13 +138,14 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
             width: 800,
             height: getChartHeight(),
             padding: spacing.padding,
-            plugins: [tooltipPlugin, scaleHookPlugin, ensureOneSeriesVisiblePlugin, touchInteractPlugin, cursorMarkerPlugin],
+            plugins: [tooltipPlugin, scaleHookPlugin, ensureOneSeriesVisiblePlugin, touchInteractPlugin, cursorMarkerPlugin, rangeSelectionPlugin],
             cursor: {
                 y: false,
                 points: cursorMarkerPoints,
                 drag: { 
                     x: typeof window !== "undefined" ? window.innerWidth >= 640 : true, 
                     y: false, 
+                    dist: MIN_SELECTION_PX,
                     setScale: typeof window !== "undefined" ? window.innerWidth >= 640 : true 
                 }
             },
@@ -204,7 +208,7 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                 }])
             ]
         } as uPlot.Options
-    }, [theme, tooltipPlugin, touchInteractPlugin, language, t, hasData, mainLabel, comparisonLabel])
+    }, [theme, tooltipPlugin, touchInteractPlugin, rangeSelectionPlugin, language, t, hasData, mainLabel, comparisonLabel])
 
     const toolbar = (
         // The header outgrows the controls on a shared line; once wrapped, the controls fill their own line.
