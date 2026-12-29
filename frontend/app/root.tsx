@@ -28,7 +28,7 @@ import { LabyLogoSprite } from "@/ui/components/LabyLogo";
 import { APP_URL } from "@/core/lib/config";
 import { LANGUAGES, resolveRequestLanguage } from "@/core/lib/accept-language";
 import { type Language } from "@/core/lib/i18n";
-import { translateMeta } from "@/core/lib/seo-meta";
+import { DEFAULT_FAVICON_URL, translateMeta } from "@/core/lib/seo-meta";
 
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
@@ -121,7 +121,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             __html: `(function(){try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)/);var t=m?m[1]:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.classList.toggle("dark",t==="dark");}catch(e){}})();`,
           }}
         />
-        <link rel="icon" type="image/webp" href="/logo.webp" />
+        {/* PNG on purpose: Google Search supports neither WebP nor SVG favicons.
+            Keep this URL stable, Google asks for it. */}
+        <link rel="icon" type="image/png" href={DEFAULT_FAVICON_URL} />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />

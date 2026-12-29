@@ -24,7 +24,8 @@ Un outil de stats précis, sombre et chaleureux : fond presque noir, un seul ora
 Un « m » dont la deuxième bosse est plus haute que la première, comme une courbe en hausse, et un point pour le direct. Composant `Logo`, qui suit les couleurs du thème.
 
 - Toujours dans son carré orange arrondi, avec le « m » presque noir. Ne pas le tourner, l'étirer ni changer ses couleurs.
-- Les images de `frontend/public/` (`logo.webp`, `icon-*.png`, `apple-touch-icon.png`, `opengraph.webp`) et de `.github/assets/` reprennent le même dessin : les refaire si le logo change.
+- `frontend/public/logo.svg` est le fichier de référence, à utiliser hors du site. Les images de `frontend/public/` (`logo.webp`, `icon-*.png`, `favicon.ico`, `apple-touch-icon.png`, `opengraph.webp`) et de `.github/assets/` reprennent le même dessin : les refaire si le logo change.
+- L'icône d'onglet reste en PNG (`icon-192.png`), à une adresse qui ne change pas : Google n'accepte ni le WebP ni le SVG.
 
 ### Le Pic
 

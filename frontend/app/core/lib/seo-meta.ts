@@ -125,7 +125,7 @@ export function alternateLanguageLinks(path: string) {
     ];
 }
 
-export const DEFAULT_FAVICON_URL = "/logo.webp";
+export const DEFAULT_FAVICON_URL = "/icon-192.png";
 
 /**
  * Same-origin URL serving the server's Minecraft icon.
