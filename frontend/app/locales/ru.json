@@ -197,6 +197,17 @@
       "comparedTo": "по сравнению с предыдущими {{days}} днями",
       "notEnoughData": "Недостаточно данных"
     },
+    "taupi": {
+      "label": "Что говорит Taupi?",
+      "happy": { "title": "Taupi радуется", "reason": "Игроки за 30 дней {{growth}}" },
+      "worried": { "title": "Taupi беспокоится", "reason": "Игроки за 30 дней {{growth}}" },
+      "calm": { "title": "Taupi спокоен", "reason": "За 30 дней число игроков стабильно" },
+      "record": { "title": "Taupi празднует", "reason": "Новый рекорд за последние 24 часа, игроков: {{peak}}" },
+      "surprised": { "title": "Taupi удивлён", "reason": "Последний час игроки прибывают толпами" },
+      "sleepy": { "title": "Taupi дремлет", "reason": "Сейчас мало игроков" },
+      "new": { "title": "Taupi знакомится", "reason": "Сервер отслеживается меньше недели" },
+      "asleep": { "title": "Taupi спит", "reason": "Сервер не в сети" }
+    },
     "peakHours": {
       "title": "Часы пик",
       "summary": "Обычный пик: {{hours}}, игроков: около {{players}}",

@@ -122,19 +122,21 @@ export function MiniChart({ data, height = 48, interactive = false }: MiniChartP
     return (
         <div ref={containerRef} style={{ height }} className="relative flex w-full items-center justify-end">
             <ClientOnly fallback={<MiniChartSkeleton />}>
-                <UplotReact
-                    options={options}
-                    data={chartData}
-                    onCreate={(chart) => {
-                        chartRef.current = chart
-                        if (containerRef.current) {
-                            chart.setSize({
-                                width: containerRef.current.clientWidth,
-                                height
-                            })
-                        }
-                    }}
-                />
+                <div className="curve-draw">
+                    <UplotReact
+                        options={options}
+                        data={chartData}
+                        onCreate={(chart) => {
+                            chartRef.current = chart
+                            if (containerRef.current) {
+                                chart.setSize({
+                                    width: containerRef.current.clientWidth,
+                                    height
+                                })
+                            }
+                        }}
+                    />
+                </div>
             </ClientOnly>
             {hovered && (
                 <div

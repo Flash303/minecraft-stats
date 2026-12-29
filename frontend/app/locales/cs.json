@@ -197,6 +197,17 @@
       "comparedTo": "oproti předchozím {{days}} dnům",
       "notEnoughData": "Nedostatek dat"
     },
+    "taupi": {
+      "label": "Co říká Taupi?",
+      "happy": { "title": "Taupi má radost", "reason": "{{growth}} hráčů za 30 dní" },
+      "worried": { "title": "Taupi má obavy", "reason": "{{growth}} hráčů za 30 dní" },
+      "calm": { "title": "Taupi je v klidu", "reason": "Počet hráčů je za 30 dní stabilní" },
+      "record": { "title": "Taupi slaví", "reason": "Nový rekord za posledních 24 hodin, {{peak}} hráčů" },
+      "surprised": { "title": "Taupi je překvapený", "reason": "Hráči se poslední hodinu jen hrnou" },
+      "sleepy": { "title": "Taupi podřimuje", "reason": "Právě teď málo hráčů" },
+      "new": { "title": "Taupi se seznamuje", "reason": "Tento server sledujeme méně než týden" },
+      "asleep": { "title": "Taupi spí", "reason": "Server je offline" }
+    },
     "peakHours": {
       "title": "Hodiny ve špičce",
       "summary": "Obvyklá špička: {{hours}}, přibližně {{players}} hráčů",

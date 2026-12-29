@@ -197,6 +197,17 @@
       "comparedTo": "לעומת {{days}} הימים הקודמים",
       "notEnoughData": "אין מספיק נתונים"
     },
+    "taupi": {
+      "label": "מה אומר Taupi?",
+      "happy": { "title": "Taupi שמח", "reason": "{{growth}} שחקנים ב-30 יום" },
+      "worried": { "title": "Taupi מודאג", "reason": "{{growth}} שחקנים ב-30 יום" },
+      "calm": { "title": "Taupi רגוע", "reason": "מספר השחקנים יציב ב-30 הימים האחרונים" },
+      "record": { "title": "Taupi חוגג", "reason": "שיא חדש ב-24 השעות האחרונות, עם {{peak}} שחקנים" },
+      "surprised": { "title": "Taupi מופתע", "reason": "כבר שעה ששחקנים זורמים פנימה" },
+      "sleepy": { "title": "Taupi מנמנם", "reason": "מעט שחקנים כרגע" },
+      "new": { "title": "Taupi עושה היכרות", "reason": "השרת במעקב פחות משבוע" },
+      "asleep": { "title": "Taupi ישן", "reason": "השרת לא מקוון" }
+    },
     "peakHours": {
       "title": "שעות עומס",
       "summary": "שיא רגיל: {{hours}}, כ-{{players}} שחקנים",

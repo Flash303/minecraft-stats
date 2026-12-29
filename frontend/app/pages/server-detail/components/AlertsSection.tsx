@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react"
 import { useAuth } from "@clerk/react"
 import { Bell, BellOff, Plus, Trash2, ShieldAlert, CheckCircle2 } from "lucide-react"
+import { Taupi } from "@/ui/components/Taupi"
 import { Button } from "@/ui/components/button"
 import { Input } from "@/ui/components/input"
 import { Label } from "@/ui/components/label"
@@ -208,7 +209,10 @@ export function AlertsSection({ serverId, t }: AlertsSectionProps) {
 
                 {/* Active Alerts List */}
                 <div className="flex flex-col gap-4">
-                    <h4 className="text-sm font-medium text-foreground">{t("alerts.activeRules")}</h4>
+                    <h4 className="flex items-end gap-2 text-sm font-medium text-foreground">
+                        {alerts.length > 0 && <Taupi mood="alert" className="-mt-6 w-12" />}
+                        {t("alerts.activeRules")}
+                    </h4>
                     
                     {loading ? (
                         <div className="flex flex-col gap-3">

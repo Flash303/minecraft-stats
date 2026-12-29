@@ -197,6 +197,17 @@
       "comparedTo": "sammenlignet med de foregående {{days}} dage",
       "notEnoughData": "Ikke nok data"
     },
+    "taupi": {
+      "label": "Hvad siger Taupi?",
+      "happy": { "title": "Taupi er glad", "reason": "{{growth}} spillere på 30 dage" },
+      "worried": { "title": "Taupi er bekymret", "reason": "{{growth}} spillere på 30 dage" },
+      "calm": { "title": "Taupi er rolig", "reason": "Antallet af spillere er stabilt over 30 dage" },
+      "record": { "title": "Taupi fester", "reason": "Ny rekord inden for de seneste 24 timer med {{peak}} spillere" },
+      "surprised": { "title": "Taupi er overrasket", "reason": "Spillerne er strømmet til den seneste time" },
+      "sleepy": { "title": "Taupi døser", "reason": "Få spillere lige nu" },
+      "new": { "title": "Taupi lærer serveren at kende", "reason": "Den har været fulgt i under en uge" },
+      "asleep": { "title": "Taupi sover", "reason": "Serveren er offline" }
+    },
     "peakHours": {
       "title": "Spidsbelastning",
       "summary": "Typisk højdepunkt: {{hours}}, omkring {{players}} spillere",

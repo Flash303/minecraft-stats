@@ -2,7 +2,7 @@ import { lazy, Suspense, type ReactNode } from "react"
 import type { Server } from "@/core/lib/api"
 const MiniChart = lazy(() => import("./MiniChart").then(m => ({ default: m.MiniChart })))
 import { MiniChartSkeleton } from "./MiniChartSkeleton"
-import { cn, getServerIp, resolveServerVersion, formatNumber } from "@/core/lib/utils"
+import { cn, getServerIp, resolveServerVersion } from "@/core/lib/utils"
 import { useCopyServerIp } from "@/core/hooks/useCopyServerIp"
 import { ServerIcon } from "@/ui/components/ServerIcon"
 import { lunarLogoClass, labyLogoClass } from "@/core/lib/theme-colors"
@@ -14,6 +14,7 @@ import { CursorTooltip } from "@/ui/motd/components/CursorTooltip"
 import { LunarLogo } from "@/ui/components/LunarLogo"
 import { LabyLogo } from "@/ui/components/LabyLogo"
 import { GrowthBadge } from "@/ui/components/GrowthBadge"
+import { RollingNumber } from "@/ui/components/RollingNumber"
 import { PlatformBadge } from "@/ui/components/PlatformBadge"
 import { TaxonomyBadges } from "@/ui/components/TaxonomyBadges"
 import { Link } from "react-router"
@@ -24,7 +25,7 @@ interface ServerCardProps {
 }
 
 export function ServerCard({ server, to }: ServerCardProps) {
-    const { t, language } = useLanguage()
+    const { t } = useLanguage()
     const { copied, copy } = useCopyServerIp(server.ip, server.port, server.type)
 
     const isOnline = server.last_status === "online"
@@ -97,13 +98,13 @@ export function ServerCard({ server, to }: ServerCardProps) {
                                         }
                                     >
                                         <span className="relative font-display text-2xl leading-none font-extrabold tabular-nums text-foreground border-b border-dashed border-muted-foreground/50">
-                                            {formatNumber(language, server.last_connected ?? 0)}
+                                            <RollingNumber value={server.last_connected ?? 0} />
                                             <CardLink to={to} className="absolute inset-0 z-10" />
                                         </span>
                                     </CursorTooltip>
                                 ) : (
                                     <span className="font-display text-2xl leading-none font-extrabold tabular-nums text-foreground">
-                                        {formatNumber(language, server.last_connected ?? 0)}
+                                        <RollingNumber value={server.last_connected ?? 0} />
                                     </span>
                                 )}
                             </>

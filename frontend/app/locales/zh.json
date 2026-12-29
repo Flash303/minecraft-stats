@@ -197,6 +197,17 @@
       "comparedTo": "与之前 {{days}} 天相比",
       "notEnoughData": "数据不足"
     },
+    "taupi": {
+      "label": "Taupi 的状态",
+      "happy": { "title": "Taupi 很开心", "reason": "30 天内玩家 {{growth}}" },
+      "worried": { "title": "Taupi 很担心", "reason": "30 天内玩家 {{growth}}" },
+      "calm": { "title": "Taupi 很平静", "reason": "30 天内玩家数保持稳定" },
+      "record": { "title": "Taupi 在庆祝", "reason": "过去 24 小时创下新纪录，共 {{peak}} 名玩家" },
+      "surprised": { "title": "Taupi 很惊讶", "reason": "最近一小时玩家大量涌入" },
+      "sleepy": { "title": "Taupi 在打瞌睡", "reason": "当前玩家较少" },
+      "new": { "title": "Taupi 正在熟悉这台服务器", "reason": "跟踪还不到一周" },
+      "asleep": { "title": "Taupi 在睡觉", "reason": "服务器已离线" }
+    },
     "peakHours": {
       "title": "高峰时段",
       "summary": "通常高峰：{{hours}}，约 {{players}} 名玩家",

@@ -27,6 +27,7 @@ import { BedrockLogoSprite } from "@/ui/components/BedrockLogo";
 import { LabyLogoSprite } from "@/ui/components/LabyLogo";
 import { APP_URL } from "@/core/lib/config";
 import { LANGUAGES, resolveRequestLanguage } from "@/core/lib/accept-language";
+import { clearHydrationPayload } from "@/core/lib/hydration-payload";
 import { type Language } from "@/core/lib/i18n";
 import { DEFAULT_FAVICON_URL, translateMeta } from "@/core/lib/seo-meta";
 
@@ -99,6 +100,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
   // Resolved server-side (cookie or Accept-Language) -> correct lang attribute
   // in the SSR HTML, with no client-side switch.
   const lang = rootData?.serverLanguage || "fr";
+
+  // Effects only run once hydration is committed: the payload is no longer needed.
+  useEffect(() => clearHydrationPayload(document), []);
 
   useEffect(() => {
     if ("serviceWorker" in navigator) {

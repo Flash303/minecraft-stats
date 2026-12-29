@@ -15,7 +15,7 @@ export const cursorMarkerPoints: uPlot.Cursor.Points = {
     stroke: () => resolveToken('--card'),
 };
 
-/** Runs the thin line from the highest capsule down to the time axis. */
+/** Gives the full-height line the colour of the highest hovered curve. */
 export const cursorMarkerPlugin: uPlot.Plugin = {
     hooks: {
         setCursor: (u: uPlot) => {
@@ -32,7 +32,6 @@ export const cursorMarkerPlugin: uPlot.Plugin = {
                 }
             }
             // Over a gap in the data there is nothing to point at.
-            u.over.style.setProperty('--cursor-top', Number.isFinite(top) ? `${top}px` : '100%');
             u.over.style.setProperty('--cursor-color', color || 'transparent');
         },
     },

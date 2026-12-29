@@ -197,6 +197,17 @@
       "comparedTo": "წინა {{days}} დღესთან შედარებით",
       "notEnoughData": "არასაკმარისი მონაცემები"
     },
+    "taupi": {
+      "label": "რას ამბობს Taupi?",
+      "happy": { "title": "Taupi ხარობს", "reason": "{{growth}} მოთამაშე 30 დღეში" },
+      "worried": { "title": "Taupi ღელავს", "reason": "{{growth}} მოთამაშე 30 დღეში" },
+      "calm": { "title": "Taupi მშვიდადაა", "reason": "მოთამაშეთა რაოდენობა 30 დღეა სტაბილურია" },
+      "record": { "title": "Taupi ზეიმობს", "reason": "ახალი რეკორდი ბოლო 24 საათში, {{peak}} მოთამაშე" },
+      "surprised": { "title": "Taupi გაკვირვებულია", "reason": "ერთი საათია მოთამაშეები მოზღვავდნენ" },
+      "sleepy": { "title": "Taupi თვლემს", "reason": "ახლა ცოტა მოთამაშეა" },
+      "new": { "title": "Taupi ეცნობა", "reason": "ამ სერვერს ერთ კვირაზე ნაკლებია თვალს ვადევნებთ" },
+      "asleep": { "title": "Taupi-ს სძინავს", "reason": "სერვერი გამორთულია" }
+    },
     "peakHours": {
       "title": "პიკის საათები",
       "summary": "ჩვეული პიკი: {{hours}}, დაახლოებით {{players}} მოთამაშე",

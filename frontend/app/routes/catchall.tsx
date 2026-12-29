@@ -2,7 +2,7 @@ import { isRouteErrorResponse, Link, useRouteError } from "react-router";
 import { BarChart3, House } from "lucide-react";
 import { useLanguage } from "@/core/contexts/LanguageContext";
 import { Button } from "@/ui/components/button";
-import { Pic } from "@/ui/components/Pic";
+import { Taupi } from "@/ui/components/Taupi";
 
 export function meta() {
   return [{ name: "robots", content: "noindex" }];
@@ -31,7 +31,7 @@ function NotFoundActions() {
 function NotFoundBlock({ code, title }: { code: string; title: string }) {
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4 px-4 py-12 text-center">
-      <Pic isOffline className="w-40" />
+      <Taupi mood={code === "404" ? "lost" : "asleep"} className="w-40" />
       <h1 className="text-6xl font-extrabold tracking-tight text-foreground">{code}</h1>
       <p className="text-xl text-muted-foreground">{title}</p>
       <NotFoundActions />

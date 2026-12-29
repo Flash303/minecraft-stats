@@ -1,7 +1,8 @@
 import { useLanguage } from "@/core/contexts/LanguageContext"
-import { cn, formatNumber } from "@/core/lib/utils"
+import { cn } from "@/core/lib/utils"
 import type { HeroTotals } from "@/pages/home/hooks/useHeroTotals"
 import { Button } from "@/ui/components/button"
+import { RollingNumber } from "@/ui/components/RollingNumber"
 
 export function HeroTitle() {
     const { t } = useLanguage()
@@ -44,16 +45,16 @@ interface HeroStatsProps {
 }
 
 export function HeroStats({ totals, className }: HeroStatsProps) {
-    const { t, language } = useLanguage()
+    const { t } = useLanguage()
     return (
         <dl className={cn("grid grid-flow-col justify-between gap-x-3 sm:flex sm:justify-start sm:flex-wrap sm:gap-x-10 sm:gap-y-5", className)}>
-            <HeroStat label={t("hero.stats.servers")} value={formatNumber(language, totals.servers)} />
-            <HeroStat label={t("hero.stats.online")} value={formatNumber(language, totals.online)} isLive />
+            <HeroStat label={t("hero.stats.servers")} value={totals.servers} />
+            <HeroStat label={t("hero.stats.online")} value={totals.online} isLive />
         </dl>
     )
 }
 
-function HeroStat({ label, value, isLive = false }: { label: string; value: string; isLive?: boolean }) {
+function HeroStat({ label, value, isLive = false }: { label: string; value: number; isLive?: boolean }) {
     return (
         <div className="flex flex-col-reverse justify-end">
             <dt className="text-xs text-muted-foreground sm:text-sm">
@@ -62,7 +63,7 @@ function HeroStat({ label, value, isLive = false }: { label: string; value: stri
             </dt>
             <dd className="font-display text-2xl font-extrabold text-foreground tabular-nums sm:text-3xl">
                 {isLive && <LiveDot className="mr-1.5 align-middle sm:hidden" />}
-                {value}
+                <RollingNumber value={value} rollIn />
             </dd>
         </div>
     )

@@ -197,6 +197,17 @@
       "comparedTo": "em comparação com os {{days}} dias anteriores",
       "notEnoughData": "Dados insuficientes"
     },
+    "taupi": {
+      "label": "O que diz Taupi?",
+      "happy": { "title": "Taupi está contente", "reason": "{{growth}} de jogadores em 30 dias" },
+      "worried": { "title": "Taupi está preocupado", "reason": "{{growth}} de jogadores em 30 dias" },
+      "calm": { "title": "Taupi está tranquilo", "reason": "O número de jogadores está estável há 30 dias" },
+      "record": { "title": "Taupi está em festa", "reason": "Recorde batido nas últimas 24 h, com {{peak}} jogadores" },
+      "surprised": { "title": "Taupi está surpreso", "reason": "Os jogadores chegam de repente há uma hora" },
+      "sleepy": { "title": "Taupi cochila", "reason": "Poucos jogadores neste momento" },
+      "new": { "title": "Taupi está conhecendo este servidor", "reason": "Ele é acompanhado há menos de uma semana" },
+      "asleep": { "title": "Taupi dorme", "reason": "O servidor está offline" }
+    },
     "peakHours": {
       "title": "Horários de pico",
       "summary": "Pico habitual: {{hours}}, cerca de {{players}} jogadores",

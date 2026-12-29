@@ -15,14 +15,15 @@ import { ComparePeriodPicker } from "@/pages/server-detail/components/ComparePer
 import { StatsSection } from "@/pages/server-detail/components/StatsSection"
 import { GrowthSection } from "@/pages/server-detail/components/GrowthSection"
 import { PeakHoursSection } from "@/pages/server-detail/components/PeakHoursSection"
+import { TaupiStatus } from "@/pages/server-detail/components/TaupiStatus"
 import { AlertsSection } from "@/pages/server-detail/components/AlertsSection"
 import { Button } from "@/ui/components/button"
-import { Pic } from "@/ui/components/Pic"
+import { Taupi } from "@/ui/components/Taupi"
 import { ChartLoadingOverlay, ChartLoadingSpinner } from "@/ui/components/ChartLoadingOverlay"
 
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { computePlayerStats, getTimeRanges, getIntervals } from "@/core/lib/chartUtils"
-import { formatNumber } from "@/core/lib/utils"
+import { RollingNumber } from "@/ui/components/RollingNumber"
 
 import { ServerSidebar } from "@/pages/server-detail/components/ServerSidebar"
 import { PageContainer } from "@/ui/layout/PageContainer"
@@ -186,7 +187,7 @@ export default function ServerDetail() {
     if (!server) {
         return (
             <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
-                <Pic isOffline className="w-32" />
+                <Taupi mood="lost" className="w-32" />
                 <p className="text-destructive font-semibold">
                     {t("serverDetail.notFound")}
                 </p>
@@ -198,8 +199,6 @@ export default function ServerDetail() {
     }
 
     const isOnline = server.last_status === "online"
-    // Le Pic is as high as the current count next to the highest point of the period.
-    const activityLevel = periodMax ? (server.last_connected ?? 0) / periodMax : undefined
 
     return (
         <>
@@ -299,15 +298,21 @@ export default function ServerDetail() {
                         </div>
                     }
                     header={
-                        <h2 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xl font-bold tracking-tight">
-                            <Pic level={activityLevel} isOffline={!isOnline} className="w-12" />
-                            {t("serverDetail.playerHistory")}
-                            {isOnline && (
-                                <span className="text-muted-foreground font-sans text-sm font-normal tracking-normal">
-                                    {formatNumber(language, server.last_connected ?? 0)} {t("common.currentPlayers")}
-                                </span>
-                            )}
-                        </h2>
+                        <div className="flex items-center gap-3">
+                            <TaupiStatus
+                                server={server}
+                                periodMax={periodMax}
+                                records={records}
+                            />
+                            <h2 className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xl font-bold tracking-tight">
+                                {t("serverDetail.playerHistory")}
+                                {isOnline && (
+                                    <span className="text-muted-foreground font-sans text-sm font-normal tracking-normal">
+                                        <RollingNumber value={server.last_connected ?? 0} /> {t("common.currentPlayers")}
+                                    </span>
+                                )}
+                            </h2>
+                        </div>
                     }
                 />
 
