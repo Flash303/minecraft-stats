@@ -1,4 +1,5 @@
-import { addDays, differenceInCalendarDays } from "date-fns"
+import { addDays, differenceInCalendarDays, isSameDay, startOfDay } from "date-fns"
+import { SECOND_MS } from "@/core/lib/time"
 
 /** Time window in unix seconds, like record timestamps. */
 export interface TimeWindow {
@@ -27,6 +28,17 @@ export function resolveWindow(rangeMs: number, customRange: DateRange | undefine
     }
     const to = Math.floor(nowMs / 1000)
     return { from: to - Math.floor(rangeMs / 1000), to }
+}
+
+/** Custom range covering the local day of a date (unix seconds). */
+export function dayRange(date: number): { from: Date; to: Date } {
+    const day = startOfDay(date * SECOND_MS)
+    return { from: day, to: day }
+}
+
+export function isDayRange(range: DateRange | undefined, date: number): boolean {
+    const day = date * SECOND_MS
+    return !!range?.from && !!range.to && isSameDay(range.from, day) && isSameDay(range.to, day)
 }
 
 /**

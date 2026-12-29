@@ -355,12 +355,6 @@
   h3 {
     @apply font-display;
   }
-
-  /* uPlot Selection styling */
-  .u-select[style]:not([style*="left: 0px"][style*="width: 0px"][style*="top: 0px"][style*="height: 0px"]) {
-    background: color-mix(in srgb, var(--primary), transparent 85%) !important;
-    border: 1px solid color-mix(in srgb, var(--primary), transparent 40%) !important;
-  }
 }
 
 /* Chart hover marker: a capsule on the curve, and a thin line over the full
@@ -375,6 +369,106 @@
 .u-hz .u-wrap .u-cursor-x {
   margin-left: -1px;
   border-right: 2px solid color-mix(in srgb, var(--cursor-color, transparent) 50%, transparent);
+}
+
+/* All-time record on the curve (createRecordMarkerPlugin): a label on a stem. */
+.chart-record {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: chart-range-in 0.3s ease-out backwards;
+}
+.chart-record-point {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 12px;
+  height: 12px;
+  translate: -50% -50%;
+  border: 2px solid var(--card);
+  border-radius: 9999px;
+  background: var(--chart-1);
+}
+.chart-record-stem {
+  position: absolute;
+  left: var(--x);
+  bottom: calc(100% - var(--y));
+  width: 2px;
+  height: 16px;
+  margin-left: -1px;
+  background: var(--chart-1);
+}
+.chart-record-label {
+  position: absolute;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Period selected by dragging (createRangeSelectionPlugin): the chart fades
+   around it, and each end wears the hover marker. It replaces uPlot's own box
+   and cursor for the time of the drag. */
+.uplot .u-select {
+  background: none;
+}
+.u-over[data-selecting] > :is(.u-cursor-x, .u-cursor-pt, .chart-record) {
+  visibility: hidden;
+}
+.chart-range {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.chart-range-veil {
+  position: absolute;
+  inset-block: 0;
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  animation: chart-range-in 0.2s ease-out backwards;
+}
+.chart-range-edge {
+  position: absolute;
+  inset-block: 0;
+}
+.chart-range-line {
+  height: 100%;
+  width: 2px;
+  margin-left: -1px;
+  background: color-mix(in srgb, var(--cursor-color) 50%, transparent);
+}
+.chart-range-point {
+  position: absolute;
+  top: -11px;
+  left: -5px;
+  width: 10px;
+  height: 22px;
+  border: 2px solid var(--card);
+  border-radius: 9999px;
+  background-clip: padding-box !important;
+}
+.chart-range-label {
+  position: absolute;
+  top: -14px;
+  display: flex;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  animation: chart-range-in 0.2s ease-out backwards;
+}
+@keyframes chart-range-in {
+  from { opacity: 0; }
 }
 
 /*

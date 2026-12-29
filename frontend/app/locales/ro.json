@@ -208,6 +208,10 @@
       "new": { "title": "Taupi face cunoștință", "reason": "Serverul e urmărit de mai puțin de o săptămână" },
       "asleep": { "title": "Taupi doarme", "reason": "Serverul este offline" }
     },
+    "record": {
+      "title": "Record de jucători",
+      "view": "Vezi ziua aceea"
+    },
     "peakHours": {
       "title": "Ore de vârf",
       "summary": "Vârf obișnuit: {{hours}}, aproximativ {{players}} jucători",

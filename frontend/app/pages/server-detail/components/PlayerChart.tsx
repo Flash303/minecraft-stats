@@ -1,15 +1,14 @@
 /* eslint-disable react-hooks/refs */
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useMemo, useRef } from "react"
+import { useLayoutEffect, useMemo, useRef } from "react"
 import uPlot from "uplot"
 import UplotReact from "uplot-react"
 import "uplot/dist/uPlot.min.css"
 import { useTheme } from "@/core/hooks/useTheme"
-import { Button } from "@/ui/components/button"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { prepareSingleChartData, formatAxisTick, formatTooltipDateTime } from "@/core/lib/chartUtils"
 import { preparePeriodComparisonData } from "@/core/lib/periodChartData"
-import { formatNumber } from "@/core/lib/utils"
+import { cn, formatNumber } from "@/core/lib/utils"
 import {
     useChartResize,
     useTouchInteractPlugin,
@@ -17,6 +16,9 @@ import {
     cursorMarkerPlugin,
     cursorMarkerPoints,
     useChartZoomControls,
+    useRangeSelectionPlugin,
+    useRecordMarkerPlugin,
+    MIN_SELECTION_PX,
     makeXScaleRange,
     sizeChartToContainer,
     getChartHeight,
@@ -26,6 +28,7 @@ import {
 import { resolveToken, withAlpha } from "@/core/lib/theme-colors"
 import { ChartFrame } from "@/ui/components/ChartFrame"
 import { ClientOnly } from "@/ui/components/ClientOnly"
+import { RateLimitNotice } from "@/ui/components/RateLimitNotice"
 
 export interface ChartComparison {
     /** Records already aligned on the main period's time axis. */
@@ -48,15 +51,19 @@ interface PlayerChartProps {
     header?: React.ReactNode
     timeSelector?: React.ReactNode
     zoomResetId?: string
+    /** Changing this value draws the curve again from left to right. */
+    drawId?: string
     isRateLimited?: boolean
     onRetry?: () => void
     isLoading?: boolean
     overlay?: React.ReactNode
     comparison?: ChartComparison
     notice?: React.ReactNode
+    /** All-time record, pointed at when the period shows it. Date in unix seconds. */
+    record?: { date: number; players: number }
 }
 
-export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRangeChange, onZoomChange, header, timeSelector, zoomResetId, isRateLimited, onRetry, isLoading, overlay, comparison, notice }: PlayerChartProps) {
+export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRangeChange, onZoomChange, header, timeSelector, zoomResetId, drawId, isRateLimited, onRetry, isLoading, overlay, comparison, notice, record }: PlayerChartProps) {
     const { theme } = useTheme()
     const { language, t } = useLanguage()
     const chartRef = useRef<uPlot | null>(null)
@@ -112,6 +119,11 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
     const ensureOneSeriesVisiblePlugin = useEnsureOneSeriesVisiblePlugin()
 
     const touchInteractPlugin = useTouchInteractPlugin()
+    const rangeSelectionPlugin = useRangeSelectionPlugin(language)
+    const recordMarkerPlugin = useRecordMarkerPlugin(
+        record?.date,
+        `${t("profile.servers.record")} · ${formatNumber(language, record?.players ?? 0)}`
+    )
 
     const { isZoomed, scaleHookPlugin, resetZoom: handleResetZoom } = useChartZoomControls({
         chartRef,
@@ -120,6 +132,19 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
         onZoomChange,
         onVisibleRangeChange,
     })
+
+    const curveRef = useRef<HTMLDivElement | null>(null)
+    const drawnId = useRef(drawId)
+    useLayoutEffect(() => {
+        const curve = curveRef.current
+        if (drawnId.current === drawId) return
+        drawnId.current = drawId
+        if (!curve) return
+        // Reading the layout in between makes the browser restart the animation.
+        curve.classList.remove("curve-draw")
+        void curve.offsetWidth
+        curve.classList.add("curve-draw")
+    }, [drawId])
 
     const hasData = data.length > 0 || (comparisonData?.length ?? 0) > 0
     const options = useMemo(() => {
@@ -135,13 +160,14 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
             width: 800,
             height: getChartHeight(),
             padding: spacing.padding,
-            plugins: [tooltipPlugin, scaleHookPlugin, ensureOneSeriesVisiblePlugin, touchInteractPlugin, cursorMarkerPlugin],
+            plugins: [tooltipPlugin, scaleHookPlugin, ensureOneSeriesVisiblePlugin, touchInteractPlugin, cursorMarkerPlugin, recordMarkerPlugin, rangeSelectionPlugin],
             cursor: {
                 y: false,
                 points: cursorMarkerPoints,
                 drag: { 
                     x: typeof window !== "undefined" ? window.innerWidth >= 640 : true, 
                     y: false, 
+                    dist: MIN_SELECTION_PX,
                     setScale: typeof window !== "undefined" ? window.innerWidth >= 640 : true 
                 }
             },
@@ -204,17 +230,16 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                 }])
             ]
         } as uPlot.Options
-    }, [theme, tooltipPlugin, touchInteractPlugin, language, t, hasData, mainLabel, comparisonLabel])
+    }, [theme, tooltipPlugin, touchInteractPlugin, rangeSelectionPlugin, recordMarkerPlugin, language, t, hasData, mainLabel, comparisonLabel])
 
     const toolbar = (
         // The header outgrows the controls on a shared line; once wrapped, the controls fill their own line.
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
             <div className="min-w-0 grow-[999]">{header}</div>
-            {hasData && (
-                <span className="text-xs text-muted-foreground whitespace-nowrap">
-                    {t("common.pointsCount", { count: String(data.length) })}
-                </span>
-            )}
+            {/* Keeps its place while loading: it fills a line of its own on phones. */}
+            <span className={cn("text-xs text-muted-foreground whitespace-nowrap", !hasData && "invisible")}>
+                {t("common.pointsCount", { count: String(data.length) })}
+            </span>
             {timeSelector && <div className="max-w-full grow">{timeSelector}</div>}
         </div>
     )
@@ -225,30 +250,15 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                 {toolbar}
                 {notice}
                 <ChartFrame overlay={overlay} hasChart={false}>
-                    <div className="flex min-h-[420px] items-center justify-center sm:min-h-[482px]">
+                    <div className="absolute inset-0 flex items-center justify-center">
                         {!isLoading && (
-                            <div className="w-full flex items-center justify-center">
-                                {isRateLimited ? (
-                                    <div className="flex flex-col items-center gap-3 py-4 text-center">
-                                        <p className="text-muted-foreground font-medium">
-                                            {t("common.rateLimited")}
-                                        </p>
-                                        {onRetry && (
-                                            <Button
-                                                variant="outline"
-                                                size="sm"
-                                                onClick={onRetry}
-                                            >
-                                                {t("common.retry")}
-                                            </Button>
-                                        )}
-                                    </div>
-                                ) : (
-                                    <p className="text-center py-4 text-muted-foreground font-medium">
-                                        {t("common.noDataForRange")}
-                                    </p>
-                                )}
-                            </div>
+                            isRateLimited ? (
+                                <RateLimitNotice onRetry={onRetry} />
+                            ) : (
+                                <p className="text-center py-4 text-muted-foreground font-medium">
+                                    {t("common.noDataForRange")}
+                                </p>
+                            )
                         )}
                     </div>
                 </ChartFrame>
@@ -270,7 +280,7 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
                 onResetZoom={handleResetZoom}
             >
                 <ClientOnly fallback={<div style={{ height: options.height }} className="w-full" />}>
-                    <div className="curve-draw">
+                    <div ref={curveRef} className="curve-draw">
                         <UplotReact
                             options={options}
                             data={chartData}

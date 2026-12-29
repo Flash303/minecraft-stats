@@ -208,6 +208,10 @@
       "new": { "title": "Taupi가 알아가는 중입니다", "reason": "이 서버를 추적한 지 일주일이 안 됐습니다" },
       "asleep": { "title": "Taupi가 자고 있습니다", "reason": "서버가 오프라인입니다" }
     },
+    "record": {
+      "title": "최다 플레이어 기록",
+      "view": "이 날 보기"
+    },
     "peakHours": {
       "title": "피크 시간대",
       "summary": "일반적인 피크: {{hours}}, 약 {{players}}명",

@@ -208,6 +208,10 @@
       "new": { "title": "Taupi עושה היכרות", "reason": "השרת במעקב פחות משבוע" },
       "asleep": { "title": "Taupi ישן", "reason": "השרת לא מקוון" }
     },
+    "record": {
+      "title": "שיא שחקנים",
+      "view": "הצגת היום הזה"
+    },
     "peakHours": {
       "title": "שעות עומס",
       "summary": "שיא רגיל: {{hours}}, כ-{{players}} שחקנים",

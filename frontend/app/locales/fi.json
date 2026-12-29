@@ -208,6 +208,10 @@
       "new": { "title": "Taupi tutustuu", "reason": "Palvelinta on seurattu alle viikon" },
       "asleep": { "title": "Taupi nukkuu", "reason": "Palvelin on offline-tilassa" }
     },
+    "record": {
+      "title": "Pelaajaennätys",
+      "view": "Näytä tämä päivä"
+    },
     "peakHours": {
       "title": "Ruuhka-ajat",
       "summary": "Tavallinen huippu: {{hours}}, noin {{players}} pelaajaa",

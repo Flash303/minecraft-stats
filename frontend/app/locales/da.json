@@ -208,6 +208,10 @@
       "new": { "title": "Taupi lærer serveren at kende", "reason": "Den har været fulgt i under en uge" },
       "asleep": { "title": "Taupi sover", "reason": "Serveren er offline" }
     },
+    "record": {
+      "title": "Spillerrekord",
+      "view": "Se denne dag"
+    },
     "peakHours": {
       "title": "Spidsbelastning",
       "summary": "Typisk højdepunkt: {{hours}}, omkring {{players}} spillere",

@@ -47,17 +47,22 @@ export function usePeriodComparison(
 
     const shift = window ? period.from - window.from : 0
 
-    const records = useMemo(() => {
-        if (!data || !window) return EMPTY_RECORDS
-        const inWindow = data.filter((r) => r.date >= window.from && r.date <= window.to)
-        return averageByInterval(inWindow, intervalMs).map((r) => ({ date: r.date + shift, value: r.value }))
-    }, [data, window, intervalMs, shift])
+    // Pings keep their own dates: only the points of the chart are aligned.
+    const pings = useMemo(
+        () => data && window ? data.filter((r) => r.date >= window.from && r.date <= window.to) : EMPTY_RECORDS,
+        [data, window]
+    )
+    const records = useMemo(
+        () => averageByInterval(pings, intervalMs).map((r) => ({ date: r.date + shift, value: r.value })),
+        [pings, intervalMs, shift]
+    )
 
     if (!window) return undefined
     return {
         window,
         shift,
         records,
+        pings,
         isLoading: isPending,
         isRateLimited: isRateLimitError(error),
         retry: () => void refetch()

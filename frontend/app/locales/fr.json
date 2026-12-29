@@ -208,6 +208,10 @@
       "new": { "title": "Taupi découvre", "reason": "Serveur suivi depuis moins d'une semaine" },
       "asleep": { "title": "Taupi dort", "reason": "Serveur hors ligne" }
     },
+    "record": {
+      "title": "Record de joueurs",
+      "view": "Voir ce jour"
+    },
     "peakHours": {
       "title": "Heures d'affluence",
       "summary": "Pic habituel : {{hours}}, environ {{players}} joueurs",

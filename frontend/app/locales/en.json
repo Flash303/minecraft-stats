@@ -208,6 +208,10 @@
       "new": { "title": "Taupi is getting to know this server", "reason": "It has been tracked for less than a week" },
       "asleep": { "title": "Taupi is asleep", "reason": "The server is offline" }
     },
+    "record": {
+      "title": "Player record",
+      "view": "See that day"
+    },
     "peakHours": {
       "title": "Peak hours",
       "summary": "Usual peak: {{hours}}, around {{players}} players",

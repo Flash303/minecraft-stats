@@ -1,11 +1,12 @@
 import { cn, formatNumber } from "@/core/lib/utils"
 
 interface StatsSectionProps {
+    /** Undefined while loading: the cards keep their place. */
     stats: {
         max: number
         min: number
         avg: number
-    }
+    } | undefined
     /** Dates shown in the title, to tell compared periods apart. */
     period?: string
     language: string | null | undefined
@@ -14,9 +15,9 @@ interface StatsSectionProps {
 
 export function StatsSection({ stats, period, language, t }: StatsSectionProps) {
     const figures = [
-        { label: t("common.stats.average"), value: stats.avg, dot: "bg-primary" },
-        { label: t("common.stats.max"), value: stats.max, dot: "bg-success" },
-        { label: t("common.stats.min"), value: stats.min, dot: "bg-destructive" }
+        { label: t("common.stats.average"), value: stats?.avg, dot: "bg-primary" },
+        { label: t("common.stats.max"), value: stats?.max, dot: "bg-success" },
+        { label: t("common.stats.min"), value: stats?.min, dot: "bg-destructive" }
     ]
 
     return (
@@ -32,7 +33,7 @@ export function StatsSection({ stats, period, language, t }: StatsSectionProps) 
                             {label}
                         </dt>
                         <dd className="font-display text-3xl font-extrabold text-foreground tabular-nums">
-                            {formatNumber(language, value)}
+                            {value === undefined ? <span className="invisible">0</span> : formatNumber(language, value)}
                         </dd>
                     </div>
                 ))}

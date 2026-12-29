@@ -208,6 +208,10 @@
       "new": { "title": "Taupi fa conoscenza", "reason": "Questo server è seguito da meno di una settimana" },
       "asleep": { "title": "Taupi dorme", "reason": "Il server è offline" }
     },
+    "record": {
+      "title": "Record di giocatori",
+      "view": "Vedi quel giorno"
+    },
     "peakHours": {
       "title": "Ore di punta",
       "summary": "Picco abituale: {{hours}}, circa {{players}} giocatori",

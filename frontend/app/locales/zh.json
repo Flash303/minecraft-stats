@@ -208,6 +208,10 @@
       "new": { "title": "Taupi 正在熟悉这台服务器", "reason": "跟踪还不到一周" },
       "asleep": { "title": "Taupi 在睡觉", "reason": "服务器已离线" }
     },
+    "record": {
+      "title": "玩家数纪录",
+      "view": "查看当天"
+    },
     "peakHours": {
       "title": "高峰时段",
       "summary": "通常高峰：{{hours}}，约 {{players}} 名玩家",
