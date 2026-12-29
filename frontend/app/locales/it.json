@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "Es.: 10",
     "addAlert": "Aggiungi Avviso",
     "delete": "Elimina",
+    "rules": {
+      "status_to_offline": "Va offline",
+      "status_to_online": "Torna online",
+      "player_above": "Supera {{count}} giocatori",
+      "player_below": "Scende sotto {{count}} giocatori"
+    },
     "types": {
-      "status_to_offline": "Il server va Offline (Online -> Offline)",
-      "status_to_online": "Il server va Online (Offline -> Online)",
       "player_above": "Il numero di giocatori supera X",
       "player_below": "Il numero di giocatori scende sotto X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "Avviso/i attivo/i",
     "serversCount": "Server",
     "noAlertsGlobal": "Nessun avviso attivo sui tuoi server.",
-    "alertForServer": "Avviso per il server",
     "deleteAlert": "Elimina avviso",
     "tabs": {
       "servers": "I miei Server",
@@ -482,8 +485,7 @@
       "settings": "Impostazioni"
     },
     "servers": {
-      "title": "I tuoi server",
-      "description": "Gestisci i server Minecraft che hai aggiunto.",
+      "record": "Record",
       "noServersTitle": "Nessun server",
       "noServersDescription": "Non hai ancora aggiunto alcun server.",
       "searchPlaceholder": "Cerca tra i tuoi server...",
@@ -496,12 +498,11 @@
       "renameSave": "Salva"
     },
     "alerts": {
-      "pushTitle": "Notifiche Push",
-      "pushDescription": "Ricevi avvisi in tempo reale su questo dispositivo quando i tuoi server superano determinate soglie.",
-      "pushEnabled": "Abilitato",
       "pushDisable": "Disabilita",
       "pushEnable": "Abilita",
-      "configuredAlerts": "Regole di avviso configurate"
+      "watching": { "title": "Taupi fa la guardia", "reason": "I tuoi avvisi arrivano su questo dispositivo." },
+      "sleeping": { "title": "Taupi dorme", "reason": "Attiva le notifiche per ricevere i tuoi avvisi su questo dispositivo." },
+      "emptyHint": "Clicca sulla campana di uno dei tuoi server per crearne uno."
     }
   },
   "toast": {

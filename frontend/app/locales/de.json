@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "Z. B. 10",
     "addAlert": "Warnung hinzufügen",
     "delete": "Löschen",
+    "rules": {
+      "status_to_offline": "Geht offline",
+      "status_to_online": "Ist wieder online",
+      "player_above": "Über {{count}} Spieler",
+      "player_below": "Unter {{count}} Spieler"
+    },
     "types": {
-      "status_to_offline": "Server geht offline (Online -> Offline)",
-      "status_to_online": "Server geht online (Offline -> Online)",
       "player_above": "Spielerzahl steigt über X",
       "player_below": "Spielerzahl fällt unter X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "Aktive Warnung(en)",
     "serversCount": "Server",
     "noAlertsGlobal": "Keine aktiven Warnungen für Ihre Server.",
-    "alertForServer": "Warnung für Server",
     "deleteAlert": "Warnung löschen",
     "tabs": {
       "servers": "Meine Server",
@@ -482,8 +485,7 @@
       "settings": "Einstellungen"
     },
     "servers": {
-      "title": "Ihre Server",
-      "description": "Verwalten Sie die Minecraft-Server, die Sie hinzugefügt haben.",
+      "record": "Rekord",
       "noServersTitle": "Keine Server",
       "noServersDescription": "Sie haben noch keinen Server hinzugefügt.",
       "searchPlaceholder": "Suchen Sie in Ihren Servern...",
@@ -496,12 +498,11 @@
       "renameSave": "Speichern"
     },
     "alerts": {
-      "pushTitle": "Push-Benachrichtigungen",
-      "pushDescription": "Erhalten Sie Echtzeitwarnungen auf diesem Gerät, wenn Ihre Server bestimmte Grenzwerte überschreiten.",
-      "pushEnabled": "Aktiviert",
       "pushDisable": "Deaktivieren",
       "pushEnable": "Aktivieren",
-      "configuredAlerts": "Konfigurierte Warnregeln"
+      "watching": { "title": "Taupi hält Wache", "reason": "Deine Warnungen kommen auf diesem Gerät an." },
+      "sleeping": { "title": "Taupi schläft", "reason": "Aktiviere die Benachrichtigungen, um deine Warnungen auf diesem Gerät zu erhalten." },
+      "emptyHint": "Klicke auf die Glocke eines deiner Server, um eine zu erstellen."
     }
   },
   "toast": {

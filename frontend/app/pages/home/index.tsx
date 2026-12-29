@@ -162,7 +162,7 @@ function ServerListContent({ initialServers }: { initialServers: Server[] }) {
     const refreshing = isFetching
 
     const { tab, setTab, filters, setFilters, sort, direction, setSort, page, resetPage, buildPageHref } =
-        useServerListParams({ isAdmin })
+        useServerListParams({ canSeeHidden: isAdmin })
 
     useEffect(() => {
         if (searchQuery) resetPage()

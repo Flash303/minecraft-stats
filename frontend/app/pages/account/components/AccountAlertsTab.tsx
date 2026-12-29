@@ -1,132 +1,138 @@
-import { Button } from "@/ui/components/button";
-import { ShieldAlert, CheckCircle2, BellOff, Bell, Trash2 } from "lucide-react";
-import type { Alert } from "@/core/lib/api";
+import { Bell, BellOff, Plus } from "lucide-react"
+import { Link } from "react-router"
+import { useLanguage } from "@/core/contexts/LanguageContext"
+import type { useWebPush } from "@/core/hooks/useWebPush"
+import type { Alert, Server } from "@/core/lib/api"
+import { cn, formatNumber } from "@/core/lib/utils"
+import { AlertRules } from "@/ui/alerts/AlertRules"
+import { Button } from "@/ui/components/button"
+import { ServerIcon } from "@/ui/components/ServerIcon"
+import { Taupi } from "@/ui/components/Taupi"
+import { ServerAlertsDialog, type AlertActions } from "./ServerAlertsDialog"
 
-interface ExtendedAlert extends Alert {
-    serverId: number;
-    serverName: string;
+interface AccountAlertsTabProps extends AlertActions {
+    push: ReturnType<typeof useWebPush>
+    loading: boolean
+    alertsByServer: ReadonlyMap<number, Alert[]>
+    /** Every known server: alerts can also watch the servers of other people. */
+    serversById: ReadonlyMap<number, Server>
 }
 
-interface AccountAlertsTabProps {
-    t: (key: string, options?: Record<string, string>) => string;
-    isPushSupported: boolean;
-    checkingSubscription: boolean;
-    isSubscribed: boolean;
-    actionLoading: boolean;
-    handleUnsubscribe: () => void;
-    handleSubscribe: () => void;
-    allAlerts: ExtendedAlert[];
-    handleDeleteAlert: (id: number) => void;
-}
+export function AccountAlertsTab({ push, loading, alertsByServer, serversById, ...alertActions }: AccountAlertsTabProps) {
+    const { t } = useLanguage()
+    const groups = [...alertsByServer]
+        .map(([serverId, alerts]) => ({ serverId, alerts, server: serversById.get(serverId) }))
+        .sort((a, b) => (a.server?.name ?? "").localeCompare(b.server?.name ?? ""))
 
-export function AccountAlertsTab({
-    t,
-    isPushSupported,
-    checkingSubscription,
-    isSubscribed,
-    actionLoading,
-    handleUnsubscribe,
-    handleSubscribe,
-    allAlerts,
-    handleDeleteAlert
-}: AccountAlertsTabProps) {
     return (
-        <div className="space-y-8">
-            {/* Push Settings — full page width, side space comes from the
-                page gutters (roomy on desktop, minimal on mobile). */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-5">
-                <div>
-                    <h2 className="text-lg font-semibold text-foreground">{t("profile.alerts.pushTitle")}</h2>
-                    <p className="text-sm text-muted-foreground mt-1 max-w-xl">
-                        {t("profile.alerts.pushDescription")}
+        <div className="flex flex-col gap-6">
+            <PushCard push={push} />
+
+            {groups.length > 0 ? (
+                <div className="grid items-start gap-4 md:grid-cols-2 lg:gap-6">
+                    {groups.map((group) => (
+                        <ServerAlertsCard key={group.serverId} {...group} {...alertActions} />
+                    ))}
+                </div>
+            ) : loading ? (
+                <div className="grid animate-pulse gap-4 md:grid-cols-2 lg:gap-6">
+                    <div className="h-48 rounded-2xl border bg-card" />
+                    <div className="h-48 rounded-2xl border bg-card" />
+                </div>
+            ) : (
+                <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed px-4 py-12 text-center">
+                    <div>
+                        <h2 className="text-lg font-bold text-foreground">{t("profile.noAlertsGlobal")}</h2>
+                        <p className="mt-1 text-sm text-muted-foreground">{t("profile.alerts.emptyHint")}</p>
+                    </div>
+                    <Button asChild variant="outline" size="lg">
+                        <Link to="/account/servers">{t("profile.tabs.servers")}</Link>
+                    </Button>
+                </div>
+            )}
+        </div>
+    )
+}
+
+/** Taupi stands guard once the alerts can reach this device. */
+function PushCard({ push }: { push: AccountAlertsTabProps["push"] }) {
+    const { t } = useLanguage()
+    const { isPushSupported, isSubscribed, checkingSubscription, actionLoading, handleSubscribe, handleUnsubscribe } = push
+    const state = isSubscribed ? "watching" : "sleeping"
+    const isChecking = isPushSupported && checkingSubscription
+
+    return (
+        <section className="flex flex-col gap-5 rounded-2xl border bg-card p-5 shadow-card sm:flex-row sm:items-center sm:p-6">
+            <div className={cn("flex min-w-0 flex-1 items-center gap-4 transition-opacity sm:gap-5", isChecking && "opacity-0")}>
+                <Taupi mood={isSubscribed ? "alert" : "asleep"} className="w-20 sm:w-24" />
+                <div className="min-w-0">
+                    <h2 className="text-lg font-bold text-foreground">{t(`profile.alerts.${state}.title`)}</h2>
+                    <p className="text-sm text-muted-foreground">
+                        {isPushSupported ? t(`profile.alerts.${state}.reason`) : t("alerts.pushNotSupported")}
                     </p>
                 </div>
+            </div>
+            {isPushSupported && !isChecking && (
+                <Button
+                    size="lg"
+                    variant={isSubscribed ? "outline" : "default"}
+                    className="cursor-pointer"
+                    onClick={isSubscribed ? handleUnsubscribe : handleSubscribe}
+                    disabled={actionLoading}
+                >
+                    {isSubscribed ? <BellOff /> : <Bell />}
+                    {t(isSubscribed ? "profile.alerts.pushDisable" : "profile.alerts.pushEnable")}
+                </Button>
+            )}
+        </section>
+    )
+}
 
-                <div className="shrink-0 flex items-center justify-start sm:justify-end">
-                    {!isPushSupported ? (
-                        <span className="text-xs text-muted-foreground flex items-center gap-1.5 font-medium">
-                            <ShieldAlert className="h-3.5 w-3.5" />
-                            {t("alerts.pushNotSupported")}
-                        </span>
-                    ) : checkingSubscription ? (
-                        <div className="h-8 w-24 bg-muted animate-pulse rounded-md" />
-                    ) : isSubscribed ? (
-                        <div className="flex items-center gap-3">
-                            <span className="text-xs text-success flex items-center gap-1.5 font-medium">
-                                <CheckCircle2 className="h-3.5 w-3.5" />
-                                {t("profile.alerts.pushEnabled")}
-                            </span>
-                            <Button 
-                                variant="ghost" 
-                                size="sm"
-                                className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 h-8"
-                                onClick={handleUnsubscribe} 
-                                disabled={actionLoading}
-                            >
-                                <BellOff className="h-4 w-4 mr-1.5" />
-                                {t("profile.alerts.pushDisable")}
-                            </Button>
-                        </div>
-                    ) : (
-                        <Button 
-                            variant="outline"
-                            size="sm"
-                            className="h-8"
-                            onClick={handleSubscribe} 
-                            disabled={actionLoading}
-                        >
-                            <Bell className="h-4 w-4 mr-1.5" />
-                            {t("profile.alerts.pushEnable")}
-                        </Button>
+interface ServerAlertsCardProps extends AlertActions {
+    serverId: number
+    server: Server | undefined
+    alerts: Alert[]
+}
+
+function ServerAlertsCard({ serverId, server, alerts, ...alertActions }: ServerAlertsCardProps) {
+    const { t, language } = useLanguage()
+    const name = server?.name ?? `${t("rankings.server")} #${serverId}`
+    const isOnline = server?.last_status === "online"
+
+    return (
+        <section className="rounded-2xl border bg-card p-5 pb-3 shadow-card">
+            <div className="flex items-center gap-3 border-b pb-4">
+                <ServerIcon serverId={serverId} className="size-11 shrink-0 rounded-xl object-cover" />
+                <div className="min-w-0 flex-1">
+                    <h2 className="truncate font-bold tracking-tight">
+                        <Link to={`/server/${serverId}`} prefetch="intent" className="text-foreground transition-colors hover:text-primary">
+                            {name}
+                        </Link>
+                    </h2>
+                    {server && (
+                        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                            <span className={cn("size-2 shrink-0 rounded-full", isOnline ? "bg-success" : "bg-destructive")} />
+                            {isOnline
+                                ? `${formatNumber(language, server.last_connected ?? 0)} ${t("common.players")}`
+                                : t("common.offline")}
+                        </p>
                     )}
                 </div>
+                <ServerAlertsDialog serverId={serverId} serverName={name} alerts={alerts} {...alertActions}>
+                    <Button
+                        variant="outline"
+                        size="icon"
+                        title={t("alerts.addAlert")}
+                        aria-label={`${t("alerts.addAlert")} : ${name}`}
+                        className="size-11 cursor-pointer"
+                    >
+                        <Plus />
+                    </Button>
+                </ServerAlertsDialog>
             </div>
-
-            {/* Configured Alerts List — same full-width rule as the push section */}
-            <div>
-                <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-sm font-medium text-foreground">{t("profile.alerts.configuredAlerts")}</h3>
-                </div>
-                
-                {allAlerts.length === 0 ? (
-                    <div className="py-12 border-2 border-dashed border-border/60 rounded-xl flex flex-col items-center justify-center text-center text-muted-foreground">
-                        <p className="text-sm">{t("profile.noAlertsGlobal")}</p>
-                    </div>
-                ) : (
-                    <div className="flex flex-col gap-2.5">
-                        {allAlerts.map((alert) => (
-                            <div 
-                                key={alert.id} 
-                                className="group flex items-center justify-between gap-3 p-4 bg-card rounded-2xl border shadow-card transition-colors hover:bg-muted/60"
-                            >
-                                <div className="flex min-w-0 flex-1 flex-col">
-                                    <span className="mb-1 truncate text-xs text-muted-foreground">
-                                        {t("profile.alertForServer")} : <strong className="ml-1 text-foreground">{alert.serverName}</strong>
-                                    </span>
-                                    <span className="text-sm font-medium text-foreground">
-                                        {t(`alerts.types.${alert.alert_type}`)}
-                                    </span>
-                                    {(alert.alert_type === "player_above" || alert.alert_type === "player_below") && (
-                                        <span className="text-xs text-muted-foreground mt-1">
-                                            {t("alerts.thresholdLabel")} : <strong className="text-foreground font-medium px-1.5 py-0.5 bg-muted/70 rounded ml-1">{alert.player_threshold}</strong>
-                                        </span>
-                                    )}
-                                </div>
-                                <Button 
-                                    variant="ghost" 
-                                    size="icon" 
-                                    className="h-9 w-9 shrink-0 text-muted-foreground opacity-100 transition-opacity hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
-                                    title={t("profile.deleteAlert")}
-                                    aria-label={t("profile.deleteAlert")}
-                                    onClick={() => handleDeleteAlert(alert.id)}
-                                >
-                                    <Trash2 className="h-4 w-4" />
-                                </Button>
-                            </div>
-                        ))}
-                    </div>
-                )}
+            <div className="pt-2">
+                <AlertRules alerts={alerts} onDelete={alertActions.onAlertDeleted} />
             </div>
-        </div>
-    );
+        </section>
+    )
 }

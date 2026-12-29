@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "E.g. 10",
     "addAlert": "Add Alert",
     "delete": "Delete",
+    "rules": {
+      "status_to_offline": "Goes offline",
+      "status_to_online": "Comes back online",
+      "player_above": "Goes above {{count}} players",
+      "player_below": "Drops below {{count}} players"
+    },
     "types": {
-      "status_to_offline": "Server goes Offline (Online -> Offline)",
-      "status_to_online": "Server goes Online (Offline -> Online)",
       "player_above": "Player count goes above X",
       "player_below": "Player count goes below X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "Active alert(s)",
     "serversCount": "Server(s)",
     "noAlertsGlobal": "No active alerts on your servers.",
-    "alertForServer": "Alert for server",
     "deleteAlert": "Delete alert",
     "tabs": {
       "servers": "My Servers",
@@ -482,8 +485,7 @@
       "settings": "Settings"
     },
     "servers": {
-      "title": "Your servers",
-      "description": "Manage the Minecraft servers you've added.",
+      "record": "Record",
       "noServersTitle": "No servers",
       "noServersDescription": "You haven't added any server yet.",
       "searchPlaceholder": "Search among your servers...",
@@ -496,12 +498,11 @@
       "renameSave": "Save"
     },
     "alerts": {
-      "pushTitle": "Push Notifications",
-      "pushDescription": "Receive real-time alerts on this device when your servers cross certain thresholds.",
-      "pushEnabled": "Enabled",
       "pushDisable": "Disable",
       "pushEnable": "Enable",
-      "configuredAlerts": "Configured alert rules"
+      "watching": { "title": "Taupi is on watch", "reason": "Your alerts reach this device." },
+      "sleeping": { "title": "Taupi is asleep", "reason": "Turn on notifications to get your alerts on this device." },
+      "emptyHint": "Click the bell of one of your servers to create one."
     }
   },
   "toast": {

@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "Np.: 10",
     "addAlert": "Dodaj Alert",
     "delete": "Usuń",
+    "rules": {
+      "status_to_offline": "Przechodzi w tryb offline",
+      "status_to_online": "Wraca online",
+      "player_above": "Przekracza {{count}} graczy",
+      "player_below": "Spada poniżej {{count}} graczy"
+    },
     "types": {
-      "status_to_offline": "Serwer przechodzi Offline (Online -> Offline)",
-      "status_to_online": "Serwer przechodzi Online (Offline -> Online)",
       "player_above": "Liczba graczy przekracza X",
       "player_below": "Liczba graczy spada poniżej X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "Aktywne alerty",
     "serversCount": "Serwery",
     "noAlertsGlobal": "Brak aktywnych alertów na Twoich serwerach.",
-    "alertForServer": "Alert dla serwera",
     "deleteAlert": "Usuń alert",
     "tabs": {
       "servers": "Moje Serwery",
@@ -482,8 +485,7 @@
       "settings": "Ustawienia"
     },
     "servers": {
-      "title": "Twoje serwery",
-      "description": "Zarządzaj serwerami Minecraft, które dodałeś.",
+      "record": "Rekord",
       "noServersTitle": "Brak serwerów",
       "noServersDescription": "Nie dodałeś jeszcze żadnego serwera.",
       "searchPlaceholder": "Szukaj wśród swoich serwerów...",
@@ -496,12 +498,11 @@
       "renameSave": "Zapisz"
     },
     "alerts": {
-      "pushTitle": "Powiadomienia Push",
-      "pushDescription": "Otrzymuj alerty w czasie rzeczywistym na tym urządzeniu, gdy Twoje serwery przekroczą określone progi.",
-      "pushEnabled": "Włączone",
       "pushDisable": "Wyłącz",
       "pushEnable": "Włącz",
-      "configuredAlerts": "Skonfigurowane reguły alertów"
+      "watching": { "title": "Taupi stoi na straży", "reason": "Twoje alerty docierają na to urządzenie." },
+      "sleeping": { "title": "Taupi śpi", "reason": "Włącz powiadomienia, aby otrzymywać alerty na tym urządzeniu." },
+      "emptyHint": "Kliknij dzwonek przy jednym ze swoich serwerów, aby go utworzyć."
     }
   },
   "toast": {

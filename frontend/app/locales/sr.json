@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "Npr. 10",
     "addAlert": "Dodaj obaveštenje",
     "delete": "Obriši",
+    "rules": {
+      "status_to_offline": "Prelazi van mreže",
+      "status_to_online": "Ponovo je na mreži",
+      "player_above": "Prelazi {{count}} igrača",
+      "player_below": "Pada ispod {{count}} igrača"
+    },
     "types": {
-      "status_to_offline": "Prelazak u offline (Online -> Offline)",
-      "status_to_online": "Povratak online (Offline -> Online)",
       "player_above": "Broj igrača iznad X",
       "player_below": "Broj igrača ispod X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "Aktivnih obaveštenja",
     "serversCount": "Servera",
     "noAlertsGlobal": "Nema aktivnih obaveštenja na tvojim serverima.",
-    "alertForServer": "Obaveštenje za server",
     "deleteAlert": "Obriši obaveštenje",
     "tabs": {
       "servers": "Moji serveri",
@@ -482,8 +485,7 @@
       "settings": "Podešavanja"
     },
     "servers": {
-      "title": "Tvoji serveri",
-      "description": "Upravljaj Minecraft serverima koje si dodao.",
+      "record": "Rekord",
       "noServersTitle": "Nema servera",
       "noServersDescription": "Još nisi dodao nijedan server.",
       "searchPlaceholder": "Pretraži među svojim serverima...",
@@ -496,12 +498,11 @@
       "renameSave": "Sačuvaj"
     },
     "alerts": {
-      "pushTitle": "Push notifikacije",
-      "pushDescription": "Primaj obaveštenja u realnom vremenu na ovaj uređaj kada tvoji serveri pređu određene pragove.",
-      "pushEnabled": "Omogućeno",
       "pushDisable": "Onemogući",
       "pushEnable": "Omogući",
-      "configuredAlerts": "Podešena pravila obaveštenja"
+      "watching": { "title": "Taupi je na straži", "reason": "Tvoja upozorenja stižu na ovaj uređaj." },
+      "sleeping": { "title": "Taupi spava", "reason": "Uključi obaveštenja da bi primao upozorenja na ovom uređaju." },
+      "emptyHint": "Klikni na zvono jednog od svojih servera da napraviš upozorenje."
     }
   },
   "toast": {

@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useSyncExternalStore } from "react";
 import { fetchVapidKey, subscribeDevice, unsubscribeDevice } from "@/core/lib/api";
 import { useToast } from "@/core/hooks/useToast";
 import { useLanguage } from "@/core/contexts/LanguageContext";
@@ -21,7 +21,12 @@ function urlBase64ToUint8Array(base64String: string) {
 export function useWebPush(getToken: () => Promise<string | null>) {
     const { showToast } = useToast();
     const { t } = useLanguage();
-    const isPushSupported = "serviceWorker" in navigator && "PushManager" in window;
+    // The server cannot know: it assumes yes, like the first client render.
+    const isPushSupported = useSyncExternalStore(
+        () => () => {},
+        () => "serviceWorker" in navigator && "PushManager" in window,
+        () => true
+    );
     const [isSubscribed, setIsSubscribed] = useState(false);
     const [checkingSubscription, setCheckingSubscription] = useState(true);
     const [actionLoading, setActionLoading] = useState(false);

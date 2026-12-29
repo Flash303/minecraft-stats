@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react"
-import { useSearchParams } from "react-router"
+import { useLocation, useSearchParams } from "react-router"
 import {
     parseFilters,
     SORT_FIELDS,
@@ -11,12 +11,13 @@ import {
 } from "@/core/lib/server-filters"
 
 /** Tab, filters, sort and page of the server list, all stored in the URL. */
-export function useServerListParams({ isAdmin }: { isAdmin: boolean }) {
+export function useServerListParams({ canSeeHidden }: { canSeeHidden: boolean }) {
+    const { pathname } = useLocation()
     const [searchParams, setSearchParams] = useSearchParams()
 
     const tabParam = searchParams.get("tab")
     const tab: StatusTab =
-        tabParam === "online" || tabParam === "offline" || (tabParam === "hidden" && isAdmin) ? tabParam : "all"
+        tabParam === "online" || tabParam === "offline" || (tabParam === "hidden" && canSeeHidden) ? tabParam : "all"
 
     const sortParam = searchParams.get("sort")
     const sort: SortField = SORT_FIELDS.find((field) => field === sortParam) ?? "popularity"
@@ -62,9 +63,9 @@ export function useServerListParams({ isAdmin }: { isAdmin: boolean }) {
             if (target <= 1) next.delete("page")
             else next.set("page", target.toString())
             const query = next.toString()
-            return query ? `/?${query}` : "/"
+            return query ? `${pathname}?${query}` : pathname
         },
-        [searchParams]
+        [searchParams, pathname]
     )
 
     return { tab, setTab, filters, setFilters, sort, direction, setSort, page, resetPage, buildPageHref }

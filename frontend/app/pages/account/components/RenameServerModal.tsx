@@ -19,8 +19,14 @@ export function RenameServerModalButton({ server, onSuccess }: { server: Server,
                 saving: t("profile.servers.renameSaving"),
             }}
             trigger={
-                <Button size="icon" variant="ghost" className="h-8 w-8 hover:bg-muted cursor-pointer text-muted-foreground">
-                    <Edit2 className="h-4 w-4" />
+                <Button
+                    size="icon"
+                    variant="ghost"
+                    title={t("profile.servers.renameTitle")}
+                    aria-label={`${t("profile.servers.renameTitle")} : ${server.name}`}
+                    className="size-11 cursor-pointer text-muted-foreground"
+                >
+                    <Edit2 />
                 </Button>
             }
         />

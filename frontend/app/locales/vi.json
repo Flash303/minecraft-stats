@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "Vd: 10",
     "addAlert": "Thêm cảnh báo",
     "delete": "Xóa",
+    "rules": {
+      "status_to_offline": "Chuyển sang ngoại tuyến",
+      "status_to_online": "Trực tuyến trở lại",
+      "player_above": "Vượt {{count}} người chơi",
+      "player_below": "Xuống dưới {{count}} người chơi"
+    },
     "types": {
-      "status_to_offline": "Chuyển ngoại tuyến (Trực tuyến -> Ngoại tuyến)",
-      "status_to_online": "Trực tuyến trở lại (Ngoại tuyến -> Trực tuyến)",
       "player_above": "Người chơi vượt quá X",
       "player_below": "Người chơi dưới X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "Cảnh báo đang hoạt động",
     "serversCount": "Máy chủ",
     "noAlertsGlobal": "Không có cảnh báo nào đang hoạt động trên máy chủ của bạn.",
-    "alertForServer": "Cảnh báo cho máy chủ",
     "deleteAlert": "Xóa cảnh báo",
     "tabs": {
       "servers": "Máy chủ của tôi",
@@ -482,8 +485,7 @@
       "settings": "Cài đặt"
     },
     "servers": {
-      "title": "Máy chủ của bạn",
-      "description": "Quản lý các máy chủ Minecraft bạn đã thêm.",
+      "record": "Kỷ lục",
       "noServersTitle": "Chưa có máy chủ",
       "noServersDescription": "Bạn chưa thêm máy chủ nào.",
       "searchPlaceholder": "Tìm trong máy chủ của bạn...",
@@ -496,12 +498,11 @@
       "renameSave": "Lưu"
     },
     "alerts": {
-      "pushTitle": "Thông báo Push",
-      "pushDescription": "Nhận cảnh báo theo thời gian thực trên thiết bị này khi máy chủ của bạn vượt các ngưỡng nhất định.",
-      "pushEnabled": "Đã bật",
       "pushDisable": "Tắt",
       "pushEnable": "Bật",
-      "configuredAlerts": "Quy tắc cảnh báo đã thiết lập"
+      "watching": { "title": "Taupi đang canh gác", "reason": "Cảnh báo của bạn được gửi đến thiết bị này." },
+      "sleeping": { "title": "Taupi đang ngủ", "reason": "Bật thông báo để nhận cảnh báo trên thiết bị này." },
+      "emptyHint": "Nhấp vào chuông của một máy chủ của bạn để tạo cảnh báo."
     }
   },
   "toast": {

@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "Esim. 10",
     "addAlert": "Lisää hälytys",
     "delete": "Poista",
+    "rules": {
+      "status_to_offline": "Menee offline-tilaan",
+      "status_to_online": "Palaa verkkoon",
+      "player_above": "Yli {{count}} pelaajaa",
+      "player_below": "Alle {{count}} pelaajaa"
+    },
     "types": {
-      "status_to_offline": "Siirtyy offlineen (Online -> Offline)",
-      "status_to_online": "Palaa onlineen (Offline -> Online)",
       "player_above": "Pelaajamäärä yli X",
       "player_below": "Pelaajamäärä alle X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "Aktiivista hälytystä",
     "serversCount": "Palvelinta",
     "noAlertsGlobal": "Ei aktiivisia hälytyksiä palvelimillasi.",
-    "alertForServer": "Palvelimen hälytys",
     "deleteAlert": "Poista hälytys",
     "tabs": {
       "servers": "Omat palvelimet",
@@ -482,8 +485,7 @@
       "settings": "Asetukset"
     },
     "servers": {
-      "title": "Palvelimesi",
-      "description": "Hallinnoi lisäämiäsi Minecraft-palvelimia.",
+      "record": "Ennätys",
       "noServersTitle": "Ei palvelimia",
       "noServersDescription": "Et ole vielä lisännyt yhtään palvelinta.",
       "searchPlaceholder": "Etsi omista palvelimistasi...",
@@ -496,12 +498,11 @@
       "renameSave": "Tallenna"
     },
     "alerts": {
-      "pushTitle": "Push-ilmoitukset",
-      "pushDescription": "Vastaanota reaaliaikaisia hälytyksiä tällä laitteella, kun palvelimesi ylittävät tiettyjä rajoja.",
-      "pushEnabled": "Käytössä",
       "pushDisable": "Poista käytöstä",
       "pushEnable": "Ota käyttöön",
-      "configuredAlerts": "Määritetyt hälytyssäännöt"
+      "watching": { "title": "Taupi on vahdissa", "reason": "Hälytyksesi saapuvat tälle laitteelle." },
+      "sleeping": { "title": "Taupi nukkuu", "reason": "Ota ilmoitukset käyttöön saadaksesi hälytykset tälle laitteelle." },
+      "emptyHint": "Luo hälytys napsauttamalla jonkin palvelimesi kelloa."
     }
   },
   "toast": {

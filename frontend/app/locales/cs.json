@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "Např. 10",
     "addAlert": "Přidat upozornění",
     "delete": "Smazat",
+    "rules": {
+      "status_to_offline": "Přejde do režimu offline",
+      "status_to_online": "Je znovu online",
+      "player_above": "Přesáhne {{count}} hráčů",
+      "player_below": "Klesne pod {{count}} hráčů"
+    },
     "types": {
-      "status_to_offline": "Přechod do offline (Online -> Offline)",
-      "status_to_online": "Návrat online (Offline -> Online)",
       "player_above": "Počet hráčů nad X",
       "player_below": "Počet hráčů pod X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "Aktivních upozornění",
     "serversCount": "Serverů",
     "noAlertsGlobal": "Žádná aktivní upozornění na tvých serverech.",
-    "alertForServer": "Upozornění pro server",
     "deleteAlert": "Smazat upozornění",
     "tabs": {
       "servers": "Moje servery",
@@ -482,8 +485,7 @@
       "settings": "Nastavení"
     },
     "servers": {
-      "title": "Tvé servery",
-      "description": "Spravuj Minecraft servery, které jsi přidal.",
+      "record": "Rekord",
       "noServersTitle": "Žádné servery",
       "noServersDescription": "Zatím jsi nepřidal žádný server.",
       "searchPlaceholder": "Hledat mezi tvými servery...",
@@ -496,12 +498,11 @@
       "renameSave": "Uložit"
     },
     "alerts": {
-      "pushTitle": "Push notifikace",
-      "pushDescription": "Dostávej upozornění v reálném čase na toto zařízení, když tvé servery překročí určité prahy.",
-      "pushEnabled": "Zapnuto",
       "pushDisable": "Vypnout",
       "pushEnable": "Zapnout",
-      "configuredAlerts": "Nastavená pravidla upozornění"
+      "watching": { "title": "Taupi drží stráž", "reason": "Vaše upozornění chodí na toto zařízení." },
+      "sleeping": { "title": "Taupi spí", "reason": "Zapněte oznámení, abyste dostávali upozornění na toto zařízení." },
+      "emptyHint": "Upozornění vytvoříte kliknutím na zvonek u některého ze svých serverů."
     }
   },
   "toast": {

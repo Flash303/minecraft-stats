@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "Ex.: 10",
     "addAlert": "Adicionar Alerta",
     "delete": "Excluir",
+    "rules": {
+      "status_to_offline": "Fica offline",
+      "status_to_online": "Volta a ficar online",
+      "player_above": "Passa de {{count}} jogadores",
+      "player_below": "Cai abaixo de {{count}} jogadores"
+    },
     "types": {
-      "status_to_offline": "O servidor fica Offline (Online -> Offline)",
-      "status_to_online": "O servidor fica Online (Offline -> Online)",
       "player_above": "A contagem de jogadores sobe acima de X",
       "player_below": "A contagem de jogadores cai abaixo de X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "Alerta(s) ativo(s)",
     "serversCount": "Servidor(es)",
     "noAlertsGlobal": "Nenhum alerta ativo em seus servidores.",
-    "alertForServer": "Alerta para o servidor",
     "deleteAlert": "Excluir alerta",
     "tabs": {
       "servers": "Meus Servidores",
@@ -482,8 +485,7 @@
       "settings": "Configurações"
     },
     "servers": {
-      "title": "Seus servidores",
-      "description": "Gerencie os servidores de Minecraft que você adicionou.",
+      "record": "Recorde",
       "noServersTitle": "Nenhum servidor",
       "noServersDescription": "Você ainda não adicionou nenhum servidor.",
       "searchPlaceholder": "Pesquise entre seus servidores...",
@@ -496,12 +498,11 @@
       "renameSave": "Salvar"
     },
     "alerts": {
-      "pushTitle": "Notificações Push",
-      "pushDescription": "Receba alertas em tempo real neste dispositivo quando seus servidores ultrapassarem certos limites.",
-      "pushEnabled": "Habilitado",
       "pushDisable": "Desabilitar",
       "pushEnable": "Habilitar",
-      "configuredAlerts": "Regras de alerta configuradas"
+      "watching": { "title": "Taupi está de guarda", "reason": "Seus alertas chegam neste dispositivo." },
+      "sleeping": { "title": "Taupi dorme", "reason": "Ative as notificações para receber seus alertas neste dispositivo." },
+      "emptyHint": "Clique no sino de um dos seus servidores para criar um."
     }
   },
   "toast": {

@@ -442,9 +442,13 @@
     "thresholdPlaceholder": "Ex: 10",
     "addAlert": "Adaugă alerta",
     "delete": "Șterge",
+    "rules": {
+      "status_to_offline": "Trece offline",
+      "status_to_online": "Revine online",
+      "player_above": "Depășește {{count}} jucători",
+      "player_below": "Scade sub {{count}} jucători"
+    },
     "types": {
-      "status_to_offline": "Trecere offline (Online -> Offline)",
-      "status_to_online": "Revenire online (Offline -> Online)",
       "player_above": "Număr de jucători peste X",
       "player_below": "Număr de jucători sub X"
     },
@@ -474,7 +478,6 @@
     "activeAlertsCount": "Alertă(e) activă(e)",
     "serversCount": "Server(e)",
     "noAlertsGlobal": "Nicio alertă activă pe serverele tale.",
-    "alertForServer": "Alertă pentru serverul",
     "deleteAlert": "Șterge alerta",
     "tabs": {
       "servers": "Serverele mele",
@@ -482,8 +485,7 @@
       "settings": "Setări"
     },
     "servers": {
-      "title": "Serverele tale",
-      "description": "Gestionează serverele Minecraft pe care le-ai adăugat.",
+      "record": "Record",
       "noServersTitle": "Niciun server",
       "noServersDescription": "Nu ai adăugat încă niciun server.",
       "searchPlaceholder": "Caută printre serverele tale...",
@@ -496,12 +498,11 @@
       "renameSave": "Salvează"
     },
     "alerts": {
-      "pushTitle": "Notificări Push",
-      "pushDescription": "Primește alerte în timp real pe acest dispozitiv când serverele tale depășesc anumite praguri.",
-      "pushEnabled": "Activat",
       "pushDisable": "Dezactivează",
       "pushEnable": "Activează",
-      "configuredAlerts": "Reguli de alertă configurate"
+      "watching": { "title": "Taupi stă de pază", "reason": "Alertele tale ajung pe acest dispozitiv." },
+      "sleeping": { "title": "Taupi doarme", "reason": "Activează notificările ca să primești alertele pe acest dispozitiv." },
+      "emptyHint": "Apasă pe clopoțelul unuia dintre serverele tale ca să creezi una."
     }
   },
   "toast": {
