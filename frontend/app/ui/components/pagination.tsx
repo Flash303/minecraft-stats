@@ -35,7 +35,7 @@ export function Pagination({
     })
 
     const buttonClassName =
-        "rounded-xl h-10 px-3 sm:px-4 flex items-center gap-2 border-border/80 shadow-xs cursor-pointer disabled:cursor-not-allowed"
+        "h-11 px-4 sm:px-5 flex items-center gap-2 cursor-pointer disabled:cursor-not-allowed"
 
     const renderNavButton = (
         page: number,

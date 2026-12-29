@@ -30,7 +30,7 @@ export function FilterPanel({ groups, filters, onChange, servers }: FilterPanelP
                     servers={servers}
                 />
             ))}
-            <div className="border-border/50 space-y-1.5 border-t pt-4">
+            <div className="space-y-1.5 border-t pt-4">
                 <div className="flex items-center justify-between gap-2">
                     <p className="text-sm font-semibold">{t("serverList.filters.betweenGroups")}</p>
                     <MatchModeToggle
@@ -91,16 +91,16 @@ function FilterGroupSection({
                             aria-pressed={active}
                             onClick={() => onChange(toggleFilterValue(filters, group.id, option.value))}
                             className={cn(
-                                "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors lg:min-h-8 lg:px-2",
+                                "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors lg:min-h-8 lg:px-2.5",
                                 active
                                     ? "border-primary bg-primary/15 text-foreground"
-                                    : "border-border bg-background/40 text-muted-foreground hover:bg-accent hover:text-foreground",
+                                    : "border-border text-foreground hover:bg-accent",
                                 count === 0 && !active && "opacity-50"
                             )}
                         >
                             {option.icon}
                             {option.label}
-                            <span className="font-mono text-2xs opacity-70">{count}</span>
+                            <span className="text-2xs text-muted-foreground tabular-nums">{count}</span>
                         </button>
                     )
                 })}

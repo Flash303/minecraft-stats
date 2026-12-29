@@ -45,7 +45,7 @@ export default function Mcp() {
         <PageContainer className="space-y-12 py-10 sm:py-12">
             <header className="space-y-6">
                 <div className="max-w-2xl space-y-3">
-                    <h1 className="text-3xl font-extrabold tracking-tight text-foreground">{t("mcp.title")}</h1>
+                    <h1 className="text-4xl font-extrabold tracking-tight text-foreground">{t("mcp.title")}</h1>
                     <p className="leading-relaxed text-muted-foreground">{t("mcp.description")}</p>
                 </div>
                 <CopyField label={t("mcp.serverUrl")} value={MCP_URL} />
@@ -82,7 +82,7 @@ export default function Mcp() {
 
             <section
                 aria-labelledby="mcp-api"
-                className="flex flex-col gap-4 rounded-xl border bg-card p-6 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-4 rounded-2xl border bg-card shadow-card p-6 sm:flex-row sm:items-center sm:justify-between"
             >
                 <div className="space-y-1">
                     <h2 id="mcp-api" className="text-xl font-bold text-foreground">{t("mcp.apiTitle")}</h2>

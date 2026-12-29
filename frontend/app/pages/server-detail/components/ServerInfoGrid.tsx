@@ -1,12 +1,11 @@
 import type { ReactNode } from "react"
 import { User as UserIcon } from "lucide-react"
+import { useMediaQuery } from "@/core/hooks/useMediaQuery"
 import type { Server } from "@/core/lib/api"
 import { cn, formatDate, resolveServerVersion } from "@/core/lib/utils"
 import { PlatformBadge } from "@/ui/components/PlatformBadge"
 import { Popover, PopoverContent, PopoverTrigger } from "@/ui/components/popover"
 import { TaxonomyBadges } from "@/ui/components/TaxonomyBadges"
-
-const WIDE_CELL = "grow-[2] basis-64"
 
 interface ServerInfoGridProps {
     server: Server
@@ -15,6 +14,8 @@ interface ServerInfoGridProps {
 }
 
 export function ServerInfoGrid({ server, t, language }: ServerInfoGridProps) {
+    // Badges must fit on one line, so the block stays one row high.
+    const isWide = useMediaQuery("(min-width: 1440px)")
     const version = resolveServerVersion(server.last_version, server.last_protocol_version, server.type)
     const reportedVersion = cleanVersionText(server.last_version)
     const { user } = server
@@ -22,7 +23,7 @@ export function ServerInfoGrid({ server, t, language }: ServerInfoGridProps) {
 
     return (
         // Cells grow to fill their row, so a missing field never leaves a hole.
-        <dl className="flex flex-wrap gap-px overflow-hidden rounded-xl border border-border/80 bg-border/80 shadow-sm">
+        <dl className="flex flex-wrap gap-px overflow-hidden rounded-2xl border bg-border shadow-card">
             {server.type && (
                 <InfoCell label={t("serverList.filters.platform")}>
                     <PlatformBadge type={server.type} size="md" />
@@ -58,13 +59,17 @@ export function ServerInfoGrid({ server, t, language }: ServerInfoGridProps) {
                 </InfoCell>
             )}
             {server.categories.length > 0 && (
-                <InfoCell label={t("serverList.filters.categories")} className={WIDE_CELL}>
-                    <TaxonomyBadges categories={server.categories} maxCategories={6} expandable />
+                <InfoCell label={t("serverList.filters.categories")} className="grow-[3] basis-64">
+                    <TaxonomyBadges categories={server.categories} maxCategories={isWide ? 3 : 2} />
                 </InfoCell>
             )}
             {server.languages.length > 0 && (
-                <InfoCell label={t("serverList.filters.languages")} className={server.languages.length > 2 ? WIDE_CELL : undefined}>
-                    <TaxonomyBadges languages={server.languages} maxLanguages={4} expandable />
+                <InfoCell label={t("serverList.filters.languages")} className="basis-52">
+                    <TaxonomyBadges
+                        languages={server.languages}
+                        maxLanguages={server.languages.length > 2 ? 5 : 2}
+                        languageDisplay={server.languages.length > 2 ? "flag" : "label"}
+                    />
                 </InfoCell>
             )}
         </dl>
@@ -86,7 +91,7 @@ function ReportedVersion({ label, value }: { label: string; value: string }) {
             <PopoverTrigger
                 aria-label={label}
                 title={value}
-                className="shrink-0 cursor-pointer rounded-md border border-dashed border-border/60 px-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                className="shrink-0 cursor-pointer rounded-full bg-muted px-2 text-xs text-muted-foreground transition-colors hover:text-primary"
             >
                 …
             </PopoverTrigger>
@@ -106,8 +111,8 @@ interface InfoCellProps {
 
 function InfoCell({ label, className, children }: InfoCellProps) {
     return (
-        <div className={cn("flex min-w-0 flex-1 basis-32 flex-col gap-2 bg-card px-4 py-3", className)}>
-            <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
+        <div className={cn("flex min-w-0 flex-1 basis-32 flex-col gap-1.5 bg-card px-5 py-4", className)}>
+            <dt className="text-sm text-muted-foreground">{label}</dt>
             <dd className="flex min-h-6 min-w-0 items-center gap-2 text-sm font-semibold text-foreground">{children}</dd>
         </div>
     )

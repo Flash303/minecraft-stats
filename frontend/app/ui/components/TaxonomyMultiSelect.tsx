@@ -127,7 +127,7 @@ export function TaxonomyMultiSelect({ label, options, selected, onChange }: Taxo
                                 type="button"
                                 onClick={() => toggle(v)}
                                 title={opt.label}
-                                className="border-primary/25 bg-primary/10 text-primary inline-flex max-w-full cursor-pointer items-center gap-1 rounded-md border px-1.5 py-0.5 text-2xs font-semibold transition-colors hover:bg-destructive/10 hover:border-destructive/30 hover:text-destructive"
+                                className="bg-primary/10 text-primary inline-flex max-w-full cursor-pointer items-center gap-1 rounded-full px-2.5 py-0.5 text-2xs font-semibold transition-colors hover:bg-destructive/10 hover:border-destructive/30 hover:text-destructive"
                             >
                                 {opt.icon}
                                 <span className="truncate">{opt.label}</span>

@@ -4,7 +4,6 @@ import UplotReact from "uplot-react"
 import "uplot/dist/uPlot.min.css"
 import { useTheme } from "@/core/hooks/useTheme"
 import { Button } from "@/ui/components/button"
-import { BarChart3 } from "lucide-react"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import {
     useChartResize,
@@ -102,8 +101,7 @@ export function MultiServerChart({ data, serverNames, timeRange, zoomResetId, on
     return (
         <div className="w-full space-y-4">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-                <h2 className="flex grow-[999] items-center gap-2 text-lg font-semibold">
-                    <BarChart3 className="text-primary h-5 w-5 shrink-0" />
+                <h2 className="flex grow-[999] items-center gap-2 text-xl font-bold tracking-tight">
                     {t("serverDetail.playerHistory")}
                 </h2>
                 {timeSelector && <div className="max-w-full grow">{timeSelector}</div>}

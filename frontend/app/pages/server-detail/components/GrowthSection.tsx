@@ -1,4 +1,4 @@
-import { Activity, TrendingDown, TrendingUp } from "lucide-react"
+import { TrendingDown, TrendingUp } from "lucide-react"
 import { cn, formatGrowth } from "@/core/lib/utils"
 
 interface GrowthSectionProps {
@@ -18,21 +18,20 @@ export function GrowthSection({ growth7d, growth30d, language, t }: GrowthSectio
 
     return (
         <div className="flex flex-col gap-4">
-            <h3 className="text-base font-semibold text-muted-foreground flex items-center gap-2">
-                <Activity className="h-4 w-4 text-primary" />
+            <h3 className="text-xl font-bold tracking-tight text-foreground">
                 {t("serverDetail.growth.title")}
             </h3>
-            <div className="bg-card/50 border border-border/80 rounded-xl grid grid-cols-2 divide-x divide-border/80 shadow-sm backdrop-blur-sm">
+            <div className="grid grid-cols-2 divide-x rounded-2xl border bg-card shadow-card">
                 {periods.map(({ days, label, growth }) => (
-                    <div key={days} className="flex min-w-0 flex-col gap-1 p-4 sm:p-5">
-                        <span className="text-xs text-muted-foreground uppercase font-bold tracking-wider">{label}</span>
+                    <div key={days} className="flex min-w-0 flex-col gap-1 p-5">
+                        <span className="text-sm text-muted-foreground">{label}</span>
                         {growth == null ? (
                             <span className="mt-1 text-sm text-muted-foreground">{t("serverDetail.growth.notEnoughData")}</span>
                         ) : (
                             <>
                                 <span
                                     className={cn(
-                                        "mt-1 flex items-center gap-2 text-2xl sm:text-3xl font-extrabold",
+                                        "flex items-center gap-2 font-display text-2xl font-extrabold tabular-nums sm:text-3xl",
                                         growth > 0 && "text-success",
                                         growth < 0 && "text-destructive"
                                     )}

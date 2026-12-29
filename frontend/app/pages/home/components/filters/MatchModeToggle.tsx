@@ -10,7 +10,7 @@ interface MatchModeToggleProps {
 
 export function MatchModeToggle({ label, mode, onChange }: MatchModeToggleProps) {
     const { t } = useLanguage()
-    const itemClass = "px-2 py-1 text-xs sm:text-xs"
+    const itemClass = "px-2.5 py-1 text-xs sm:text-xs"
 
     return (
         <ToggleGroup
@@ -20,7 +20,7 @@ export function MatchModeToggle({ label, mode, onChange }: MatchModeToggleProps)
             onValueChange={(next) => {
                 if (next) onChange(next as MatchMode)
             }}
-            className="w-auto shrink-0 rounded-lg p-0.5"
+            className="w-auto shrink-0 p-0.5"
         >
             <ToggleGroupItem value="any" title={t("serverList.filters.matchAny")} className={itemClass}>
                 {t("serverList.filters.or")}

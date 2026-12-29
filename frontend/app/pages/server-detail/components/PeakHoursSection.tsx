@@ -1,4 +1,3 @@
-import { Clock } from "lucide-react"
 import { formatHour, formatHourSlot } from "@/core/lib/peakHours"
 import { cn, formatNumber } from "@/core/lib/utils"
 import { usePeakHours } from "@/pages/server-detail/hooks/usePeakHours"
@@ -22,11 +21,10 @@ export function PeakHoursSection({ serverId, language, t }: PeakHoursSectionProp
 
     return (
         <div className="flex flex-col gap-4">
-            <h3 className="text-base font-semibold text-muted-foreground flex items-center gap-2">
-                <Clock className="h-4 w-4 text-primary" />
+            <h3 className="text-xl font-bold tracking-tight text-foreground">
                 {t("serverDetail.peakHours.title")}
             </h3>
-            <div className="bg-card/50 border border-border/80 rounded-xl p-5 flex flex-col gap-4 shadow-sm backdrop-blur-sm">
+            <div className="flex flex-col gap-5 rounded-2xl border bg-card shadow-card p-5">
                 <div className="flex flex-col gap-1">
                     <p className="font-semibold text-foreground">
                         {t("serverDetail.peakHours.summary", {
@@ -36,7 +34,7 @@ export function PeakHoursSection({ serverId, language, t }: PeakHoursSectionProp
                     </p>
                     <p className="text-xs text-muted-foreground">{t("serverDetail.peakHours.hint")}</p>
                 </div>
-                <ol dir="ltr" className="flex gap-0.5">
+                <ol dir="ltr" className="flex gap-0.5 sm:gap-1">
                     {players.map((value, hour) => (
                         <li key={hour} className="flex min-w-0 flex-1 flex-col gap-1">
                             <Tooltip>
@@ -48,7 +46,7 @@ export function PeakHoursSection({ serverId, language, t }: PeakHoursSectionProp
                                     >
                                         <div
                                             className={cn(
-                                                "w-full rounded-t transition-colors",
+                                                "w-full rounded-t-md transition-colors",
                                                 hour === peakHour ? "bg-primary" : "bg-primary/30 group-hover:bg-primary/60"
                                             )}
                                             style={{ height: `${(value / peak) * 100}%` }}

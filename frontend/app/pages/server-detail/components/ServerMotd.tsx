@@ -17,13 +17,13 @@ export function ServerMotd({ server, backgroundUrl, t }: ServerMotdProps) {
     return (
         <div className="flex max-w-full flex-col gap-2">
             {server.last_status === "offline" && (
-                <div className="flex items-center gap-1.5 rounded-md border border-destructive/20 bg-destructive/10 px-3 py-1.5 text-xs italic text-muted-foreground">
+                <div className="flex items-center gap-1.5 rounded-full bg-destructive/10 px-3 py-1.5 text-xs text-muted-foreground">
                     <WifiOff className="h-3.5 w-3.5 shrink-0 text-destructive" />
                     <span>{t("serverDetail.offlineMotdNotice")}</span>
                 </div>
             )}
             {/* Native Minecraft proportions at every size: narrow screens scroll it. */}
-            <div className="overflow-x-auto rounded-md shadow-xl">
+            <div className="overflow-x-auto rounded-lg">
                 <div className="w-max">
                     <MinecraftMotd
                         motd={server.last_motd}

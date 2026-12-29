@@ -44,7 +44,7 @@ export function MobileMenu({ id, open, onOpenChange, items, activeRoute }: Mobil
                     <SheetDescription>{t("header.navigationDescription")}</SheetDescription>
                 </VisuallyHidden.Root>
 
-                <p className="mb-4 pr-10 text-lg font-extrabold tracking-tight text-foreground">
+                <p className="mb-4 pr-10 font-display text-xl font-extrabold tracking-tight text-foreground">
                     {t("header.navigation")}
                 </p>
 
@@ -59,10 +59,10 @@ export function MobileMenu({ id, open, onOpenChange, items, activeRoute }: Mobil
                                 onClick={() => onOpenChange(false)}
                                 aria-current={active ? "page" : undefined}
                                 className={cn(
-                                    "flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors",
+                                    "flex min-h-11 items-center gap-3 rounded-full px-4 text-base transition-colors",
                                     active
-                                        ? "bg-primary/10 text-primary dark:bg-primary/20"
-                                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                                        ? "bg-primary/20 font-extrabold text-foreground dark:bg-muted dark:text-primary"
+                                        : "font-semibold text-foreground hover:bg-muted"
                                 )}
                             >
                                 <ItemIcon aria-hidden="true" className="size-4 shrink-0" />

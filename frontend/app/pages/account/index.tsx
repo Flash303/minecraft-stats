@@ -134,21 +134,19 @@ export default function Account() {
 
     return (
         <>
-            {/* Header section with gradient background */}
-            <div className="relative overflow-hidden bg-card border-b border-border">
-                <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-primary/5 opacity-50" />
-                <PageContainer className="relative z-10 pt-8 pb-10 sm:pt-10 sm:pb-12">
+            <div className="border-b">
+                <PageContainer className="pt-8 pb-10 sm:pt-10 sm:pb-12">
                     <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
                         <div className="flex min-w-0 items-center gap-4 sm:gap-5">
                             {user?.imageUrl ? (
-                                <img src={user.imageUrl} alt="" loading="lazy" decoding="async" className="h-16 w-16 shrink-0 rounded-full border-4 border-background shadow-md sm:h-20 sm:w-20" />
+                                <img src={user.imageUrl} alt="" loading="lazy" decoding="async" className="h-16 w-16 shrink-0 rounded-full sm:h-20 sm:w-20" />
                             ) : (
-                                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-4 border-background bg-primary/10 shadow-md sm:h-20 sm:w-20">
+                                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border bg-card sm:h-20 sm:w-20">
                                     <User className="h-8 w-8 text-primary" />
                                 </div>
                             )}
                             <div className="min-w-0">
-                                <h1 className="text-2xl font-bold tracking-tight text-foreground break-words sm:text-3xl">
+                                <h1 className="text-3xl font-extrabold tracking-tight text-foreground break-words sm:text-4xl">
                                     {t("profile.hello", { name: user?.firstName || user?.username || t("profile.defaultUser") })}
                                 </h1>
                                 <p className="mt-1 flex items-start gap-2 text-sm text-muted-foreground break-words">
@@ -159,13 +157,13 @@ export default function Account() {
                         </div>
                         
                         <div className="grid grid-cols-2 gap-3 sm:flex sm:gap-4">
-                            <div className="flex min-w-0 flex-col rounded-xl border border-border/60 bg-background/80 p-3 shadow-sm backdrop-blur-sm sm:min-w-[120px]">
-                                <span className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("profile.tabs.servers")}</span>
-                                <span className="text-2xl font-bold text-primary">{servers.length}</span>
+                            <div className="flex min-w-0 flex-col rounded-2xl border bg-card shadow-card px-5 py-4 sm:min-w-[120px]">
+                                <span className="mb-1 text-sm text-muted-foreground">{t("profile.tabs.servers")}</span>
+                                <span className="font-display text-3xl leading-none font-extrabold tabular-nums">{servers.length}</span>
                             </div>
-                            <div className="flex min-w-0 flex-col rounded-xl border border-border/60 bg-background/80 p-3 shadow-sm backdrop-blur-sm sm:min-w-[120px]">
-                                <span className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("profile.tabs.alerts")}</span>
-                                <span className="text-2xl font-bold text-primary">{allAlerts.length}</span>
+                            <div className="flex min-w-0 flex-col rounded-2xl border bg-card shadow-card px-5 py-4 sm:min-w-[120px]">
+                                <span className="mb-1 text-sm text-muted-foreground">{t("profile.tabs.alerts")}</span>
+                                <span className="font-display text-3xl leading-none font-extrabold tabular-nums">{allAlerts.length}</span>
                             </div>
                         </div>
                     </div>

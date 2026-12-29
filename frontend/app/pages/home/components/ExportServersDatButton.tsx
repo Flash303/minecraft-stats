@@ -90,12 +90,12 @@ export function ExportServersDatButton({ servers }: { servers: Server[] }) {
                     title={t("serverList.exportServersDatTitle")}
                     aria-label={t("serverList.exportServersDatTitle")}
                     className={cn(
-                        "flex items-center gap-2 px-3.5 py-2 h-10 rounded-xl text-sm font-medium border shadow-xs transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-60",
-                        "bg-card border-border text-foreground hover:bg-accent active:scale-95"
+                        "flex items-center gap-2 px-3.5 xl:px-4.5 h-11 rounded-full text-sm font-semibold border transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60",
+                        "bg-card border-border text-foreground hover:bg-accent"
                     )}
                 >
-                    <Download aria-hidden="true" className="w-4 h-4 text-muted-foreground" />
-                    <span className="hidden xl:inline text-xs font-semibold">
+                    <Download aria-hidden="true" className="w-4 h-4" />
+                    <span className="hidden xl:inline">
                         {t("serverList.exportServersDat")}
                     </span>
                 </button>
