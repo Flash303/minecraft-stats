@@ -539,6 +539,9 @@
     "statusOffline": "🔴 Offline."
   },
   "footer": {
+    "explore": "Entdecken",
+    "developers": "Entwickler",
+    "legalGroup": "Rechtliches",
     "description": "Moderne Analytics-Plattform für Minecraft-Server. Verfolgen, vergleichen und beobachten Sie die Aktivität Ihrer Lieblingsserver in Echtzeit.",
     "home": "Startseite",
     "github": "GitHub",

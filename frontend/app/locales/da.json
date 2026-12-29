@@ -539,6 +539,9 @@
     "statusOffline": "🔴 Offline."
   },
   "footer": {
+    "explore": "Udforsk",
+    "developers": "Udviklere",
+    "legalGroup": "Juridisk",
     "description": "Moderne analyseplatform for Minecraft-servere. Følg, sammenlign og observer dine favoritserveres aktivitet i realtid.",
     "home": "Forside",
     "github": "GitHub",

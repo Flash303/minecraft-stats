@@ -539,6 +539,9 @@
     "statusOffline": "🔴 Ngoại tuyến."
   },
   "footer": {
+    "explore": "Khám phá",
+    "developers": "Nhà phát triển",
+    "legalGroup": "Pháp lý",
     "description": "Nền tảng phân tích hiện đại cho máy chủ Minecraft. Theo dõi, so sánh và quan sát hoạt động máy chủ yêu thích của bạn theo thời gian thực.",
     "home": "Trang chủ",
     "github": "GitHub",

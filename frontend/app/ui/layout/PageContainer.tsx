@@ -2,9 +2,9 @@ import type { ReactNode } from "react"
 import { cn } from "@/core/lib/utils"
 
 const WIDTHS = {
-    /** Default width for focused pages (detail, compare, account, footer). */
+    /** Default width for focused pages (rankings, MCP). */
     content: "max-w-6xl",
-    /** Airier container for the home page (hero, list, FAQ). */
+    /** Airier container (home, account, footer). */
     wide: "max-w-7xl",
     /** Full container width (old `main.container` ceiling, 1536px). */
     full: "max-w-[96rem]",

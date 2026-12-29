@@ -539,6 +539,9 @@
     "statusOffline": "🔴 오프라인."
   },
   "footer": {
+    "explore": "둘러보기",
+    "developers": "개발자",
+    "legalGroup": "약관",
     "description": "마인크래프트 서버를 위한 현대적인 분석 플랫폼입니다. 좋아하는 서버의 활동을 실시간으로 추적하고, 비교하고, 관찰하세요.",
     "home": "홈",
     "github": "GitHub",

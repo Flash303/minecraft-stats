@@ -539,6 +539,9 @@
     "statusOffline": "🔴 离线。"
   },
   "footer": {
+    "explore": "探索",
+    "developers": "开发者",
+    "legalGroup": "法律信息",
     "description": "适用于 Minecraft 服务器的现代分析平台。实时跟踪、比较和观察您最喜欢的服务器活动。",
     "home": "首页",
     "github": "GitHub",

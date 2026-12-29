@@ -539,6 +539,9 @@
     "statusOffline": "🔴 Offline."
   },
   "footer": {
+    "explore": "Explorează",
+    "developers": "Dezvoltatori",
+    "legalGroup": "Legal",
     "description": "Platformă modernă de analiză pentru servere Minecraft. Urmărește, compară și observă activitatea serverelor tale favorite în timp real.",
     "home": "Acasă",
     "github": "GitHub",

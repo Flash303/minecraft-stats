@@ -539,6 +539,9 @@
     "statusOffline": "🔴 Desconectado."
   },
   "footer": {
+    "explore": "Explorar",
+    "developers": "Desarrolladores",
+    "legalGroup": "Legal",
     "description": "Plataforma moderna de analíticas para servidores de Minecraft. Rastrea, compara y observa la actividad de tus servidores favoritos en tiempo real.",
     "home": "Inicio",
     "github": "GitHub",

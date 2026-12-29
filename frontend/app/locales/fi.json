@@ -539,6 +539,9 @@
     "statusOffline": "🔴 Offline."
   },
   "footer": {
+    "explore": "Tutustu",
+    "developers": "Kehittäjille",
+    "legalGroup": "Oikeudelliset tiedot",
     "description": "Moderni analytiikka-alusta Minecraft-palvelimille. Seuraa, vertaile ja tarkkaile suosikkipalvelintesi toimintaa reaaliajassa.",
     "home": "Etusivu",
     "github": "GitHub",
