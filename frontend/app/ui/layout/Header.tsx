@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { ArrowLeftRight, House, LayoutDashboard, Menu, Search as SearchIcon, Server, Trophy, X } from "lucide-react"
-import logo from "@/assets/logo.webp"
 import { ThemeToggle } from "./ThemeToggle"
 import { LanguageSelect } from "./LanguageSelect"
 import { Button } from "@/ui/components/button"
@@ -14,6 +13,7 @@ import { useSearch } from "@/core/hooks/useSearch"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { useAdmin } from "@/core/contexts/AdminContext"
 import { DEFAULT_RANKING, rankingPath } from "@/core/lib/rankings"
+import { Logo } from "@/ui/components/Logo"
 import { cn } from "@/core/lib/utils"
 
 /** `xl` is the inline-search breakpoint: below it search opens as an overlay. */
@@ -21,10 +21,13 @@ const INLINE_SEARCH_QUERY = "(min-width: 1280px)"
 
 function navLinkClass(isActive: boolean) {
     return cn(
-        "flex h-10 items-center rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors",
+        // The invisible extra-bold copy reserves the active width, so the menu
+        // does not shift when the page changes.
+        "inline-grid h-10 content-center justify-items-center rounded-full px-4 text-sm whitespace-nowrap transition-colors",
+        "after:invisible after:h-0 after:overflow-hidden after:font-extrabold after:content-[attr(data-label)/'']",
         isActive
-            ? "bg-muted text-primary"
-            : "text-foreground hover:bg-muted"
+            ? "bg-muted font-extrabold text-primary"
+            : "font-semibold text-foreground hover:bg-muted"
     )
 }
 
@@ -93,13 +96,12 @@ export function Header() {
         <header className="bg-card/95 supports-[backdrop-filter]:bg-card/85 dark:bg-background/95 dark:supports-[backdrop-filter]:bg-background/85 sticky top-0 z-40 w-full border-b backdrop-blur-md">
             <div className="flex h-16 w-full items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8 xl:px-12">
                 {/* Branding */}
-                <Link to="/" className="flex shrink-0 items-center gap-2" aria-label={t("header.title")}>
-                    <img
-                        src={logo}
-                        alt=""
-                        decoding="async"
-                        className="size-7 rounded-md object-contain"
-                    />
+                <Link
+                    to="/"
+                    aria-label={t("header.title")}
+                    className="group -ml-1.5 flex h-11 shrink-0 items-center gap-2 rounded-full px-1.5 transition-colors hover:bg-muted xs:pr-4"
+                >
+                    <Logo className="size-8 transition-transform duration-200 ease-out group-hover:scale-110 group-active:scale-95 motion-reduce:transform-none" />
                     <span className="xs:inline hidden font-display text-base font-extrabold tracking-tight whitespace-nowrap text-foreground sm:text-lg">
                         {t("header.title")}
                     </span>
@@ -107,11 +109,20 @@ export function Header() {
 
                 {/* Primary navigation (desktop) */}
                 <nav aria-label={t("header.navigation")} className="hidden items-center gap-1 lg:flex">
-                    {navItems.map((item) => (
-                        <Link key={item.to} to={item.to} className={navLinkClass(isNavItemActive(item.to, activeRoute))}>
-                            {item.label}
-                        </Link>
-                    ))}
+                    {navItems.map((item) => {
+                        const active = isNavItemActive(item.to, activeRoute)
+                        return (
+                            <Link
+                                key={item.to}
+                                to={item.to}
+                                data-label={item.label}
+                                aria-current={active ? "page" : undefined}
+                                className={navLinkClass(active)}
+                            >
+                                {item.label}
+                            </Link>
+                        )
+                    })}
                 </nav>
 
                 {/* Inline search (large screens only, grows into the free space) */}

@@ -17,6 +17,7 @@ import { GrowthSection } from "@/pages/server-detail/components/GrowthSection"
 import { PeakHoursSection } from "@/pages/server-detail/components/PeakHoursSection"
 import { AlertsSection } from "@/pages/server-detail/components/AlertsSection"
 import { Button } from "@/ui/components/button"
+import { Pic } from "@/ui/components/Pic"
 import { ChartLoadingOverlay, ChartLoadingSpinner } from "@/ui/components/ChartLoadingOverlay"
 
 import { useLanguage } from "@/core/contexts/LanguageContext"
@@ -164,6 +165,7 @@ export default function ServerDetail() {
     }, [initialServer, t])
 
     const stats = useMemo(() => computePlayerStats(records, visibleRange), [records, visibleRange])
+    const periodMax = useMemo(() => computePlayerStats(records)?.max, [records])
     // Comparison records share the main time axis, so a zoom applies to both.
     const comparisonRecords = comparison?.records
     const comparisonStats = useMemo(
@@ -184,6 +186,7 @@ export default function ServerDetail() {
     if (!server) {
         return (
             <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
+                <Pic isOffline className="w-32" />
                 <p className="text-destructive font-semibold">
                     {t("serverDetail.notFound")}
                 </p>
@@ -195,6 +198,8 @@ export default function ServerDetail() {
     }
 
     const isOnline = server.last_status === "online"
+    // Le Pic is as high as the current count next to the highest point of the period.
+    const activityLevel = periodMax ? (server.last_connected ?? 0) / periodMax : undefined
 
     return (
         <>
@@ -295,6 +300,7 @@ export default function ServerDetail() {
                     }
                     header={
                         <h2 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xl font-bold tracking-tight">
+                            <Pic level={activityLevel} isOffline={!isOnline} className="w-12" />
                             {t("serverDetail.playerHistory")}
                             {isOnline && (
                                 <span className="text-muted-foreground font-sans text-sm font-normal tracking-normal">

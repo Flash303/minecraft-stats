@@ -14,6 +14,8 @@ import {
     useChartResize,
     useTouchInteractPlugin,
     useTooltipPlugin,
+    cursorMarkerPlugin,
+    cursorMarkerPoints,
     useChartZoomControls,
     makeXScaleRange,
     sizeChartToContainer,
@@ -133,9 +135,10 @@ export function PlayerChart({ data, serverName, interval, timeRange, onVisibleRa
             width: 800,
             height: getChartHeight(),
             padding: spacing.padding,
-            plugins: [tooltipPlugin, scaleHookPlugin, ensureOneSeriesVisiblePlugin, touchInteractPlugin],
+            plugins: [tooltipPlugin, scaleHookPlugin, ensureOneSeriesVisiblePlugin, touchInteractPlugin, cursorMarkerPlugin],
             cursor: {
                 y: false,
+                points: cursorMarkerPoints,
                 drag: { 
                     x: typeof window !== "undefined" ? window.innerWidth >= 640 : true, 
                     y: false, 

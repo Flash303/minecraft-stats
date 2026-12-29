@@ -9,3 +9,4 @@ export { useTouchInteractPlugin } from './useTouchInteractPlugin';
 export { useEnsureOneSeriesVisiblePlugin } from './useEnsureOneSeriesVisiblePlugin';
 export { useTooltipPlugin } from './useTooltipPlugin';
 export type { TooltipPluginOptions } from './useTooltipPlugin';
+export { cursorMarkerPlugin, cursorMarkerPoints } from './cursorMarker';

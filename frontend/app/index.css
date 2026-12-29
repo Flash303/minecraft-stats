@@ -363,4 +363,18 @@
   }
 }
 
-
+/* Chart hover marker: a capsule on the curve, then a thin line down to the
+   axis (position and colour set by cursorMarkerPlugin). Outside any layer to
+   override uPlot's own stylesheet; `!important` beats the inline size it gives
+   its round point. */
+.uplot .u-cursor-pt {
+  height: 22px !important;
+  margin-top: -11px !important;
+  border-radius: 9999px;
+}
+.u-hz .u-wrap .u-cursor-x {
+  top: var(--cursor-top, 100%);
+  height: calc(100% - var(--cursor-top, 100%));
+  margin-left: -1px;
+  border-right: 2px solid color-mix(in srgb, var(--cursor-color, transparent) 50%, transparent);
+}

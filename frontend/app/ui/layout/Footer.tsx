@@ -1,7 +1,7 @@
 import { Link } from "react-router"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { Heart } from "lucide-react"
-import logo from "@/assets/logo.webp"
+import { Logo } from "@/ui/components/Logo"
 import { useAuth } from "@clerk/react"
 import { API_DOCS_URL } from "@/core/lib/mcp"
 import { DEFAULT_RANKING, rankingPath } from "@/core/lib/rankings"
@@ -18,7 +18,7 @@ export function Footer() {
                 {/* Left side: Site branding & info */}
                 <div className="flex max-w-sm flex-col gap-2">
                     <div className="flex items-center gap-2">
-                        <img src={logo} alt="" loading="lazy" decoding="async" className="size-6 rounded-md object-contain" />
+                        <Logo className="size-7" />
                         <span className="font-display text-lg font-extrabold tracking-tight text-foreground">
                             {t("header.title")}
                         </span>

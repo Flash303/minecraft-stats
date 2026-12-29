@@ -2,6 +2,7 @@ import { useMemo, useRef, useEffect, useState } from "react"
 import uPlot from "uplot"
 import UplotReact from "uplot-react"
 import "uplot/dist/uPlot.min.css"
+import { cursorMarkerPlugin, cursorMarkerPoints } from "@/core/hooks/charts"
 import { useTheme } from "@/core/hooks/useTheme"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { prepareSingleChartData } from "@/core/lib/chartUtils"
@@ -51,9 +52,10 @@ export function MiniChart({ data, height = 48, interactive = false }: MiniChartP
                 ? {
                     y: false,
                     drag: { x: false, y: false },
-                    points: { size: 9, width: 2, fill: strokeColor, stroke: resolveToken("--card") },
+                    points: cursorMarkerPoints,
                 }
                 : { show: false },
+            plugins: [cursorMarkerPlugin],
             hooks: {
                 setCursor: [
                     (u: uPlot) => {

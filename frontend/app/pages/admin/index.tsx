@@ -12,7 +12,7 @@ import { fetchAdminUsers, fetchServers, toggleServerVisibility } from "@/core/li
 import type { User, Server } from "@/core/lib/api"
 import { Button } from "@/ui/components/button"
 import { cn } from "@/core/lib/utils"
-import logo from "@/assets/logo.webp"
+import { Logo } from "@/ui/components/Logo"
 import {
     Select,
     SelectContent,
@@ -232,7 +232,7 @@ export default function AdminDashboard() {
                 {/* Sidebar Header */}
                 <div className="h-14 border-b px-4 sm:px-6 flex items-center justify-between">
                     <Link to="/" className="flex items-center gap-2">
-                        <img src={logo} alt="" decoding="async" className="h-6 w-6 object-contain" />
+                        <Logo className="size-6" />
                         <span className="font-bold tracking-tight text-foreground text-sm">
                             {t("header.title")} <span className="ml-0.5 text-primary">{t("header.admin")}</span>
                         </span>

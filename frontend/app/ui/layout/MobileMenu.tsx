@@ -59,10 +59,10 @@ export function MobileMenu({ id, open, onOpenChange, items, activeRoute }: Mobil
                                 onClick={() => onOpenChange(false)}
                                 aria-current={active ? "page" : undefined}
                                 className={cn(
-                                    "flex min-h-11 items-center gap-3 rounded-full px-4 text-base font-semibold transition-colors",
+                                    "flex min-h-11 items-center gap-3 rounded-full px-4 text-base transition-colors",
                                     active
-                                        ? "bg-muted text-primary"
-                                        : "text-foreground hover:bg-muted"
+                                        ? "bg-muted font-extrabold text-primary"
+                                        : "font-semibold text-foreground hover:bg-muted"
                                 )}
                             >
                                 <ItemIcon aria-hidden="true" className="size-4 shrink-0" />

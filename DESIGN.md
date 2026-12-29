@@ -17,6 +17,23 @@ Un outil de stats précis, sombre et chaleureux : fond presque noir, un seul ora
 - **Sa propre identité, pas celle de Minecraft.** Pas de pixels, de blocs ni de textures dans l'interface. La police Minecraft sert uniquement à afficher ce qui vient du jeu (MOTD, liste des joueurs).
 - **Épuré.** Pas de dégradé décoratif, pas de texte en capitales espacées, pas d'emoji.
 
+## Logo et mascotte
+
+### Le logo
+
+Un « m » dont la deuxième bosse est plus haute que la première, comme une courbe en hausse, et un point pour le direct. Composant `Logo`, qui suit les couleurs du thème.
+
+- Toujours dans son carré orange arrondi, avec le « m » presque noir. Ne pas le tourner, l'étirer ni changer ses couleurs.
+- Les images de `frontend/public/` (`logo.webp`, `icon-*.png`, `apple-touch-icon.png`, `opengraph.webp`) et de `.github/assets/` reprennent le même dessin : les refaire si le logo change.
+
+### Le Pic
+
+La mascotte est un bout de courbe avec deux yeux. Composant `Pic`.
+
+- Sa hauteur vient des données : les joueurs actuels par rapport au maximum de la période affichée. Près du maximum, il sourit. Serveur hors ligne, il est plat, gris et endormi.
+- Il illustre, il n'informe pas : le chiffre est toujours écrit à côté.
+- Une seule fois par écran, jamais sur les cartes de la liste. Ses places : au-dessus du graphe d'un serveur, les pages d'erreur et les listes vides.
+
 ## Couleurs
 
 Toujours passer par les classes de thème (`bg-card`, `text-muted-foreground`…), jamais par un code couleur dans un composant.
@@ -89,7 +106,7 @@ Lunar Client et LabyClient gardent leurs propres couleurs (`BRAND_COLORS` dans `
 ### Boutons et onglets
 
 - Un seul bouton orange plein par zone, pour l'action principale. Les autres sont en `outline`, `secondary` ou `ghost`.
-- Un filtre ou un onglet actif est un aplat orange. Dans le menu du haut, la page active est plus discrète : fond gris et texte orange.
+- Un filtre ou un onglet actif est un aplat orange. Dans le menu du haut, la page active est plus discrète : fond gris et texte orange très gras.
 - Dans un menu où les choix se ressemblent, une icône par choix, qui dit ce qu'il fait (le tri des serveurs, par exemple).
 
 ### Carte de serveur
@@ -130,6 +147,7 @@ Une seule ligne sur grand écran. Si un champ prend trop de place, on réduit ce
 - Toujours des courbes pour l'évolution des joueurs. Trait de 2 px (2,5 px sur le mini graphe) et remplissage léger, entre 10 et 15 %.
 - Un trou dans les données reste un trou : on ne relie pas les points.
 - Au survol, la valeur exacte et sa date, y compris sur le mini graphe des cartes.
+- Le repère de survol est une petite capsule de la couleur de la courbe, prolongée par un trait fin jusqu'à l'axe (`cursorMarkerPoints` et `cursorMarkerPlugin`). Tous les graphes utilisent le même.
 - Une période comparée est en bleu (`--info`), à côté de la courbe orange.
 - Classements : barre arrondie orange, prolongée par un trait fin (`bg-chart-1/35`) jusqu'au bout de la ligne pour situer la valeur. Le premier a une barre plus épaisse et un chiffre plus grand.
 - Heures d'affluence : le pic en orange plein, les autres heures en orange pâle.
@@ -150,7 +168,3 @@ Une seule ligne sur grand écran. Si un champ prend trop de place, on réduit ce
 2. Le regarder à 390 px de large, sans défilement horizontal.
 3. Essayer avec beaucoup de données (Hypixel : 9 catégories, 17 langues) et avec très peu.
 4. Passer les textes par les fichiers de traduction, et prévoir qu'ils soient plus longs dans une autre langue.
-
-## Pas encore décidé
-
-Le logo et la mascotte (piste actuelle : une chouette) seront traités à part. Ne pas en ajouter dans l'interface d'ici là.
