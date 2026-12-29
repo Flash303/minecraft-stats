@@ -38,7 +38,7 @@ export function AlertRules({ alerts, onDelete }: AlertRulesProps) {
                         <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-full", className)}>
                             <Icon aria-hidden="true" className="size-4" />
                         </span>
-                        <span className="min-w-0 flex-1 text-sm font-semibold text-foreground">{rule}</span>
+                        <span className="min-w-0 flex-1 text-sm font-medium text-foreground">{rule}</span>
                         <Button
                             variant="ghost"
                             size="icon"

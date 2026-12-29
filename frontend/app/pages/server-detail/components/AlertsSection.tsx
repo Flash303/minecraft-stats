@@ -86,7 +86,7 @@ export function AlertsSection({ serverId, t }: AlertsSectionProps) {
                     <p className="text-sm text-muted-foreground mt-1">{t("alerts.description")}</p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3 sm:max-w-1/2 sm:shrink-0">
                     {!isPushSupported ? (
                         <span className="text-xs text-muted-foreground flex items-center gap-1.5">
                             <ShieldAlert className="h-3.5 w-3.5" />
@@ -114,9 +114,9 @@ export function AlertsSection({ serverId, t }: AlertsSectionProps) {
                     ) : (
                         <Button 
                             variant="outline"
-                            size="sm" 
-                            className="h-8"
-                            onClick={handleSubscribe} 
+                            size="sm"
+                            className="h-auto min-h-11 w-full py-1.5 whitespace-normal sm:min-h-9 sm:w-auto sm:max-w-full sm:shrink"
+                            onClick={handleSubscribe}
                             disabled={actionLoading}
                         >
                             <Bell className="h-4 w-4 mr-1.5" />
@@ -129,17 +129,21 @@ export function AlertsSection({ serverId, t }: AlertsSectionProps) {
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
                 {/* Alert Creation Form */}
                 <div className="flex flex-col gap-4">
-                    <h4 className="text-sm font-medium text-foreground">{t("alerts.addRule")}</h4>
+                    <h4 className="text-lg font-bold tracking-tight text-foreground">{t("alerts.addRule")}</h4>
                     <AlertForm serverId={serverId} onCreated={(alert) => setAlerts((prev) => [...prev, alert])} />
                 </div>
 
                 {/* Active Alerts List */}
                 <div className="flex flex-col gap-4">
-                    <h4 className="flex items-end gap-2 text-sm font-medium text-foreground">
-                        {alerts.length > 0 && <Taupi mood="alert" className="-mt-6 w-12" />}
+                    <h4 className="flex items-center gap-2 pe-18 text-lg font-bold tracking-tight text-foreground">
                         {t("alerts.activeRules")}
+                        {alerts.length > 0 && (
+                            <span className="rounded-full bg-muted px-2.5 py-0.5 text-sm font-semibold text-muted-foreground tabular-nums">
+                                {alerts.length}
+                            </span>
+                        )}
                     </h4>
-                    
+
                     {loading ? (
                         <div className="flex flex-col gap-3">
                             <div className="h-12 bg-muted/60 rounded-md animate-pulse" />
@@ -150,7 +154,11 @@ export function AlertsSection({ serverId, t }: AlertsSectionProps) {
                             <p className="text-sm">{t("alerts.noAlerts")}</p>
                         </div>
                     ) : (
-                        <AlertRules alerts={alerts} onDelete={handleDeleteAlert} />
+                        <div className="relative rounded-xl border bg-background/60 px-4 py-1">
+                            {/* Stands on the top border. */}
+                            <Taupi mood="alert" className="absolute end-4 bottom-full w-12" />
+                            <AlertRules alerts={alerts} onDelete={handleDeleteAlert} />
+                        </div>
                     )}
                 </div>
             </div>
