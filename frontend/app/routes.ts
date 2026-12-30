@@ -16,6 +16,7 @@ export default [
   route("dashboard", "pages/admin/index.tsx", { id: "dashboard" }),
   route("dashboard/:subview", "pages/admin/index.tsx", { id: "dashboard-subview" }),
   route("sitemap.xml", "routes/sitemap.ts"),
+  route("server/:id/og.png", "routes/server-og-image.ts"),
   route("api/favicon/:id", "routes/favicon.ts"),
   route("robots.txt", "routes/robots.ts"),
 ] satisfies RouteConfig;

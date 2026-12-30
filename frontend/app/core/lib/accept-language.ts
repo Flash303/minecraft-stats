@@ -32,9 +32,22 @@ export function parseLanguageParam(search: URLSearchParams | string | null | und
  * Accept-Language header. Shared by the SSR loader and the ISR cache key.
  */
 export function resolveRequestLanguage(request: Request): Language {
+    const fallback = isLinkPreviewBot(request.headers.get("User-Agent")) ? "en" : "fr"
     return parseLanguageParam(new URL(request.url).searchParams)
         ?? parseLanguageCookie(request.headers.get("Cookie"))
-        ?? resolveLanguageFromHeader(request.headers.get("Accept-Language"))
+        ?? resolveLanguageFromHeader(request.headers.get("Accept-Language"), fallback)
+}
+
+const LINK_PREVIEW_BOTS =
+    /discordbot|twitterbot|facebookexternalhit|facebot|slackbot|telegrambot|whatsapp|linkedinbot|redditbot|skypeuripreview|mastodon|bluesky|embedly|iframely/i
+
+/**
+ * Bots that turn a shared link into a preview card. The card is read by people
+ * of any language, so it defaults to English. Search engines are not listed:
+ * they keep French as the default.
+ */
+export function isLinkPreviewBot(userAgent: string | null): boolean {
+    return LINK_PREVIEW_BOTS.test(userAgent ?? "")
 }
 
 /** Reads the language cookie from the full Cookie header. */
@@ -47,10 +60,10 @@ export function parseLanguageCookie(cookieHeader: string | null): Language | nul
 }
 
 /**
- * First supported tag in the browser's preference order, defaulting to "fr".
+ * First supported tag in the browser's preference order, or `fallback`.
  */
-export function resolveLanguageFromHeader(acceptLanguage: string | null): Language {
-    if (!acceptLanguage) return "fr"
+export function resolveLanguageFromHeader(acceptLanguage: string | null, fallback: Language = "fr"): Language {
+    if (!acceptLanguage) return fallback
     const tags = acceptLanguage.split(",").map(part => part.split(";")[0].trim().toLowerCase())
     for (const tag of tags) {
         if (tag === "fr" || tag.startsWith("fr-")) return "fr"
@@ -74,5 +87,5 @@ export function resolveLanguageFromHeader(acceptLanguage: string | null): Langua
         if (tag === "ka" || tag.startsWith("ka-")) return "ka"
         if (tag === "da" || tag.startsWith("da-")) return "da"
     }
-    return "fr"
+    return fallback
 }
