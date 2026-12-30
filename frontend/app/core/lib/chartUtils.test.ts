@@ -75,6 +75,14 @@ describe("prepareSingleChartData", () => {
         ])
     })
 
+    it("does not cut the curve of raw pings for one or two missed ones", () => {
+        const pings = [1000, 1008, 1024, 1050, 1082].map((date) => ({ date, value: 1 }))
+        expect(prepareSingleChartData(pings, 10_000)).toEqual([
+            [1000, 1008, 1024, 1050, 1051, 1082],
+            [1, 1, 1, 1, null, 1],
+        ])
+    })
+
     it("keeps dense points connected", () => {
         const data = [
             { date: 1000, value: 1 },

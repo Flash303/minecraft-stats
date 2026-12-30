@@ -88,6 +88,29 @@
   font-display: swap;
 }
 
+/* The game's fallback for characters missing from its own font, at half size.
+   Each file is only downloaded by the pages showing one of its characters. */
+@font-face {
+  font-family: 'Minecraft Unifont';
+  src: url('/fonts/MinecraftUnifont-Symbols.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+00A0-036F, U+1D00-1DFF, U+2000-2BFF, U+2E00-2E7F, U+3000-30FF, U+A700-A7FF, U+FE10-FE6F, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: 'Minecraft Unifont';
+  src: url('/fonts/MinecraftUnifont-Emoji.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+1D400-1D7FF, U+1F000-1FAFF;
+}
+
+@font-face {
+  font-family: 'Minecraft Unifont';
+  src: url('/fonts/MinecraftUnifont-Hangul.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3;
+}
+
 @font-face {
   font-family: 'Minecraft Enchanting';
   src: url('/fonts/MinecraftEnchanting-Regular.woff2') format('woff2');
@@ -162,7 +185,7 @@
   --font-display: "Plus Jakarta Sans", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
-  --font-minecraft: "Minecraft Default", "Minecraft", "Geist Mono", monospace;
+  --font-minecraft: "Minecraft Default", "Minecraft Unifont", "Minecraft", "Geist Mono", monospace;
 
   --breakpoint-xs: 475px;
 

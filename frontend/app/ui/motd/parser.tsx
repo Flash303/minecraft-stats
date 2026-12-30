@@ -1,16 +1,16 @@
 import React from "react";
-import { cn } from "@/core/lib/utils";
-import { CODE_TO_COLOR } from "./constants";
+import { CODE_TO_COLOR, FORMATTING_CODES } from "./constants";
 import { getShadowColor, parseArgb } from "./utils";
-import { ObfuscatedText } from "./components/ObfuscatedText";
+import { MotdText } from "./components/MotdText";
 import { SpriteImage } from "./components/SpriteImage";
 import { PlayerHead } from "./components/PlayerHead";
 
-export function parseLegacyText(text: string): React.ReactNode[] {
-    const parts = text.split(/(§x(?:§[0-9a-fA-F]){6}|§[0-9a-fk-or]|&#[0-9a-fA-F]{6}|&f{[^}]+};|&s{[^}]+};|&head{[^}]+};|&h{[^}]*};|\n)/i);
+/** `baseColor` is the color of the text before any code, and after a reset. */
+export function parseLegacyText(text: string, baseColor?: string): React.ReactNode[] {
+    const parts = text.split(FORMATTING_CODES);
     const elements: React.ReactNode[] = [];
     
-    let currentColor: string | undefined = undefined;
+    let currentColor: string | undefined = baseColor;
     let currentFont: string | undefined = undefined;
     let currentShadowColor: number | undefined = undefined;
     let currentBold = false;
@@ -113,7 +113,7 @@ export function parseLegacyText(text: string): React.ReactNode[] {
                     case "o": currentItalic = true; break;
                     case "k": currentObfuscated = true; break;
                     case "r":
-                        currentColor = CODE_TO_COLOR["7"]; // gray
+                        currentColor = baseColor ?? CODE_TO_COLOR["7"]; // gray
                         currentBold = false;
                         currentItalic = false;
                         currentUnderlined = false;
@@ -129,29 +129,21 @@ export function parseLegacyText(text: string): React.ReactNode[] {
                 return;
             }
 
-            const style: React.CSSProperties = {};
-            if (currentColor) style.color = currentColor;
-            
-            const hasShadow = currentShadowColor !== 0;
-            if (hasShadow) {
-                style.textShadow = `2px 2px 0px ${currentShadowColor !== undefined ? parseArgb(currentShadowColor) : getShadowColor(currentColor)}`;
-            }
-            
             elements.push(
-                <span 
-                    key={i} 
-                    style={style}
-                    className={cn(
-                        currentBold && "font-bold",
-                        currentItalic && "italic",
-                        currentUnderlined && "underline",
-                        currentStrikethrough && "line-through",
-                        currentFont === "minecraft:illageralt" && "font-illager",
-                        currentFont === "minecraft:alt" && "font-enchanting"
-                    )}
-                >
-                    {currentObfuscated ? <ObfuscatedText text={part} isBold={currentBold} /> : part}
-                </span>
+                <MotdText
+                    key={i}
+                    text={part}
+                    style={{
+                        color: currentColor,
+                        font: currentFont,
+                        shadowColor: currentShadowColor,
+                        bold: currentBold,
+                        italic: currentItalic,
+                        underlined: currentUnderlined,
+                        strikethrough: currentStrikethrough,
+                        obfuscated: currentObfuscated,
+                    }}
+                />
             );
         }
     });

@@ -5,7 +5,7 @@ import { fetchRecords, fetchServer } from "@/core/lib/api"
 import type { Server } from "@/core/lib/api"
 import { averageByInterval } from "@/core/lib/chartUtils"
 import { CUSTOM_RANGE, resolveWindow, type DateRange } from "@/core/lib/period"
-import { DEFAULT_INTERVAL_MS, DEFAULT_RANGE_MS } from "@/core/lib/time"
+import { DEFAULT_INTERVAL_MS, DEFAULT_RANGE_MS, INTERVAL_10S_MS } from "@/core/lib/time"
 
 export function useServerData(initialServer: Server | null) {
     const { id } = useParams<{ id: string }>()
@@ -41,7 +41,7 @@ export function useServerData(initialServer: Server | null) {
     const [loadedFrom, setLoadedFrom] = useState(Infinity)
     // Infinity when the loaded records go up to now.
     const [loadedTo, setLoadedTo] = useState(Infinity)
-    // Points of the chart, averaged by interval, and the pings they come from.
+    // Points of the chart, averaged beyond the shortest interval, and the pings they come from.
     const [records, setRecords] = useState<{ date: number; value: number }[]>([])
     const [pings, setPings] = useState<{ date: number; value: number }[]>([])
     
@@ -225,7 +225,8 @@ export function useServerData(initialServer: Server | null) {
 
             const filtered = rawRecords.filter((r) => r.date >= window.from && r.date <= window.to)
 
-            setRecords(selectedInterval > 0 ? averageByInterval(filtered, selectedInterval) : filtered)
+            // The shortest interval shows every ping, one every 8 seconds or so.
+            setRecords(selectedInterval > INTERVAL_10S_MS ? averageByInterval(filtered, selectedInterval) : filtered)
             setPings(filtered)
 
             setAppliedRange(selectedRange)

@@ -21,6 +21,8 @@ interface PlayerDataPoint {
 
 const MAX_GAP_SECONDS = 30 * 60
 const GAP_MULTIPLIER = 2
+/** Servers are pinged every 8 seconds or so: one or two missed pings are not a gap. */
+const MIN_GAP_SECONDS = 30
 
 /**
  * Averages records (unix seconds) into fixed-size time buckets, sorted by date.
@@ -80,7 +82,9 @@ export function prepareSingleChartData(data: PlayerDataPoint[], intervalMs?: num
     const timestamps: number[] = []
     const values: (number | null)[] = []
 
-    const gapThreshold = intervalMs ? (intervalMs / 1000) * GAP_MULTIPLIER : MAX_GAP_SECONDS
+    const gapThreshold = intervalMs
+        ? Math.max(MIN_GAP_SECONDS, (intervalMs / 1000) * GAP_MULTIPLIER)
+        : MAX_GAP_SECONDS
 
     for (let i = 0; i < sorted.length; i++) {
         const currentPoint = sorted[i]

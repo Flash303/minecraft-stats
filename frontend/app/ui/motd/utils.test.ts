@@ -1,12 +1,13 @@
 import { describe, it, expect } from "vitest"
 import {
     flattenMotd,
-    getCharWidth,
-    generateHiddenString,
+    getObfuscationChars,
     getShadowColor,
+    measureLegacyText,
     parseArgb,
     wrapMinecraftText,
 } from "./utils"
+import { getCharWidth, getGlyphFont, splitByFont } from "./glyphs"
 import type { MotdInputNode } from "./types"
 
 // Out-of-contract input stays safe at runtime.
@@ -57,10 +58,35 @@ describe("getCharWidth", () => {
     })
 })
 
-describe("generateHiddenString", () => {
-    it("fills the target width", () => {
-        expect(generateHiddenString(10)).toBe("- ")
-        expect(generateHiddenString(0)).toBe("")
+describe("Unifont fallback", () => {
+    it("is half the size of the game's font", () => {
+        expect(getGlyphFont("━")).toBe("unifont")
+        expect(getCharWidth("━", false)).toBe(5)
+        expect(getCharWidth("━", true)).toBe(5.5)
+        expect(getGlyphFont("✔")).toBe("game")
+        expect(getCharWidth("✔", true)).toBe(8)
+    })
+
+    it("splits texts when the font changes, without cutting emojis", () => {
+        expect(splitByFont("a━━b")).toEqual([
+            { text: "a", font: "game" },
+            { text: "━━", font: "unifont" },
+            { text: "b", font: "game" },
+        ])
+        expect(splitByFont("🎄")).toEqual([{ text: "🎄", font: "unifont" }])
+    })
+
+    it("obfuscates thin characters with other thin ones", () => {
+        expect(getObfuscationChars("╷").every((char) => getCharWidth(char, false) === 1)).toBe(true)
+        expect(getObfuscationChars("*").every((char) => getCharWidth(char, false) === getCharWidth("*", false))).toBe(true)
+    })
+})
+
+describe("measureLegacyText", () => {
+    it("ignores codes and widens bold text until the next color", () => {
+        expect(measureLegacyText("WW")).toBe(12)
+        expect(measureLegacyText("§lW§cW")).toBe(13)
+        expect(measureLegacyText("&#ff0000§lW&s{block/tnt};")).toBe(15)
     })
 })
 
@@ -81,5 +107,11 @@ describe("wrapMinecraftText", () => {
     it("splits long words and honors explicit newlines", () => {
         expect(wrapMinecraftText("abcdefghij", 20)).toBe("abc\ndef\nghij")
         expect(wrapMinecraftText("a\nb", 100)).toBe("a\nb")
+        expect(wrapMinecraftText("🎄🎄", 9)).toBe("🎄\n🎄")
+    })
+
+    it("keeps 28 bold bars and a name on one line", () => {
+        const bars = "§l" + "━".repeat(14) + "§r"
+        expect(wrapMinecraftText(`${bars}» §lLemonCloud§r «${bars}\nSkyblock`, 267).split("\n")).toHaveLength(2)
     })
 })

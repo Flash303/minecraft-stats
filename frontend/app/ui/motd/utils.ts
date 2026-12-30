@@ -1,4 +1,5 @@
-import { MINECRAFT_COLORS, OBFUSCATION_CHARS, ENABLE_CUSTOM_HEADS } from "./constants";
+import { MINECRAFT_COLORS, OBFUSCATION_CHARS, THIN_OBFUSCATION_CHARS, ENABLE_CUSTOM_HEADS, FORMATTING_CODES, SPRITE_WIDTH } from "./constants";
+import { getCharWidth, getGlyphFont } from "./glyphs";
 import type { MotdInputNode, MotdInheritedStyle } from "./types";
 
 export function flattenMotd(node: MotdInputNode, inherited: MotdInheritedStyle = {}): string {
@@ -95,22 +96,6 @@ export function flattenMotd(node: MotdInputNode, inherited: MotdInheritedStyle =
     if (inherited.obfuscated) res += "§k";
 
     return res;
-}
-
-export function getCharWidth(c: string, bold: boolean): number {
-    if (c === '\n') return 0;
-    
-    let w = 5;
-    if ("ı!',.:;i|¡·".includes(c)) w = 1;
-    else if ("`lìí".includes(c)) w = 2;
-    else if ("Íİ \"()*I[]t{}ïî".includes(c)) w = 3;
-    else if ("<>fkªº▌⌡°ⁿ²".includes(c)) w = 4;
-    else if ("@~«»σ≡≈√".includes(c)) w = 6;
-    else if ("®½¼░╢╖╣║╗╝╜∞∅⌠".includes(c)) w = 7;
-    else if ("▒▓└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┌█▄▐▀".includes(c)) w = 8;
-    else if ("ŒœæÆ".includes(c)) w = 9;
-
-    return w + 1 + (bold ? 1 : 0);
 }
 
 export function wrapMinecraftText(text: string, maxWidth: number): string {
@@ -228,7 +213,7 @@ export function wrapMinecraftText(text: string, maxWidth: number): string {
         if (text[i] === '&' && text[i+1] === 's' && text[i+2] === '{') {
             const end = text.indexOf('};', i+3);
             if (end !== -1) {
-                if (currentWidth + 9 > maxWidth) {
+                if (currentWidth + SPRITE_WIDTH > maxWidth) {
                     if (lastSpaceGlobalIndex !== -1) {
                         lines.push(formatToPrepend + text.substring(lineStartIndex, lastSpaceGlobalIndex));
                         i = lastSpaceGlobalIndex; 
@@ -246,7 +231,7 @@ export function wrapMinecraftText(text: string, maxWidth: number): string {
                         i--; // Re-process this on the new line
                     }
                 } else {
-                    currentWidth += 9;
+                    currentWidth += SPRITE_WIDTH;
                     i = end + 1;
                 }
                 continue;
@@ -256,7 +241,7 @@ export function wrapMinecraftText(text: string, maxWidth: number): string {
         if (text[i] === '&' && text.substring(i, i+6) === '&head{') {
             const end = text.indexOf('};', i+6);
             if (end !== -1) {
-                if (currentWidth + 8 > maxWidth) {
+                if (currentWidth + SPRITE_WIDTH > maxWidth) {
                     if (lastSpaceGlobalIndex !== -1) {
                         lines.push(formatToPrepend + text.substring(lineStartIndex, lastSpaceGlobalIndex));
                         i = lastSpaceGlobalIndex; 
@@ -274,14 +259,14 @@ export function wrapMinecraftText(text: string, maxWidth: number): string {
                         i--;
                     }
                 } else {
-                    currentWidth += 8;
+                    currentWidth += SPRITE_WIDTH;
                     i = end + 1;
                 }
                 continue;
             }
         }
         
-        const c = text[i];
+        const c = String.fromCodePoint(text.codePointAt(i)!);
         if (c === '\n') {
             lines.push(formatToPrepend + text.substring(lineStartIndex, i));
             lineStartIndex = i + 1;
@@ -313,37 +298,26 @@ export function wrapMinecraftText(text: string, maxWidth: number): string {
         } else {
             if (c === ' ') lastSpaceGlobalIndex = i;
             currentWidth += w;
+            i += c.length - 1;
         }
     }
     lines.push(formatToPrepend + text.substring(lineStartIndex));
     return lines.join('\n');
 }
 
-export function generateHiddenString(targetWidth: number): string {
-    let res = "";
-    let current = 0;
-    while (current < targetWidth) {
-        if (targetWidth - current >= 6) {
-            res += "-";
-            current += 6;
-        } else if (targetWidth - current === 5) {
-            res += "f";
-            current += 5;
-        } else if (targetWidth - current === 4) {
-            res += " ";
-            current += 4;
-        } else if (targetWidth - current === 3) {
-            res += "l";
-            current += 3;
-        } else if (targetWidth - current === 2) {
-            res += "i";
-            current += 2;
-        } else {
-            res += "i";
-            current += 2;
+/** Width of a single line of legacy text, in Minecraft pixels. */
+export function measureLegacyText(text: string): number {
+    let width = 0;
+    let isBold = false;
+    for (const part of text.split(FORMATTING_CODES)) {
+        if (part.startsWith("&s{") || part.startsWith("&head{")) width += SPRITE_WIDTH;
+        else if (/^§l$/i.test(part)) isBold = true;
+        else if (/^(§[0-9a-frx]|&#)/i.test(part)) isBold = false;
+        else if (!/^(§[k-o]$|&[fh]\{)/i.test(part)) {
+            for (const char of part) width += getCharWidth(char, isBold);
         }
     }
-    return res;
+    return width;
 }
 
 export function getShadowColor(colorHex: string | undefined): string {
@@ -362,17 +336,18 @@ export function parseArgb(argb: number): string {
     return `rgba(${r}, ${g}, ${b}, ${a})`;
 }
 
+const obfuscationChars = new Map<number, string[]>();
 
-export const OBFUSCATION_MAP_NORMAL: Record<number, string[]> = {};
-export const OBFUSCATION_MAP_BOLD: Record<number, string[]> = {};
+for (const char of OBFUSCATION_CHARS) {
+    // Its few characters missing from the game's font would change size.
+    if (getGlyphFont(char) !== "game") continue;
+    const width = getCharWidth(char, false);
+    obfuscationChars.set(width, [...(obfuscationChars.get(width) ?? []), char]);
+}
+// Only Unifont has characters this thin.
+obfuscationChars.set(1, Array.from(THIN_OBFUSCATION_CHARS));
 
-for (let i = 0; i < OBFUSCATION_CHARS.length; i++) {
-    const c = OBFUSCATION_CHARS[i];
-    const wNormal = getCharWidth(c, false);
-    if (!OBFUSCATION_MAP_NORMAL[wNormal]) OBFUSCATION_MAP_NORMAL[wNormal] = [];
-    OBFUSCATION_MAP_NORMAL[wNormal].push(c);
-    
-    const wBold = getCharWidth(c, true);
-    if (!OBFUSCATION_MAP_BOLD[wBold]) OBFUSCATION_MAP_BOLD[wBold] = [];
-    OBFUSCATION_MAP_BOLD[wBold].push(c);
+/** Characters that can stand for an obfuscated one: the game keeps the same width. */
+export function getObfuscationChars(char: string): string[] {
+    return obfuscationChars.get(getCharWidth(char, false)) ?? [];
 }

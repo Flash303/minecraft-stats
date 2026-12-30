@@ -1,4 +1,5 @@
 import React from "react";
+import { SPRITE_WIDTH } from "../constants";
 
 export function SpriteImage({ src, alt, shadow, colorHex }: { src: string, alt: string, shadow?: string | null, colorHex?: string }) {
     const imgRef = React.useRef<HTMLImageElement>(null);
@@ -42,9 +43,9 @@ export function SpriteImage({ src, alt, shadow, colorHex }: { src: string, alt: 
         <span style={{ 
             display: 'inline-block',
             position: 'relative',
-            verticalAlign: 'text-top',
+            verticalAlign: 'baseline',
             lineHeight: 0,
-            filter: shadow ? `drop-shadow(2px 2px 0px ${shadow})` : 'none' 
+            filter: shadow ? `drop-shadow(${1 / 12}em ${1 / 12}em 0 ${shadow})` : 'none' 
         }}>
             {needsTint && (
                 <svg width="0" height="0" style={{ position: 'absolute' }}>
@@ -69,8 +70,8 @@ export function SpriteImage({ src, alt, shadow, colorHex }: { src: string, alt: 
                 decoding="async"
                 style={{ 
                     display: 'block', 
-                    height: '0.8888em',
-                    width: '0.8888em',
+                    height: `${SPRITE_WIDTH / 12}em`,
+                    width: `${SPRITE_WIDTH / 12}em`,
                     imageRendering: 'pixelated',
                     objectFit: 'cover',
                     objectPosition: 'top',

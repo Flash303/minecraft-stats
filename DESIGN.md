@@ -14,7 +14,7 @@ Un outil de stats précis, sombre et chaleureux : fond presque noir, un seul ora
 
 - **Les données d'abord.** Un graphe reste une courbe précise et lisible. On habille l'interface, jamais les données.
 - **Une seule couleur de marque.** L'orange désigne l'action principale, l'élément actif et la donnée principale. S'il est partout, il ne désigne plus rien.
-- **Sa propre identité, pas celle de Minecraft.** Pas de pixels, de blocs ni de textures dans l'interface. La police Minecraft sert uniquement à afficher ce qui vient du jeu (MOTD, liste des joueurs).
+- **Sa propre identité, pas celle de Minecraft.** Pas de pixels, de blocs ni de textures dans l'interface. La police Minecraft sert uniquement à afficher ce qui vient du jeu (MOTD, liste des joueurs). Là, on suit le jeu au pixel près : dimensions de `ui/motd/layout.ts`, largeurs de `ui/motd/glyphTable.ts`, et un message de version trop long dépasse à gauche du MOTD, comme dans la liste des serveurs.
 - **Épuré.** Pas de dégradé décoratif, pas de texte en capitales espacées, pas d'emoji.
 
 ## Logo et mascotte

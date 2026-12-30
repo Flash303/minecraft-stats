@@ -23,7 +23,8 @@ import { Taupi } from "@/ui/components/Taupi"
 import { ChartLoadingOverlay, ChartLoadingSpinner } from "@/ui/components/ChartLoadingOverlay"
 
 import { useLanguage } from "@/core/contexts/LanguageContext"
-import { computePlayerStats, getTimeRanges, getIntervals } from "@/core/lib/chartUtils"
+import { averageByInterval, computePlayerStats, getTimeRanges, getIntervals } from "@/core/lib/chartUtils"
+import { findRecordPingDate } from "@/core/hooks/charts"
 import { RollingNumber } from "@/ui/components/RollingNumber"
 
 import { ServerSidebar } from "@/pages/server-detail/components/ServerSidebar"
@@ -164,6 +165,19 @@ export default function ServerDetail() {
     // is still the one of the previous period.
     const stats = useMemo(() => computePlayerStats(pings, visibleRange) ?? computePlayerStats(pings), [pings, visibleRange])
     const periodMax = useMemo(() => computePlayerStats(pings)?.max, [pings])
+    // Two periods never have pings at the same instants: averages share theirs,
+    // for the tooltip to show both.
+    const isComparing = comparison !== undefined
+    const chartRecords = useMemo(
+        () => isComparing ? averageByInterval(records, appliedInterval) : records,
+        [isComparing, records, appliedInterval]
+    )
+    const recordPlayers = server?.peak_players
+    const recordDate = server?.peak_date
+    const recordPingDate = useMemo(
+        () => recordPlayers && recordDate ? findRecordPingDate(pings, { players: recordPlayers, date: recordDate }) : undefined,
+        [pings, recordPlayers, recordDate]
+    )
     // The visible range is on the main time axis, a zoom applies to both periods.
     const comparisonPings = comparison?.pings
     const comparisonShift = comparison?.shift ?? 0
@@ -255,8 +269,8 @@ export default function ServerDetail() {
                                 </ChartLoadingOverlay>
                             )
                         }
-                        data={records}
-                        record={record}
+                        data={chartRecords}
+                        record={record && { players: record.players, date: recordPingDate ?? record.date }}
                         serverName={server.name}
                         interval={appliedInterval}
                         timeRange={timeLimits}

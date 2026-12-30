@@ -9,3 +9,11 @@ export const CODE_TO_COLOR: Record<string, string> = {
 export const OBFUSCATION_CHARS = "ÀÁÂÈÊËÍÓÔÕÚßãõğİıŒœŞşŴŵŽž       !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αβΓπΣσμτΦΘΩδ∞∅∈∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■";
 
 export const ENABLE_CUSTOM_HEADS = true;
+
+export const THIN_OBFUSCATION_CHARS = "╷╵╎┆┊";
+
+/** Everything that is not text in a flattened MOTD: legacy codes and our own markers. */
+export const FORMATTING_CODES = /(§x(?:§[0-9a-fA-F]){6}|§[0-9a-fk-or]|&#[0-9a-fA-F]{6}|&f{[^}]+};|&s{[^}]+};|&head{[^}]+};|&h{[^}]*};|\n)/i;
+
+/** Width of an image or a player head in a text, in Minecraft pixels. */
+export const SPRITE_WIDTH = 8;

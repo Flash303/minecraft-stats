@@ -153,7 +153,8 @@ export function ChangeIpModal({ server, onSuccess, triggerToast, t, open, onOpen
                                     {pingResult.motd && (
                                         <div className="w-full max-w-full overflow-x-auto flex justify-center pb-2">
                                             <div className="w-fit overflow-hidden rounded-lg transform origin-top md:scale-90 lg:scale-100">
-                                                <MinecraftMotd 
+                                                <MinecraftMotd
+                                                    className="sm:[--mc:1.5px]"
                                                     motd={pingResult.motd} 
                                                     serverName={server.name}
                                                     currentPlayers={pingResult.current_players || 0}
