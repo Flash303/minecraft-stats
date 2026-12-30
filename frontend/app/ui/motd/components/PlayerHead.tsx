@@ -1,3 +1,5 @@
+import { SPRITE_WIDTH } from "../constants";
+
 export function PlayerHead({ base64, playerName, hat }: { base64?: string, playerName?: string, hat: boolean }) {
     let url = "";
     if (playerName) {
@@ -18,10 +20,10 @@ export function PlayerHead({ base64, playerName, hat }: { base64?: string, playe
         <span style={{ 
             display: 'inline-block',
             position: 'relative',
-            verticalAlign: 'text-top',
+            verticalAlign: 'baseline',
             lineHeight: 0,
-            height: '1em',
-            width: '0.8888em',
+            height: `${SPRITE_WIDTH / 12}em`,
+            width: `${SPRITE_WIDTH / 12}em`,
         }}>
             {/* Base head (x: 8, y: 8, w: 8, h: 8) */}
             <span style={{

@@ -8,14 +8,35 @@ import {
   TooltipTrigger,
 } from "@/ui/components/tooltip";
 import { CursorTooltip } from "./components/CursorTooltip";
-import { generateHiddenString } from "./utils";
 import { parseLegacyText } from "./parser";
 import type { MinecraftMotdProps } from "./types";
 import { useLanguage } from "@/core/contexts/LanguageContext";
 import { flattenMotd, wrapMinecraftText } from "./utils";
+import {
+    getVersionOverhang,
+    ICON_SIZE,
+    LINE_HEIGHT,
+    MAX_OVERHANG,
+    mc,
+    MOTD_TOP,
+    PING_RIGHT,
+    PING_WIDTH,
+    ROW_HEIGHT,
+    ROW_PADDING,
+    ROW_WIDTH,
+    STATUS_RIGHT,
+    TEXT_LEFT,
+    TEXT_WIDTH,
+} from "./layout";
 
-export function MinecraftMotd({ 
-    motd, 
+const FALLBACK_ICON = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAzSURBVGhD7cExAQAAAMKg9U9tCy8gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuBk4KAAAEyqOaAAAAABJRU5ErkJggg=="
+
+const MAX_MOTD_LINES = 2
+const DEFAULT_MOTD_COLOR = "#808080"
+const VERSION_COLOR = "#FF5555"
+
+export function MinecraftMotd({
+    motd,
     className,
     serverName = "Minecraft Server",
     currentPlayers = 0,
@@ -27,139 +48,121 @@ export function MinecraftMotd({
 }: MinecraftMotdProps) {
     const { t } = useLanguage()
     const actualMotd = motd || { text: "A Minecraft Server", color: "dark_gray" };
-    
-    const displayFavicon = favicon || default_icon;
-
-    const guiScale = 2;
-    const listWidth = 304; // Standard Minecraft list width
-    const textMaxWidth = listWidth - 32 - 2; // Width in MC pixels
-    
-    const fontHeight = 9 * guiScale;
-    const iconSize = 32 * guiScale;
-    const margin = 2 * guiScale;
-    const maxLines = 2;
 
     // Fully parse MOTD to replicate exact Minecraft text wrapping
-    const flatMotd = flattenMotd(actualMotd);
-    const wrappedMotd = wrapMinecraftText(flatMotd, textMaxWidth);
-    // Limit to exactly 2 lines
-    const finalLines = wrappedMotd.split('\n').slice(0, 2).join('\n');
-    const renderedNodes = parseLegacyText(finalLines);
+    const lines = wrapMinecraftText(flattenMotd(actualMotd), TEXT_WIDTH).split('\n').slice(0, MAX_MOTD_LINES).join('\n');
+
+    // Incompatible server: the game shows its version instead of the players.
+    const version = typeof currentPlayers === "string" ? currentPlayers : null
+    const overhang = version === null ? 0 : getVersionOverhang(version)
+
+    const status = (
+        <span
+            className="flex justify-end overflow-x-clip whitespace-pre text-[#aaaaaa]"
+            style={{ maxWidth: mc(ROW_WIDTH - STATUS_RIGHT + MAX_OVERHANG) }}
+        >
+            {version === null ? (
+                <span>{parseLegacyText(`§7${currentPlayers}§8/§7${maxPlayers}`)}</span>
+            ) : (
+                <span>{parseLegacyText(version, VERSION_COLOR)}</span>
+            )}
+        </span>
+    )
 
     return (
-        <div className={cn(
-            "flex p-[4px] mx-auto w-fit",
-            !backgroundUrl && "bg-[#000000]",
-            className
-        )} style={{ 
-            maxWidth: '100%',
-            backgroundImage: backgroundUrl ? `linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url(${backgroundUrl})` : undefined,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center'
-        }}>
-            <div 
-                className="flex items-start shrink-0"
-                style={{ marginRight: `${margin}px` }}
-            >
-                <img
-                    style={{ width: `${iconSize}px`, height: `${iconSize}px` }}
-                    src={displayFavicon}
-                    alt={t("alt.serverLogo", { name: serverName })}
-                    loading="lazy"
-                    decoding="async"
-                    onError={(e) => { (e.target as HTMLImageElement).src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAAzSURBVGhD7cExAQAAAMKg9U9tCy8gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuBk4KAAAEyqOaAAAAABJRU5ErkJggg==' }}
-                />
-            </div>
-            <div 
-                className="flex flex-col flex-grow overflow-hidden"
-                style={{ maxWidth: '100%' }}
-            >
-                {/* Hidden string to force exact rendered width of MC text */}
-                <div 
-                    className="h-0 overflow-hidden pointer-events-none select-none font-minecraft opacity-0" 
+        <div
+            dir="ltr"
+            className={cn("relative mx-auto shrink-0 font-minecraft [--mc:1.5px] sm:[--mc:2px]", className)}
+            style={{
+                width: mc(ROW_WIDTH),
+                height: mc(ROW_HEIGHT),
+                // One Minecraft pixel is a twelfth of the font size.
+                fontSize: mc(12),
+                lineHeight: mc(LINE_HEIGHT),
+            }}
+        >
+            {/* Dark like the game behind what sticks out, unless the page already is. */}
+            {overhang > 0 && (
+                <div
                     aria-hidden="true"
-                    style={{ fontSize: `${fontHeight}px`, whiteSpace: 'pre' }}
-                >
-                    {generateHiddenString(textMaxWidth)}
-                </div>
-                <div 
-                    className="flex w-full items-center font-minecraft"
-                    style={{ fontSize: `${fontHeight}px`, height: `${fontHeight}px`, marginBottom: '4px' }}
-                >
-                    <span className="text-white truncate">{serverName}</span>
-                    <span className="text-[#aaaaaa] ml-auto flex items-center shrink-0 whitespace-pre">
-                        {(() => {
-                            const playerContent = typeof currentPlayers === 'string' ? (
-                                <>{parseLegacyText("§4" + currentPlayers)}</>
-                            ) : (
-                                <>
-                                    {currentPlayers}
-                                    <span className="mx-[2px] text-[#555555]">/</span>
-                                    {maxPlayers}
-                                </>
-                            );
-
-                            return lastSample ? (
-                                <CursorTooltip 
-                                    fontHeight={fontHeight}
-                                    content={
-                                        <div className="flex flex-col text-left whitespace-pre-wrap">
-                                            {lastSample.trimEnd().split('\n').map((line, i) => (
-                                                <div key={i} className="min-h-[18px]">
-                                                    {parseLegacyText(line)}
-                                                </div>
-                                            ))}
-                                        </div>
-                                    }
-                                >
-                                    {playerContent}
-                                </CursorTooltip>
-                            ) : (
-                                <>{playerContent}</>
-                            );
-                        })()}
-                        <div className="flex items-center ml-[4px]">
-                            <Tooltip delayDuration={0}>
-                                <TooltipTrigger asChild>
-                                    <div>
-                                        <img
-                                            className="flex-shrink-0"
-                                            style={{ height: `${fontHeight}px`, imageRendering: "pixelated" }}
-                                            src={typeof currentPlayers === 'string' ? pingUnknownIcon : pingIcon}
-                                            alt=""
-                                            loading="lazy"
-                                            decoding="async"
-                                            onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
-                                        />
-                                    </div>
-                                </TooltipTrigger>
-                                {pingTime != null && (
-                                    <TooltipContent 
-                                        side="top" 
-                                        className="bg-[#111111] border-[#333333] text-white px-2 py-1 text-xs"
-                                    >
-                                        <p>{pingTime} ms</p>
-                                    </TooltipContent>
-                                )}
-                            </Tooltip>
-                        </div>
-                    </span>
-                </div>
-                <pre
-                    className="m-0 text-[#AAAAAA] overflow-hidden font-minecraft"
+                    className="absolute top-0 rounded-l-lg bg-black dark:hidden"
                     style={{
-                        whiteSpace: "pre",
-                        width: "100%",
-                        fontSize: `${fontHeight}px`,
-                        lineHeight: `${fontHeight}px`,
-                        maxHeight: `${fontHeight * maxLines}px`,
+                        right: mc(ROW_WIDTH - ICON_SIZE / 2),
+                        width: mc(overhang + ICON_SIZE / 2 + ROW_PADDING * 2),
+                        height: mc(LINE_HEIGHT + ROW_PADDING * 2),
                     }}
-                >
-                    <div className="w-full text-left">
-                        {renderedNodes}
-                    </div>
-                </pre>
+                />
+            )}
+            <div
+                className="absolute inset-0 rounded-lg bg-black bg-cover bg-center"
+                style={{
+                    backgroundImage: backgroundUrl ? `linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url(${backgroundUrl})` : undefined,
+                }}
+            />
+            <span
+                className="absolute truncate text-white"
+                style={{ left: mc(TEXT_LEFT), top: mc(ROW_PADDING), maxWidth: mc(TEXT_WIDTH), height: mc(LINE_HEIGHT + 2) }}
+            >
+                {parseLegacyText(serverName, "#FFFFFF")}
+            </span>
+            {/* The lines fit already, except with another font, while ours loads. */}
+            <pre
+                className="absolute m-0 overflow-x-clip whitespace-pre text-left font-minecraft"
+                style={{ left: mc(TEXT_LEFT), top: mc(ROW_PADDING + MOTD_TOP), width: mc(TEXT_WIDTH + 1) }}
+            >
+                {parseLegacyText(lines, DEFAULT_MOTD_COLOR)}
+            </pre>
+            <img
+                className="absolute max-w-none"
+                style={{ left: mc(ROW_PADDING), top: mc(ROW_PADDING), width: mc(ICON_SIZE), height: mc(ICON_SIZE) }}
+                src={favicon || default_icon}
+                alt={t("alt.serverLogo", { name: serverName })}
+                loading="lazy"
+                decoding="async"
+                onError={(e) => { (e.target as HTMLImageElement).src = FALLBACK_ICON }}
+            />
+            {/* Last, like in the game: a long version covers the name and the icon. */}
+            <div className="absolute w-max" style={{ right: mc(STATUS_RIGHT), top: mc(ROW_PADDING) }}>
+                {lastSample ? (
+                    <CursorTooltip
+                        fontHeight={18}
+                        content={
+                            <div className="flex flex-col text-left whitespace-pre-wrap">
+                                {lastSample.trimEnd().split('\n').map((line, i) => (
+                                    <div key={i} className="min-h-[18px]">
+                                        {parseLegacyText(line)}
+                                    </div>
+                                ))}
+                            </div>
+                        }
+                    >
+                        {status}
+                    </CursorTooltip>
+                ) : status}
             </div>
+            <Tooltip delayDuration={0}>
+                <TooltipTrigger asChild>
+                    <div className="absolute" style={{ right: mc(PING_RIGHT), top: mc(ROW_PADDING) }}>
+                        <img
+                            className="max-w-none"
+                            style={{ width: mc(PING_WIDTH), height: mc(PING_WIDTH), imageRendering: "pixelated" }}
+                            src={version === null ? pingIcon : pingUnknownIcon}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
+                        />
+                    </div>
+                </TooltipTrigger>
+                {pingTime != null && (
+                    <TooltipContent
+                        side="top"
+                        className="bg-[#111111] border-[#333333] text-white px-2 py-1 text-xs"
+                    >
+                        <p>{pingTime} ms</p>
+                    </TooltipContent>
+                )}
+            </Tooltip>
         </div>
     )
 }
