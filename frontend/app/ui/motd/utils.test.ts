@@ -88,6 +88,11 @@ describe("measureLegacyText", () => {
         expect(measureLegacyText("§lW§cW")).toBe(13)
         expect(measureLegacyText("&#ff0000§lW&s{block/tnt};")).toBe(15)
     })
+
+    it("ignores unknown codes, like the game", () => {
+        expect(measureLegacyText("W§ W")).toBe(12)
+        expect(measureLegacyText("§lW§xW§")).toBe(14)
+    })
 })
 
 describe("getShadowColor", () => {
@@ -108,6 +113,10 @@ describe("wrapMinecraftText", () => {
         expect(wrapMinecraftText("abcdefghij", 20)).toBe("abc\ndef\nghij")
         expect(wrapMinecraftText("a\nb", 100)).toBe("a\nb")
         expect(wrapMinecraftText("🎄🎄", 9)).toBe("🎄\n🎄")
+    })
+
+    it("keeps a word that fits when only the space after it overflows", () => {
+        expect(wrapMinecraftText("WW WW WW", 28)).toBe("WW WW\nWW")
     })
 
     it("keeps 28 bold bars and a name on one line", () => {
