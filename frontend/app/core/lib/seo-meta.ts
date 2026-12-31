@@ -43,6 +43,8 @@ export function siteTitle(lang: Language, titleKey: string): string {
 export interface DocumentMeta {
     title: string;
     description: string;
+    /** For link previews, when it differs from `description`. */
+    socialDescription?: string;
 }
 
 export interface RouteMetaHandle {
@@ -54,9 +56,9 @@ export function applyDocumentMeta(meta: DocumentMeta): void {
     document.title = meta.title;
     document.head.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
     document.head.querySelector('meta[property="og:title"]')?.setAttribute("content", meta.title);
-    document.head.querySelector('meta[property="og:description"]')?.setAttribute("content", meta.description);
+    document.head.querySelector('meta[property="og:description"]')?.setAttribute("content", meta.socialDescription ?? meta.description);
     document.head.querySelector('meta[name="twitter:title"]')?.setAttribute("content", meta.title);
-    document.head.querySelector('meta[name="twitter:description"]')?.setAttribute("content", meta.description);
+    document.head.querySelector('meta[name="twitter:description"]')?.setAttribute("content", meta.socialDescription ?? meta.description);
 }
 
 export function getServerDocumentMeta(server: Server | null, lang: Language): DocumentMeta {
@@ -74,8 +76,21 @@ export function getServerDocumentMeta(server: Server | null, lang: Language): Do
         : server.last_status === "offline"
           ? ` ${translateMeta(lang, "seo.statusOffline")}`
           : "";
-    const description = `${translateMeta(lang, "seo.serverDescription", { name: server.name, ip: server.ip })}${playersText}`;
-    return { title, description };
+    // Apps keep a link preview as it was when posted: no live count in its text,
+    // the preview image shows one with its date.
+    const socialDescription = translateMeta(lang, "seo.serverDescription", { name: server.name, ip: server.ip });
+    return { title, description: `${socialDescription}${playersText}`, socialDescription };
+}
+
+const OG_IMAGE_REFRESH_MS = 10 * 60 * 1000;
+
+/**
+ * Preview image of a server. Apps cache images by URL: `t` changes every ten
+ * minutes, for a link shared later to get a fresh one.
+ */
+export function serverOgImageUrl(serverId: number, lang: Language, now: number): string {
+    const t = Math.floor(now / OG_IMAGE_REFRESH_MS);
+    return `${APP_URL}/server/${serverId}/og.png?${LANGUAGE_PARAM}=${lang}&t=${t}`;
 }
 
 export function truncateDescription(text: string, max = 157): string {

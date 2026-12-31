@@ -279,6 +279,8 @@ export function wrapMinecraftText(text: string, maxWidth: number): string {
         const w = getCharWidth(c, isBold);
         
         if (currentWidth + w > maxWidth) {
+            // The game breaks on the space that overflows, keeping the word before it.
+            if (c === ' ') lastSpaceGlobalIndex = i;
             if (lastSpaceGlobalIndex !== -1) {
                 lines.push(formatToPrepend + text.substring(lineStartIndex, lastSpaceGlobalIndex));
                 i = lastSpaceGlobalIndex; 
@@ -312,8 +314,8 @@ export function measureLegacyText(text: string): number {
     for (const part of text.split(FORMATTING_CODES)) {
         if (part.startsWith("&s{") || part.startsWith("&head{")) width += SPRITE_WIDTH;
         else if (/^§l$/i.test(part)) isBold = true;
-        else if (/^(§[0-9a-frx]|&#)/i.test(part)) isBold = false;
-        else if (!/^(§[k-o]$|&[fh]\{)/i.test(part)) {
+        else if (/^(§[0-9a-fr]|§x§|&#)/i.test(part)) isBold = false;
+        else if (!/^(§|&[fh]\{)/i.test(part)) {
             for (const char of part) width += getCharWidth(char, isBold);
         }
     }

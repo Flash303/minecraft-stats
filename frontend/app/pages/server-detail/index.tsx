@@ -4,7 +4,7 @@ import type { LoaderFunctionArgs, MetaFunction } from "react-router"
 import { fetchServer, getServerIconUrl } from "@/core/lib/api"
 import type { Server } from "@/core/lib/api"
 import { APP_URL } from "@/core/lib/config"
-import { alternateLanguageLinks, applyDocumentMeta, canonicalLink, getServerDocumentMeta, localizedUrl, urlLanguage, type RouteMetaHandle } from "@/core/lib/seo-meta"
+import { alternateLanguageLinks, applyDocumentMeta, canonicalLink, getServerDocumentMeta, localizedUrl, serverOgImageUrl, urlLanguage, type RouteMetaHandle } from "@/core/lib/seo-meta"
 import type { Language } from "@/core/lib/i18n"
 
 // Keep static: lazy loading shows an empty Suspense fallback on hydration refresh.
@@ -48,9 +48,10 @@ export async function clientLoader({ params }: LoaderFunctionArgs) {
 
 async function loadServer(id: string | undefined, forwardedFor?: string | null) {
     try {
-        return { initialServer: await fetchServer(Number(id), undefined, forwardedFor) }
+        // `loadedAt` is serialized with the page: meta() gives the same result on both sides.
+        return { initialServer: await fetchServer(Number(id), undefined, forwardedFor), loadedAt: Date.now() }
     } catch {
-        return { initialServer: null }
+        return { initialServer: null, loadedAt: Date.now() }
     }
 }
 
@@ -71,7 +72,8 @@ export const meta: MetaFunction<typeof loader> = (args) => {
         ]
     }
     const server = data.initialServer
-    const { title, description } = getServerDocumentMeta(server, lang)
+    const { title, description, socialDescription } = getServerDocumentMeta(server, lang)
+    const image = serverOgImageUrl(server.id, lang, data.loadedAt)
     const path = `/server/${server.id}`
     const urlLang = urlLanguage(args.location)
     return [
@@ -82,19 +84,16 @@ export const meta: MetaFunction<typeof loader> = (args) => {
         { property: "og:type", content: "website" },
         { property: "og:site_name", content: "Minecraft-Stats" },
         { property: "og:title", content: title },
-        { property: "og:description", content: description },
+        { property: "og:description", content: socialDescription },
         { property: "og:url", content: localizedUrl(path, urlLang) },
-        {
-            property: "og:image",
-            content: getServerIconUrl(server.id)
-        },
+        { property: "og:image", content: image },
+        { property: "og:image:type", content: "image/png" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
         { property: "twitter:card", content: "summary_large_image" },
         { property: "twitter:title", content: title },
-        { property: "twitter:description", content: description },
-        {
-            property: "twitter:image",
-            content: getServerIconUrl(server.id)
-        }
+        { property: "twitter:description", content: socialDescription },
+        { property: "twitter:image", content: image }
     ]
 }
 

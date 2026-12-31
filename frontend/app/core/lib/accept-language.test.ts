@@ -73,3 +73,21 @@ describe("resolveRequestLanguage", () => {
         expect(resolveRequestLanguage(req("https://mc-stats.fr/"))).toBe("fr")
     })
 })
+
+describe("link preview bots", () => {
+    const DISCORD = "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)"
+    const resolve = (url: string, headers: Record<string, string>) =>
+        resolveRequestLanguage(new Request(url, { headers }))
+
+    it("default to English", () => {
+        expect(resolve("https://mc-stats.fr/server/2", { "User-Agent": DISCORD })).toBe("en")
+    })
+
+    it("follow the language of the link", () => {
+        expect(resolve("https://mc-stats.fr/server/2?lang=fr", { "User-Agent": DISCORD })).toBe("fr")
+    })
+
+    it("do not change the default of search engines", () => {
+        expect(resolve("https://mc-stats.fr/server/2", { "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1)" })).toBe("fr")
+    })
+})

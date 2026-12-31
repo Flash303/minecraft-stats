@@ -85,7 +85,7 @@ export function parseLegacyText(text: string, baseColor?: string): React.ReactNo
                 currentUnderlined = false;
                 currentStrikethrough = false;
                 currentObfuscated = false;
-            } else if (code.startsWith('§x')) {
+            } else if (code.startsWith('§x§')) {
                 let hex = '#';
                 for (let j = 2; j < code.length; j += 2) {
                     hex += code[j+1];

@@ -33,11 +33,13 @@ export async function loader({ request }: Route.LoaderArgs) {
   // If the API is unavailable, serve a minimal sitemap instead of a 500
   const servers = await fetchServers(undefined, false, forwardedFor).catch(() => []);
   
+  // One <url> per server, not one per language: 21x the entries would make a
+  // ~30 MB sitemap. The variants carry the full hreflang set in their <head>.
   const urls = servers.map(server => `
   <url>
     <loc>${APP_URL}/server/${server.id}</loc>
     <changefreq>hourly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.8</priority>${alternates(`/server/${server.id}`)}
   </url>`).join('');
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

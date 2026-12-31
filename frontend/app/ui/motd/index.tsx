@@ -105,9 +105,10 @@ export function MinecraftMotd({
             >
                 {parseLegacyText(serverName, "#FFFFFF")}
             </span>
-            {/* The lines fit already, except with another font, while ours loads. */}
+            {/* The lines fit already, except with another font, while ours loads.
+                Each one follows the direction of its own text, like in the game (Hebrew, Arabic). */}
             <pre
-                className="absolute m-0 overflow-x-clip whitespace-pre text-left font-minecraft"
+                className="absolute m-0 overflow-x-clip whitespace-pre text-left font-minecraft [unicode-bidi:plaintext]"
                 style={{ left: mc(TEXT_LEFT), top: mc(ROW_PADDING + MOTD_TOP), width: mc(TEXT_WIDTH + 1) }}
             >
                 {parseLegacyText(lines, DEFAULT_MOTD_COLOR)}
