@@ -99,9 +99,9 @@ export function Header() {
                 <Link
                     to="/"
                     aria-label={t("header.title")}
-                    className="group -ml-1.5 flex h-11 shrink-0 items-center gap-2 rounded-full px-1.5 transition-colors hover:bg-muted xs:pr-4"
+                    className="-ml-1.5 flex h-11 shrink-0 items-center gap-2 rounded-xl px-1.5 transition-colors hover:bg-muted xs:pr-4"
                 >
-                    <Logo className="size-8 transition-transform duration-200 ease-out group-hover:scale-110 group-active:scale-95 motion-reduce:transform-none" />
+                    <Logo className="size-8" />
                     <span className="xs:inline hidden font-display text-base font-extrabold tracking-tight whitespace-nowrap text-foreground sm:text-lg">
                         {t("header.title")}
                     </span>
