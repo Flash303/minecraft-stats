@@ -5,6 +5,7 @@ import { redirect, useLoaderData, type LoaderFunctionArgs, type MetaFunction } f
 import { Info } from "lucide-react"
 import { useLanguage } from "@/core/contexts/LanguageContext"
 import { fetchServer, fetchServers, type Server } from "@/core/lib/api"
+import { getVisitorIp } from "@/core/lib/api/client"
 import type { Language } from "@/core/lib/i18n"
 import { SERVER_MOTD_QUERY_KEY, SERVERS_QUERY_KEY } from "@/core/lib/query-keys"
 import { buildRanking, DEFAULT_RANKING, parseRanking, rankingPath, RANKINGS, type Ranking } from "@/core/lib/rankings"
@@ -111,13 +112,13 @@ function getMotdFields(server: Server) {
 export async function loader(args: LoaderFunctionArgs): Promise<RankingData> {
     const ranking = requireRanking(args)
     const { headers } = args.request
-    const forwardedFor = headers.get("x-forwarded-for") || headers.get("cf-connecting-ip") || headers.get("x-real-ip")
+    const visitorIp = getVisitorIp(headers)
     try {
-        const servers = await fetchServers(undefined, false, forwardedFor)
+        const servers = await fetchServers(undefined, false, visitorIp)
         const initialServers = selectInitialServers(servers, ranking)
         const leader = initialServers[0]
         if (leader && ranking !== "latest") {
-            leader.last_motd = (await fetchServer(leader.id, undefined, forwardedFor))?.last_motd
+            leader.last_motd = (await fetchServer(leader.id, undefined, visitorIp))?.last_motd
         }
         return { ranking, initialServers }
     } catch (e) {

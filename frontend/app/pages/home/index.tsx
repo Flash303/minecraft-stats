@@ -5,6 +5,7 @@ import {
 } from "react-router"
 import { useQuery } from "@tanstack/react-query"
 import { fetchServers } from "@/core/lib/api"
+import { getVisitorIp } from "@/core/lib/api/client"
 import type { Server } from "@/core/lib/api"
 import { Taupi } from "@/ui/components/Taupi"
 import { ServerCard } from "@/pages/home/components/ServerCard"
@@ -83,7 +84,7 @@ function toServerCardSummary(server: Server): Server {
 }
 
 export async function loader({ request }: LoaderFunctionArgs) {
-    const forwardedFor = request.headers.get("x-forwarded-for") || request.headers.get("cf-connecting-ip") || request.headers.get("x-real-ip");
+    const visitorIp = getVisitorIp(request.headers);
     // Disable stats for SSR to avoid a 4.6MB payload in the HTML.
     // React Query fetches the stats in the background on the client.
     //
@@ -96,7 +97,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
     // changes nothing client-side (React Query seeding + background refetch
     // are untouched; the mini-chart stats are fetched per page on the client).
     try {
-        const servers = await fetchServers(undefined, false, forwardedFor)
+        const servers = await fetchServers(undefined, false, visitorIp)
         return { initialServers: servers.map(toServerCardSummary) }
     } catch (e) {
         console.error("SSR Error:", e)

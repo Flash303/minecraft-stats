@@ -50,7 +50,7 @@ export function normalizeServerData(server: unknown): Server {
 export async function fetchServers(
     token?: string,
     includeStats?: boolean,
-    forwardedFor?: string | null,
+    visitorIp?: string | null,
     ids?: readonly number[]
 ): Promise<Server[]> {
     const params = new URLSearchParams({ summary: "true" })
@@ -58,7 +58,7 @@ export async function fetchServers(
     if (ids) params.set("ids", ids.join(","))
     const url = `${API_BASE}/servers?${params}`
     const res = await fetch(url, {
-        headers: getHeaders(token, forwardedFor)
+        headers: getHeaders(token, visitorIp)
     })
     if (res.status === 429) throw new Error('RATE_LIMIT')
     if (!res.ok) throw new Error(`Failed to fetch servers: ${res.status}`)
@@ -97,10 +97,10 @@ export async function fetchMyServers(token: string, includeStats?: boolean): Pro
         return []
     }
 }
-export async function fetchServer(id: number | string, token?: string, forwardedFor?: string | null): Promise<Server | null> {
+export async function fetchServer(id: number | string, token?: string, visitorIp?: string | null): Promise<Server | null> {
     try {
         const res = await fetch(`${API_BASE}/servers/${id}`, {
-            headers: getHeaders(token, forwardedFor)
+            headers: getHeaders(token, visitorIp)
         })
         
         if (!res.ok) {

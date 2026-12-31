@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { Link, useLoaderData, useRouteError } from "react-router"
 import type { LoaderFunctionArgs, MetaFunction } from "react-router"
 import { fetchServer, getServerIconUrl } from "@/core/lib/api"
+import { getVisitorIp } from "@/core/lib/api/client"
 import type { Server } from "@/core/lib/api"
 import { APP_URL } from "@/core/lib/config"
 import { alternateLanguageLinks, applyDocumentMeta, canonicalLink, getServerDocumentMeta, localizedUrl, serverOgImageUrl, urlLanguage, type RouteMetaHandle } from "@/core/lib/seo-meta"
@@ -35,21 +36,17 @@ import { useServerData } from "./hooks/useServerData"
 import { usePeriodComparison } from "./hooks/usePeriodComparison"
 
 export async function loader({ request, params }: LoaderFunctionArgs) {
-    const forwardedFor =
-        request.headers.get("x-forwarded-for") ||
-        request.headers.get("cf-connecting-ip") ||
-        request.headers.get("x-real-ip")
-    return loadServer(params.id, forwardedFor)
+    return loadServer(params.id, getVisitorIp(request.headers))
 }
 
 export async function clientLoader({ params }: LoaderFunctionArgs) {
     return loadServer(params.id)
 }
 
-async function loadServer(id: string | undefined, forwardedFor?: string | null) {
+async function loadServer(id: string | undefined, visitorIp?: string | null) {
     try {
         // `loadedAt` is serialized with the page: meta() gives the same result on both sides.
-        return { initialServer: await fetchServer(Number(id), undefined, forwardedFor), loadedAt: Date.now() }
+        return { initialServer: await fetchServer(Number(id), undefined, visitorIp), loadedAt: Date.now() }
     } catch {
         return { initialServer: null, loadedAt: Date.now() }
     }
