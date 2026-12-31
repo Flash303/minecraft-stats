@@ -1,8 +1,11 @@
 import { useNavigate } from "react-router"
 import type { Server } from "@/core/lib/api"
-import { ArrowLeft, Copy, Check } from "lucide-react"
+import { ArrowLeft, Copy, Check, Share2 } from "lucide-react"
+import { APP_URL } from "@/core/lib/config"
 import { cn, getServerIp } from "@/core/lib/utils"
 import { useCopyServerIp } from "@/core/hooks/useCopyServerIp"
+import { useShareLink } from "@/core/hooks/useShareLink"
+import { Button } from "@/ui/components/button"
 import { ServerIcon } from "@/ui/components/ServerIcon"
 import { labyLogoClass, lunarLogoClass } from "@/core/lib/theme-colors"
 import { LunarLogo } from "@/ui/components/LunarLogo"
@@ -19,6 +22,7 @@ interface ServerDetailHeaderProps {
 
 export function ServerDetailHeader({ server, t, language, backgroundUrl }: ServerDetailHeaderProps) {
     const { copied, copy } = useCopyServerIp(server.ip, server.port, server.type)
+    const { copied: linkCopied, share } = useShareLink(server.name, `${APP_URL}/server/${server.id}`)
     const navigate = useNavigate()
 
     const isOnline = server.last_status === "online"
@@ -38,14 +42,26 @@ export function ServerDetailHeader({ server, t, language, backgroundUrl }: Serve
 
     return (
         <div className="flex flex-col gap-6">
-            <a
-                href="/"
-                onClick={handleBackClick}
-                className="flex items-center gap-1.5 self-start text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-                <ArrowLeft className="h-4 w-4" />
-                {t("common.backToHome")}
-            </a>
+            <div className="flex items-center justify-between gap-4">
+                <a
+                    href="/"
+                    onClick={handleBackClick}
+                    className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                    <ArrowLeft className="h-4 w-4" />
+                    {t("common.backToHome")}
+                </a>
+                {/* The installed app has no address bar to copy the link from. */}
+                <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={share}
+                    className="relative cursor-pointer before:absolute before:-inset-1 lg:hidden"
+                >
+                    {linkCopied ? <Check aria-hidden="true" className="text-success" /> : <Share2 aria-hidden="true" />}
+                    <span aria-live="polite">{t(linkCopied ? "common.copied" : "common.share")}</span>
+                </Button>
+            </div>
 
             <div className="flex flex-wrap items-center justify-between gap-6">
                 <div className="flex min-w-0 items-center gap-4 sm:gap-5">
