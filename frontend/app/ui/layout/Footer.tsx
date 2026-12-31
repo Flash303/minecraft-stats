@@ -9,6 +9,7 @@ import { Logo } from "@/ui/components/Logo"
 import { PageContainer } from "./PageContainer"
 
 const GITHUB_URL = "https://github.com/Flash303/minecraft-stats"
+const STATUS_URL = "https://status.mc-stats.fr"
 
 export function Footer() {
     const { t } = useLanguage()
@@ -41,6 +42,7 @@ export function Footer() {
                         <FooterLink to={API_DOCS_URL}>API</FooterLink>
                         <FooterLink to="/mcp">MCP</FooterLink>
                         <FooterLink to={GITHUB_URL}>{t("footer.github")}</FooterLink>
+                        <FooterLink to={STATUS_URL}>{t("footer.status")}</FooterLink>
                     </LinkGroup>
                     <LinkGroup title={t("footer.legalGroup")}>
                         <FooterLink to="/terms">{t("footer.terms")}</FooterLink>

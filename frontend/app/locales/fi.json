@@ -549,6 +549,7 @@
     "description": "Moderni analytiikka-alusta Minecraft-palvelimille. Seuraa, vertaile ja tarkkaile suosikkipalvelintesi toimintaa reaaliajassa.",
     "home": "Etusivu",
     "github": "GitHub",
+    "status": "Palvelun tila",
     "rights": "Kaikki oikeudet pidätetään.",
     "madeWith": "Tehty",
     "forCommunity": "Minecraft-yhteisölle",
