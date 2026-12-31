@@ -1,6 +1,6 @@
 import { redirect } from "react-router"
 import { fetchServers } from "@/core/lib/api"
-import { API_BASE, getHeaders } from "@/core/lib/api/client"
+import { API_BASE, getHeaders, getVisitorIp } from "@/core/lib/api/client"
 import { resolveRequestLanguage } from "@/core/lib/accept-language"
 import { ogImageLanguage, renderServerOgImage } from "@/core/lib/og-image.server"
 import type { Route } from "./+types/server-og-image"
@@ -12,9 +12,9 @@ type Png = Uint8Array<ArrayBuffer>
 /** Promises, for simultaneous requests to share one render. */
 const cache = new Map<string, { image: Promise<Png | null>; expiresAt: number }>()
 
-async function fetchIcon(id: number, forwardedFor: string | null): Promise<Uint8Array | null> {
+async function fetchIcon(id: number, visitorIp: string | null): Promise<Uint8Array | null> {
     try {
-        const res = await fetch(`${API_BASE}/servers/${id}/icon?v=2`, { headers: getHeaders(undefined, forwardedFor) })
+        const res = await fetch(`${API_BASE}/servers/${id}/icon?v=2`, { headers: getHeaders(undefined, visitorIp) })
         // The default icon is a WebP: the image is better without it.
         if (!res.ok || res.headers.get("Content-Type") !== "image/png") return null
         return new Uint8Array(await res.arrayBuffer())
@@ -23,8 +23,8 @@ async function fetchIcon(id: number, forwardedFor: string | null): Promise<Uint8
     }
 }
 
-async function render(id: number, lang: ReturnType<typeof ogImageLanguage>, forwardedFor: string | null): Promise<Png | null> {
-    const [servers, icon] = await Promise.all([fetchServers(undefined, true, forwardedFor, [id]), fetchIcon(id, forwardedFor)])
+async function render(id: number, lang: ReturnType<typeof ogImageLanguage>, visitorIp: string | null): Promise<Png | null> {
+    const [servers, icon] = await Promise.all([fetchServers(undefined, true, visitorIp, [id]), fetchIcon(id, visitorIp)])
     const server = servers.find((s) => s.id === id)
     if (!server) return null
     const records = [...(server.data ?? [])].sort((a, b) => a.date - b.date)
@@ -35,14 +35,13 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     const id = Number(params.id)
     if (!Number.isSafeInteger(id) || id <= 0) return redirect("/opengraph.webp")
 
-    const forwardedFor =
-        request.headers.get("x-forwarded-for") || request.headers.get("cf-connecting-ip") || request.headers.get("x-real-ip")
+    const visitorIp = getVisitorIp(request.headers)
     const lang = ogImageLanguage(resolveRequestLanguage(request))
     const key = `${id}|${lang}`
 
     let entry = cache.get(key)
     if (!entry || entry.expiresAt <= Date.now()) {
-        const image = render(id, lang, forwardedFor).catch((error: unknown) => {
+        const image = render(id, lang, visitorIp).catch((error: unknown) => {
             console.error(`Failed to render the preview image of server ${id}:`, error)
             return null
         })

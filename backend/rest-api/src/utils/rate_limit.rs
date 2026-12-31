@@ -1,13 +1,14 @@
 use std::net::{IpAddr, SocketAddr};
 
 use axum::extract::ConnectInfo;
-use axum::http::{HeaderMap, Request};
+use axum::http::Request;
 use tower_governor::errors::GovernorError;
 use tower_governor::key_extractor::KeyExtractor;
 
+use crate::utils::real_ip::trusted_client_ip;
+
 /// Rate-limit key extractor trusting only sources a client cannot forge:
-/// `cf-connecting-ip` (always overwritten by Cloudflare), falling back to the
-/// peer address for direct connections.
+/// see [`trusted_client_ip`], falling back to the peer address for direct connections.
 ///
 /// Unlike `SmartIpKeyExtractor`, `X-Forwarded-For`, `X-Real-IP` and `Forwarded`
 /// are deliberately ignored: any client can set them, and Cloudflare appends
@@ -25,17 +26,10 @@ impl KeyExtractor for ClientIpKeyExtractor {
     type Key = IpAddr;
 
     fn extract<T>(&self, req: &Request<T>) -> Result<Self::Key, GovernorError> {
-        cf_connecting_ip(req.headers())
+        trusted_client_ip(req.headers())
             .or_else(|| connect_info_ip(req))
             .ok_or(GovernorError::UnableToExtractKey)
     }
-}
-
-fn cf_connecting_ip(headers: &HeaderMap) -> Option<IpAddr> {
-    headers
-        .get("cf-connecting-ip")
-        .and_then(|hv| hv.to_str().ok())
-        .and_then(|s| s.trim().parse::<IpAddr>().ok())
 }
 
 fn connect_info_ip<T>(req: &Request<T>) -> Option<IpAddr> {

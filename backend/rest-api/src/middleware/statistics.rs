@@ -23,7 +23,7 @@ pub async fn stats_middleware(
     let method = request.method().to_string();
     let route = request.uri().path().to_string();
 
-    let ip = get_client_ip(request.headers(), &addr);
+    let ip = get_client_ip(request.headers(), &addr).to_string();
 
     // Request size
     let request_headers_size: usize = request

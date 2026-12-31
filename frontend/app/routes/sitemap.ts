@@ -1,5 +1,6 @@
 import type { Route } from "./+types/sitemap";
 import { fetchServers } from "@/core/lib/api";
+import { getVisitorIp } from "@/core/lib/api/client";
 import { APP_URL } from "@/core/lib/config";
 import { RANKINGS, rankingPath } from "@/core/lib/rankings";
 import { LANGUAGES, LANGUAGE_PARAM } from "@/core/lib/accept-language";
@@ -29,9 +30,9 @@ function localizedEntries(path: string, changefreq: string, priority: string): s
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
-  const forwardedFor = request.headers.get("x-forwarded-for") || request.headers.get("cf-connecting-ip") || request.headers.get("x-real-ip");
+  const visitorIp = getVisitorIp(request.headers);
   // If the API is unavailable, serve a minimal sitemap instead of a 500
-  const servers = await fetchServers(undefined, false, forwardedFor).catch(() => []);
+  const servers = await fetchServers(undefined, false, visitorIp).catch(() => []);
   
   // One <url> per server, not one per language: 21x the entries would make a
   // ~30 MB sitemap. The variants carry the full hreflang set in their <head>.
